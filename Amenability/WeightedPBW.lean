@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.UniversalEnvelopingPBW
+module
+
+public import Amenability.UniversalEnvelopingPBW
 
 /-!
 # Weighted PBW filtrations
@@ -14,6 +16,8 @@ inversion by a bracket.  More generally, it preserves any additive weight
 for which every basis coordinate of a bracket has weight at most the sum of
 the two input weights.  This is the PBW ingredient in Smith's growth theorem.
 -/
+
+@[expose] public section
 
 namespace UniversalEnvelopingAlgebra
 

@@ -3,13 +3,17 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.RightCoideal
-import Amenability.TwoSidedCoideal
-import Amenability.TensorRightComodule
+
+module
+public import Amenability.TwoSidedCoideal
+public import Amenability.TensorRightComodule
+public import Mathlib.Algebra.Module.StablyFree.Basic
 
 /-!
 # Tensor amplification of coalgebra semistability
 -/
+
+@[expose] public section
 
 open Module TensorProduct
 
@@ -54,16 +58,14 @@ theorem comul_leftContract_eq
         (TensorProduct.leftContract ell z) =
       (TensorProduct.leftContract ell).lTensor C
         (tensorLeftCoaction (k := k) (C := C) (W := W) z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' => simpa only [map_add] using congrArg₂ (fun x y => x + y) hz hz'
   | tmul w c =>
       simp only [TensorProduct.leftContract_tmul, map_smul]
       rw [tensorLeftCoaction_tmul]
       generalize hq : Coalgebra.comul (R := k) (A := C) c = q
       clear hq c
-      induction q using TensorProduct.induction_on with
-      | zero => simp
+      induction q using TensorProduct.inductionOn with
       | add q q' hq hq' =>
           simpa only [map_add, smul_add, tmul_add] using
             congrArg₂ (fun x y => x + y) hq hq'
@@ -77,16 +79,14 @@ theorem tensorLeftCoaction_rTensor
     tensorLeftCoaction (k := k) (C := C) (W := W) (i.rTensor C z) =
       (i.rTensor C).lTensor C
         (tensorLeftCoaction (k := k) (C := C) (W := L) z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' => simpa only [map_add] using congrArg₂ (fun x y => x + y) hz hz'
   | tmul l c =>
       simp only [LinearMap.rTensor_tmul]
       rw [tensorLeftCoaction_tmul, tensorLeftCoaction_tmul]
       generalize hq : Coalgebra.comul (R := k) (A := C) c = q
       clear hq c
-      induction q using TensorProduct.induction_on with
-      | zero => simp
+      induction q using TensorProduct.inductionOn with
       | add q q' hq hq' =>
           simpa only [map_add, tmul_add] using congrArg₂ (fun x y => x + y) hq hq'
       | tmul c d => rfl
@@ -174,8 +174,7 @@ theorem tensor_semistable
             (B.subtype.lTensor C) (phiB.lTensor C q) =
               (phi.lTensor C) (Z.subtype.lTensor C q) := by
           intro q
-          induction q using TensorProduct.induction_on with
-          | zero => simp
+          induction q using TensorProduct.inductionOn with
           | add q q' hq hq' => simpa only [map_add] using congrArg₂ (fun x y => x + y) hq hq'
           | tmul c z => rfl
         rw [hnatural, hq]
@@ -255,8 +254,7 @@ theorem tensor_semistable
           exact hsmallzero
         · rintro ⟨z, rfl⟩
           refine ⟨L.subtype.rTensor U z, ?_⟩
-          induction z using TensorProduct.induction_on with
-          | zero => simp
+          induction z using TensorProduct.inductionOn with
           | add z z' hz hz' =>
               simpa only [map_add] using congrArg₂ (· + ·) hz hz'
           | tmul l u => rfl
@@ -277,8 +275,7 @@ theorem tensor_semistable
         · rcases hx.2 with ⟨z, hz⟩
           rw [← hz]
           clear hz
-          induction z using TensorProduct.induction_on with
-          | zero => simp
+          induction z using TensorProduct.inductionOn with
           | add z z' hz hz' =>
               rw [map_add, map_add]
               exact U.add_mem hz hz'

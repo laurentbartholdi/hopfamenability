@@ -3,8 +3,11 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.DensityFiltration
-import Amenability.RoundingCore
+
+module
+public import Amenability.RoundingCore
+public import Amenability.DensityExistence
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 /-!
 # Finite rounding from the density filtration
@@ -14,6 +17,8 @@ We enumerate their crossings in `[0,1]`, telescope the maximal density score
 over the resulting intervals, and package the two mass estimates into a
 `RoundingCertificate`.
 -/
+
+@[expose] public section
 
 open Module
 

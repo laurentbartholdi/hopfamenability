@@ -4,14 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.SubexponentialGrowth
-import Amenability.AlgebraGrowth
-import Amenability.LieGrowth
-import Amenability.UniversalEnvelopingGeneration
-import Amenability.AscendingFiltrationBasis
-import Amenability.WeightedPBWGrowth
+module
+
+public import Amenability.AlgebraGrowth
+public import Amenability.LieGrowth
+public import Amenability.UniversalEnvelopingGeneration
+public import Amenability.AscendingFiltrationBasis
+public import Amenability.WeightedPBWGrowth
 
 /-! # Growth of universal enveloping algebras -/
+
+@[expose] public section
 
 open Coalgebra Module
 namespace HopfAmenability

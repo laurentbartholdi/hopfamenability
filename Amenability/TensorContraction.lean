@@ -3,12 +3,15 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Mathlib.LinearAlgebra.TensorProduct.Associator
-import Mathlib.LinearAlgebra.TensorProduct.Map
+
+module
+public import Mathlib.LinearAlgebra.TensorProduct.Associator
 
 /-!
 # Contraction of a tensor factor
 -/
+
+@[expose] public section
 
 open TensorProduct
 
@@ -41,8 +44,7 @@ theorem leftContract_mapIncl
     (z : P ⊗[k] Q) :
     leftContract f (TensorProduct.mapIncl P Q z) =
       Q.subtype (leftContract (f.comp P.subtype) z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z w hz hw => simp [hz, hw]
   | tmul m x => rfl
 

@@ -4,13 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Lean
+module
+
+public import Lean
 
 /-! Strict structural comparison of the independent statements and their dependencies.
 Match Comparator's declaration equality: do not unfold definitions, rename universe
 parameters, or inline generated proofs. Kernel definitional equality is weaker and
 can accept packages rejected by Comparator. This development check does not replace
 Comparator's sandboxed export/replay protocol. -/
+
+@[expose] public section
 open Lean
 
 deriving instance BEq for Lean.QuotKind

@@ -3,11 +3,11 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.HopfAlgebraAmenability
-import Amenability.TheoremA
-import Amenability.TensorProductMap
-import Amenability.UniversalEnvelopingCoalgebra
-import Mathlib.RingTheory.Coalgebra.CoassocSimps
+
+module
+public import Amenability.TensorProductMap
+public import Amenability.UniversalEnvelopingCoalgebra
+public import Amenability.HopfModuleCoalgebraRounding
 
 /-!
 # Rounding and amenability for Lie-module coalgebras
@@ -15,6 +15,8 @@ import Mathlib.RingTheory.Coalgebra.CoassocSimps
 This opt-in specialization extends a Lie action to the universal enveloping
 Hopf algebra and applies the generic Hopf-module-coalgebra rounding theorem.
 -/
+
+@[expose] public section
 
 open TensorProduct
 open Coalgebra
@@ -131,8 +133,7 @@ theorem lieActionSubspace_eq_map₂ (F : Submodule k L) (E : Submodule k M) :
   congr 1
   apply LinearMap.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z w hz hw => simp [hz, hw]
   | tmul x m => rfl
 
@@ -183,16 +184,13 @@ theorem goodComul_mul {u v : U} (hu : GoodComul (M := M) u)
   generalize Coalgebra.comul (R := k) (A := U) u = tu at *
   generalize Coalgebra.comul (R := k) (A := U) v = tv at *
   generalize Coalgebra.comul (R := k) (A := M) m = tm at *
-  induction tu using TensorProduct.induction_on with
-  | zero => simp
+  induction tu using TensorProduct.inductionOn with
   | add p q hp hq => simp [hp, hq, add_tmul, add_mul]
   | tmul u₁ u₂ =>
-      induction tv using TensorProduct.induction_on with
-      | zero => simp
+      induction tv using TensorProduct.inductionOn with
       | add p q hp hq => simp [hp, hq, add_tmul, tmul_add, mul_add]
       | tmul v₁ v₂ =>
-          induction tm using TensorProduct.induction_on with
-          | zero => simp
+          induction tm using TensorProduct.inductionOn with
           | add p q hp hq => simp [hp, hq, tmul_add]
           | tmul m₁ m₂ => simp [mul_smul]
 
@@ -214,8 +212,7 @@ theorem goodComul_iota (x : L)
       (delta (UniversalEnvelopingAlgebra.ι k x) ⊗ₜ[k]
         Coalgebra.comul (R := k) m))
   rw [delta_iota]
-  induction Coalgebra.comul (R := k) (A := M) m using TensorProduct.induction_on with
-  | zero => simp
+  induction Coalgebra.comul (R := k) (A := M) m using TensorProduct.inductionOn with
   | add p q hp hq =>
       simp only [map_add]
       rw [show
@@ -251,8 +248,7 @@ theorem goodComul_all
         rw [IsScalarTower.algebraMap_smul]
         simp only [map_smul, TensorProduct.comul_tmul, Bialgebra.comul_algebraMap]
         induction Coalgebra.comul (R := k) (A := M) m using
-            TensorProduct.induction_on with
-        | zero => simp
+            TensorProduct.inductionOn with
         | add p q hp hq => simp [hp, hq, tmul_add]
         | tmul m₁ m₂ =>
             simpa using TensorProduct.smul_tmul' r m₁ m₂ }
@@ -336,8 +332,7 @@ noncomputable local instance : HopfAmenability.IsHopfModuleCoalgebra k U M where
   counit_action := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add p q hp hq =>
         simpa only [map_add] using congrArg₂ (fun a b => a + b) hp hq
     | tmul u m =>
@@ -346,8 +341,7 @@ noncomputable local instance : HopfAmenability.IsHopfModuleCoalgebra k U M where
   comul_action := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add p q hp hq =>
         simpa only [map_add] using congrArg₂ (fun a b => a + b) hp hq
     | tmul u m =>

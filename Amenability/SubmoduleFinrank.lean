@@ -3,11 +3,15 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Mathlib.LinearAlgebra.Dimension.Finrank
+
+module
+public import Mathlib.LinearAlgebra.Dimension.Finrank
 
 /-!
 # Ergonomic finrank notation for submodules
 -/
+
+@[expose] public section
 
 namespace HopfAmenability
 

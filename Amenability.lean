@@ -4,24 +4,28 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.TheoremA
-import Amenability.TheoremB
-import Amenability.TheoremC
-import Amenability.TheoremD
-import Amenability.TheoremE
-import Amenability.TheoremF
-import Amenability.TheoremG
-import Amenability.TheoremH
-import Amenability.TheoremI
-import Amenability.TheoremJ
-import Amenability.GroupPermanence
-import Amenability.GroupCleftExactSequence
+module
+
+public import Amenability.TheoremA
+public import Amenability.TheoremB
+public import Amenability.TheoremC
+public import Amenability.TheoremD
+public import Amenability.TheoremE
+public import Amenability.TheoremF
+public import Amenability.TheoremG
+public import Amenability.TheoremH
+public import Amenability.TheoremI
+public import Amenability.TheoremJ
+public import Amenability.GroupPermanence
+public import Amenability.GroupCleftExactSequence
 
 /-!
 # Amenability
 
 Compile-time documentation and checks for the manuscript's main theorems.
 -/
+
+@[expose] public section
 
 /- Theorem A: coalgebraic amenability is equivalent to algebraic amenability,
 with the sharper non-increasing expansion-ratio rounding theorem. -/

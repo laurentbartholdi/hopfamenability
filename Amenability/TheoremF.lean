@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.PermutationModuleAmenability
+module
+
+public import Amenability.PermutationModuleAmenability
 
 /-! # Theorem F: quotients of permutation modules -/
+
+@[expose] public section
 
 namespace HopfAmenability
 noncomputable section

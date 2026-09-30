@@ -4,13 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.HopfModuleCoalgebra
-import Amenability.HopfActionSubspace
-import Amenability.HopfModuleMap
-import Amenability.TensorFiltrationIntersection
-import Mathlib.RingTheory.HopfAlgebra.Convolution
+module
+
+public import Amenability.HopfActionSubspace
+public import Amenability.HopfModuleMap
+public import Amenability.TensorFiltrationIntersection
+public import Mathlib.RingTheory.HopfAlgebra.Convolution
 
 /-! # Structural lemmas for the augmentation filtration -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 
@@ -69,7 +72,6 @@ theorem augmentationModuleFiltration_iInf_stable
   rw [← hzx]
   clear hx hzx x
   induction z with
-  | zero => simp
   | add z z' hz hz' => simpa [smul_add] using Submodule.add_mem _ hz hz'
   | tmul a m =>
       rw [restrictedHopfModuleAction_tmul, ← mul_smul]
@@ -103,7 +105,6 @@ theorem augmentationModuleFiltration_counit_one
     Coalgebra.counit (R := k) x = 0 := by
   rcases hx with ⟨z, rfl⟩
   induction z with
-  | zero => simp
   | add x y hx hy => simp [hx, hy]
   | tmul h m =>
       rw [restrictedHopfModuleAction_tmul, counit_smul]
@@ -199,7 +200,6 @@ theorem augmentationFiltration_action_le
   intro h hh m hm
   rcases hm with ⟨z, rfl⟩
   induction z with
-  | zero => simp
   | add x y hx hy => simpa [smul_add] using Submodule.add_mem _ hx hy
   | tmul a x =>
       change h • ((a : H) • (x : M)) ∈ _
@@ -286,7 +286,6 @@ theorem augmentationFiltration_comul_one
     apply sup_le
     · rintro _ ⟨z, rfl⟩
       induction z with
-      | zero => simp
       | add z z' hz hz' => simpa using Submodule.add_mem _ hz hz'
       | tmul h a =>
           apply (le_iSup (fun i : Fin 2 => LinearMap.range
@@ -302,7 +301,6 @@ theorem augmentationFiltration_comul_one
             exact a.property
     · rintro _ ⟨z, rfl⟩
       induction z with
-      | zero => simp
       | add z z' hz hz' => simpa using Submodule.add_mem _ hz hz'
       | tmul a h =>
           apply (le_iSup (fun i : Fin 2 => LinearMap.range
@@ -334,11 +332,9 @@ theorem tensorFiltration_mul_le
   apply Submodule.mul_le.2
   rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
   induction x with
-  | zero => simp
   | add x x' hx hx' => simpa [add_mul] using Submodule.add_mem _ hx hx'
   | tmul a b =>
       induction y with
-      | zero => simp
       | add y y' hy hy' => simpa [mul_add] using Submodule.add_mem _ hy hy'
       | tmul c d =>
           let r : Fin (m + n + 1) :=
@@ -365,7 +361,6 @@ theorem augmentationFiltration_comul
   | zero =>
       rw [tensorFiltration]
       induction Coalgebra.comul (R := k) x with
-      | zero => simp
       | add z z' hz hz' => simpa using Submodule.add_mem _ hz hz'
       | tmul a b =>
           apply (le_iSup (fun i : Fin 1 => LinearMap.range
@@ -489,11 +484,9 @@ theorem diagonalAction_mem_augmentationTensorFiltration
   · intro i dh hdi
     rcases hdi with ⟨z, rfl⟩
     induction z with
-    | zero => simp [Φ]
     | add z z' hz hz' => simpa using Submodule.add_mem _ hz hz'
     | tmul h₁ h₂ =>
-        induction dm using TensorProduct.induction_on with
-        | zero => simp [Φ]
+        induction dm using TensorProduct.inductionOn with
         | add dm dm' hdm hdm' =>
             simpa [Φ, tmul_add, map_add] using Submodule.add_mem _ hdm hdm'
         | tmul m₁ m₂ =>
@@ -529,7 +522,6 @@ theorem augmentationModuleFiltration_comul
         (augmentationModuleFiltration (k := k) (H := H) (M := M)) n := by
   rcases hx with ⟨z, rfl⟩
   induction z with
-  | zero => simp
   | add z z' hz hz' => simpa [map_add] using Submodule.add_mem _ hz hz'
   | tmul h m =>
       change Coalgebra.comul (R := k) ((h : H) • (m : M)) ∈ _
@@ -620,8 +612,7 @@ noncomputable instance augmentationSeparatedIsHopfModuleCoalgebra
   counit_action := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         simpa only [map_add] using congrArg₂ (fun a b => a + b) hz hz'
     | tmul h q =>
@@ -635,8 +626,7 @@ noncomputable instance augmentationSeparatedIsHopfModuleCoalgebra
   comul_action := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         simpa only [map_add] using congrArg₂ (fun a b => a + b) hz hz'
     | tmul h q =>
@@ -666,14 +656,12 @@ noncomputable instance augmentationSeparatedIsHopfModuleCoalgebra
             generalize hh : Coalgebra.comul (R := k) (A := H) h = dh
             generalize hm : Coalgebra.comul (R := k) (A := M) m = dm
             clear hh hm h m
-            induction dh using TensorProduct.induction_on with
-            | zero => simp
+            induction dh using TensorProduct.inductionOn with
             | add dh dh' hdh hdh' =>
                 simpa only [add_tmul, map_add] using
                   congrArg₂ (fun a b => a + b) hdh hdh'
             | tmul h₁ h₂ =>
-                induction dm using TensorProduct.induction_on with
-                | zero => simp
+                induction dm using TensorProduct.inductionOn with
                 | add dm dm' hdm hdm' =>
                     simpa only [tmul_add, map_add] using
                       congrArg₂ (fun a b => a + b) hdm hdm'

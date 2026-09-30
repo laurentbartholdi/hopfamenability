@@ -7,9 +7,7 @@
     "Palomar.theoremB",
     "Palomar.theoremC",
     "Palomar.theoremC_module",
-    "Palomar.theoremD",
     "Palomar.theoremE_extension",
-    "Palomar.theoremE_iff",
     "Palomar.theoremF_permutation",
     "Palomar.theoremF",
     "Palomar.theoremG_growth",
@@ -20,7 +18,6 @@
     "Palomar.theoremH_EL_SL",
     "Palomar.theoremH_SL_AL",
     "Palomar.theoremH_charZero",
-    "Palomar.theoremH",
     "Palomar.theoremI",
     "Palomar.theoremJ"
   ],

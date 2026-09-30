@@ -4,7 +4,7 @@ set -euo pipefail
 obsolete='Augmentation''AssociatedGradedData'
 ! grep -R -n -- "$obsolete" Amenability
 
-! grep -n -E '^import Amenability\.(Theorem[A-J]|HopfAmenability|HopfAlgebraAmenability|CleftAmenability|ProjectiveAmenability)' \
+! grep -n -E '^(public )?import Amenability\.(Theorem[A-J]|HopfAmenability|HopfAlgebraAmenability|CleftAmenability|ProjectiveAmenability)' \
   Amenability/AugmentationFiltration.lean \
   Amenability/AugmentationGradedAlgebra.lean \
   Amenability/AugmentationGradedModule.lean \
@@ -17,7 +17,7 @@ obsolete='Augmentation''AssociatedGradedData'
   Amenability/TripleFiltrationGraded.lean \
   Amenability/FilteredInitial.lean
 
-! grep -n -E '^import Amenability\.(Theorem[A-J]|LieGeneratorTest|Hopf.*Amenability)' \
+! grep -n -E '^(public )?import Amenability\.(Theorem[A-J]|LieGeneratorTest|Hopf.*Amenability)' \
   Amenability/SubexponentialGrowth.lean \
   Amenability/AlgebraGrowth.lean \
   Amenability/LieGrowth.lean \

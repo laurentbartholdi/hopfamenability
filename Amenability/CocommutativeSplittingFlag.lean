@@ -3,19 +3,20 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.SimultaneousInvariantFlag
-import Amenability.CoalgebraBaseChange
-import Amenability.CompleteSubcoalgebraFlag
-import Amenability.FundamentalTheoremComodule
-import Amenability.RightCoideal
-import Mathlib.FieldTheory.SplittingField.Construction
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+
+module
+public import Amenability.SimultaneousInvariantFlag
+public import Amenability.CoalgebraBaseChange
+public import Amenability.CompleteSubcoalgebraFlag
+public import Amenability.FundamentalTheoremComodule
+public import Amenability.RightCoideal
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 
 /-!
 # Complete subcoalgebra flags after a finite splitting-field extension
 -/
+
+@[expose] public section
 
 open Coalgebra Module Polynomial TensorProduct
 
@@ -101,14 +102,12 @@ theorem TensorProduct.rightContract_comul_rightContract
       TensorProduct.rightContractTwo f g
         (TensorProduct.assoc k C C C
           ((Coalgebra.comul (R := k) (A := C)).rTensor C z)) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' => simpa only [map_add] using congrArg₂ (fun x y ↦ x + y) hz hz'
   | tmul x y =>
       simp only [TensorProduct.rightContract_tmul, map_smul,
         LinearMap.rTensor_tmul]
-      induction Coalgebra.comul (R := k) (A := C) x using TensorProduct.induction_on with
-      | zero => simp
+      induction Coalgebra.comul (R := k) (A := C) x using TensorProduct.inductionOn with
       | add z z' hz hz' => simp only [add_tmul, map_add, hz, hz', smul_add]
       | tmul x₁ x₂ => simp [smul_smul, mul_comm]
 
@@ -117,8 +116,7 @@ theorem TensorProduct.pairContract_comm
     (f g : C →ₗ[k] k) (z : C ⊗[k] C) :
     TensorProduct.pairContract f g (TensorProduct.comm k C C z) =
       TensorProduct.pairContract g f z := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' => simpa only [map_add] using congrArg₂ (fun x y ↦ x + y) hz hz'
   | tmul x y => simp [mul_comm]
 
@@ -130,8 +128,7 @@ theorem TensorProduct.rightContractTwo_comul_lTensor_comm
         ((Coalgebra.comul (R := k) (A := C)).lTensor C z) =
       TensorProduct.rightContractTwo g f
         ((Coalgebra.comul (R := k) (A := C)).lTensor C z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' => simpa only [map_add] using congrArg₂ (fun x y ↦ x + y) hz hz'
   | tmul x y =>
       simp only [LinearMap.lTensor_tmul]
@@ -219,8 +216,7 @@ theorem baseChange_comul_eq_sum_coefficientOperator_tmul
       ∑ i : CoalgebraBasisIndex k C,
         baseChangedCoefficientOperator (K := K) (C := C) i z ⊗ₜ[K]
           ((1 : K) ⊗ₜ[k] Module.finBasis k C i) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' =>
       rw [map_add, hz, hz', ← Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
@@ -363,8 +359,7 @@ theorem exists_baseChange_completeSubcoalgebraFlag
   have hincLinear : incK.toLinearMap = A.carrier.subtype.baseChange K := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' => simpa only [map_add] using congrArg₂ (fun x y ↦ x + y) hz hz'
     | tmul a x => rfl
   have hincK : Function.Injective incK := by

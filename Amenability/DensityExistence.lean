@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.DensityLattice
+module
+
+public import Amenability.DensityLattice
+public import Mathlib.RingTheory.WittVector.IsPoly
+public import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Existence of the density filtration
@@ -18,6 +22,8 @@ This file maximizes over those finitely many possible numerical profiles, and
 then chooses, among all score maximizers, one of maximal dimension.  Closure
 under sums implies that this maximizer is the unique largest maximizer.
 -/
+
+@[expose] public section
 
 open Module
 

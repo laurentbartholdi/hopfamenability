@@ -4,10 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.AugmentationGradedAlgebra
-import Mathlib.Algebra.Module.GradedModule
+module
+
+public import Amenability.AugmentationGradedAlgebra
+public import Mathlib.Algebra.Module.GradedModule
 
 /-! # The module structure on an augmentation associated graded -/
+
+@[expose] public section
 
 open Module
 
@@ -28,13 +32,13 @@ abbrev AugmentationGradedModulePiece (n : ℕ) :=
     (augmentationModuleFiltration (k := k) (H := H) (M := M) (n + 1)).comap
       (augmentationModuleFiltration (k := k) (H := H) (M := M) n).subtype
 
-private abbrev nextModuleFiltrationIn (n : ℕ) :
+abbrev nextModuleFiltrationIn (n : ℕ) :
     Submodule k
       (augmentationModuleFiltration (k := k) (H := H) (M := M) n) :=
   (augmentationModuleFiltration (k := k) (H := H) (M := M) (n + 1)).comap
     (augmentationModuleFiltration (k := k) (H := H) (M := M) n).subtype
 
-private theorem filteredAction_mem (i j : ℕ)
+theorem filteredAction_mem (i j : ℕ)
     (h : augmentationFiltration (k := k) (H := H) i)
     (m : augmentationModuleFiltration (k := k) (H := H) (M := M) j) :
     (h : H) • (m : M) ∈
@@ -42,7 +46,7 @@ private theorem filteredAction_mem (i j : ℕ)
   augmentationFiltration_action_le i j
     (product_mem_actionSubspace h.property m.property)
 
-private def filteredActionLinear (i j : ℕ)
+def filteredActionLinear (i j : ℕ)
     (h : augmentationFiltration (k := k) (H := H) i) :
     augmentationModuleFiltration (k := k) (H := H) (M := M) j →ₗ[k]
       AugmentationGradedModulePiece (k := k) (H := H) (M := M) (i + j) where
@@ -58,7 +62,7 @@ private def filteredActionLinear (i j : ℕ)
     apply Subtype.ext
     exact smul_comm _ _ _
 
-private theorem filteredActionLinear_vanishes_right (i j : ℕ)
+theorem filteredActionLinear_vanishes_right (i j : ℕ)
     (h : augmentationFiltration (k := k) (H := H) i) :
     nextModuleFiltrationIn (k := k) (H := H) (M := M) j ≤
       LinearMap.ker (filteredActionLinear (k := k) (H := H) (M := M) i j h) := by
@@ -71,7 +75,7 @@ private theorem filteredActionLinear_vanishes_right (i j : ℕ)
     (product_mem_actionSubspace h.property hm)
   simpa [add_assoc] using ha
 
-private def filteredActionLeft (i j : ℕ)
+def filteredActionLeft (i j : ℕ)
     (h : augmentationFiltration (k := k) (H := H) i) :
     AugmentationGradedModulePiece (k := k) (H := H) (M := M) j →ₗ[k]
       AugmentationGradedModulePiece (k := k) (H := H) (M := M) (i + j) :=
@@ -79,7 +83,7 @@ private def filteredActionLeft (i j : ℕ)
     (filteredActionLinear (k := k) (H := H) (M := M) i j h)
     (filteredActionLinear_vanishes_right (k := k) (H := H) (M := M) i j h)
 
-private def filteredActionLeftLinear (i j : ℕ) :
+def filteredActionLeftLinear (i j : ℕ) :
     augmentationFiltration (k := k) (H := H) i →ₗ[k]
       (AugmentationGradedModulePiece (k := k) (H := H) (M := M) j →ₗ[k]
         AugmentationGradedModulePiece (k := k) (H := H) (M := M) (i + j)) where
@@ -119,7 +123,7 @@ private def filteredActionLeftLinear (i j : ℕ) :
       apply Subtype.ext
       exact smul_assoc _ _ _
 
-private theorem filteredActionLeftLinear_vanishes (i j : ℕ) :
+theorem filteredActionLeftLinear_vanishes (i j : ℕ) :
     (augmentationFiltration (k := k) (H := H) (i + 1)).comap
         (augmentationFiltration (k := k) (H := H) i).subtype ≤
       LinearMap.ker
@@ -163,7 +167,7 @@ instance augmentationGradedGSMul : GradedMonoid.GSMul
   smul {i j} := fun h m =>
     augmentationGradedAction (k := k) (H := H) (M := M) i j h m
 
-private theorem augmentationGradedModule_mk_heq
+theorem augmentationGradedModule_mk_heq
     {m n : ℕ} (hmn : m = n)
     (a : augmentationModuleFiltration (k := k) (H := H) (M := M) m)
     (b : augmentationModuleFiltration (k := k) (H := H) (M := M) n)
@@ -177,7 +181,7 @@ private theorem augmentationGradedModule_mk_heq
   apply congrArg Submodule.Quotient.mk
   exact Subtype.ext hab
 
-private theorem augmentationGraded_one_smul
+theorem augmentationGraded_one_smul
     (m : GradedMonoid
       (fun n => AugmentationGradedModulePiece (k := k) (H := H) (M := M) n)) :
     (1 : GradedMonoid
@@ -189,7 +193,7 @@ private theorem augmentationGraded_one_smul
     exact augmentationGradedModule_mk_heq (k := k) (H := H) (M := M)
       (zero_add j) _ m (one_smul _ _)
 
-private theorem augmentationGraded_mul_smul
+theorem augmentationGraded_mul_smul
     (h h' : GradedMonoid
       (fun n => AugmentationGradedHopfPiece (k := k) (H := H) n))
     (m : GradedMonoid
@@ -259,7 +263,7 @@ section Counit
 
 variable [Coalgebra k M] [IsHopfModuleCoalgebra k H M]
 
-private def augmentationGradedCounitZero :
+def augmentationGradedCounitZero :
     AugmentationGradedModulePiece (k := k) (H := H) (M := M) 0 →ₗ[k] k :=
   ((augmentationModuleFiltration (k := k) (H := H) (M := M) 1).comap
       (augmentationModuleFiltration (k := k) (H := H) (M := M) 0).subtype).liftQ
@@ -271,7 +275,7 @@ private def augmentationGradedCounitZero :
       exact augmentationModuleFiltration_counit_one (k := k) (H := H) (M := M)
         x hx)
 
-private def augmentationGradedCounitPiece (n : ℕ) :
+def augmentationGradedCounitPiece (n : ℕ) :
     AugmentationGradedModulePiece (k := k) (H := H) (M := M) n →ₗ[k] k :=
   match n with
   | 0 => augmentationGradedCounitZero (k := k) (H := H) (M := M)

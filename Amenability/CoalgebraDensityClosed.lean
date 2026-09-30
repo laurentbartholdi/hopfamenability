@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.TensorSquareIntersection
+module
+
+public import Amenability.TensorSquareIntersection
 
 /-!
 # The unconditional coalgebra density filtration
@@ -13,6 +15,8 @@ Over a field, intersections of subcoalgebras are automatically subcoalgebras.
 This file removes the temporary `SubcoalgebraInfClosed` argument from the
 definitions in `CoalgebraDensity.lean`.
 -/
+
+@[expose] public section
 
 open Module
 

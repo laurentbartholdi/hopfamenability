@@ -4,18 +4,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.TheoremG
-import Amenability.WittAlgebra
-import Amenability.ElementaryLieAlgebra
-import Mathlib.Algebra.Lie.Ideal
-import Mathlib.Algebra.Lie.Semisimple.Defs
-import Mathlib.LinearAlgebra.Finsupp.LSum
+module
+
+public import Amenability.TheoremG
+public import Amenability.WittAlgebra
 
 /-!
 # Theorem H: elementary and subexponential amenability differ
 
 This file proves the separation results of Theorem H using the reusable Witt-algebra construction.
 -/
+
+@[expose] public section
 
 namespace HopfAmenability
 

@@ -3,16 +3,18 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.CompleteSubcoalgebraFlag
-import Mathlib.Algebra.Module.Submodule.Invariant
-import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.Algebra.Polynomial.Splits
-import Mathlib.LinearAlgebra.Dual.Lemmas
+
+module
+public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Amenability.SubmoduleFinrank
 
 /-!
 # Simultaneous invariant flags
 -/
+
+@[expose] public section
 
 open Module Polynomial
 

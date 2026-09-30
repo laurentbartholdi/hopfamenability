@@ -4,21 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.UniversalEnvelopingCoalgebra
-import Mathlib.RingTheory.Coalgebra.Convolution
-import Mathlib.LinearAlgebra.TensorAlgebra.Basis
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Finsupp.Supported
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Data.List.Sort
-import Mathlib.Data.List.Chain
-import Mathlib.Data.Sum.Order
-import Mathlib.Data.Multiset.Sort
-import Mathlib.Data.Sym.Card
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Analysis.SpecialFunctions.Choose
-import Mathlib.RingTheory.AlgebraTower
+module
+
+public import Amenability.UniversalEnvelopingCoalgebra
+public import Mathlib.LinearAlgebra.TensorAlgebra.Basis
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.Data.Sym.Card
+public import Mathlib.Analysis.SpecialFunctions.Choose
 
 /-!
 # The Poincare-Birkhoff-Witt basis
@@ -27,6 +19,8 @@ This file develops the PBW basis for the universal enveloping algebra of a
 Lie algebra over a field.  It is independent of the amenability argument and
 is organized as reusable universal-enveloping-algebra infrastructure.
 -/
+
+@[expose] public section
 
 open Asymptotics Module
 
@@ -280,10 +274,10 @@ theorem splitPBWWord_combinePBWWords {α β : Type*}
   apply Prod.ext
   · apply Subtype.ext
     simp [splitPBWWord, combinePBWWords, sumLexLeftIndices,
-      List.filterMap_map, Function.comp_def, ofLex_toLex]
+      List.filterMap_map, ofLex_toLex]
   · apply Subtype.ext
     simp [splitPBWWord, combinePBWWords, sumLexRightIndices,
-      List.filterMap_map, Function.comp_def, ofLex_toLex]
+      List.filterMap_map, ofLex_toLex]
 
 /-- Ordered words over the lexicographic sum of two index types are
 canonically pairs of ordered words.  This is the combinatorial core of the

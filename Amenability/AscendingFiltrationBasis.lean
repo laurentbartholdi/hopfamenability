@@ -4,9 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import Mathlib.Algebra.DirectSum.Module
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Bases adapted to an exhaustive ascending filtration
@@ -17,6 +18,8 @@ sum of chosen complements of consecutive filtration terms.  Collecting bases
 of those complements gives a basis whose degree-`n` vectors span precisely the
 `n`th filtration term.
 -/
+
+@[expose] public section
 
 namespace HopfAmenability
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.CoalgebraDensity
-import Amenability.FiniteSubcoalgebra
+
+module
+public import Amenability.CoalgebraDensity
+public import Amenability.FiniteSubcoalgebra
 
 /-!
 # Passing between internal and ambient subcoalgebras
@@ -13,6 +15,8 @@ This file records the linear equivalence between a subspace of a subtype
 `G ≤ H` and its image in `H`, and transports dimensions and the
 subcoalgebra predicate across that equivalence.
 -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 
@@ -73,8 +77,7 @@ theorem isSubcoalgebra_ambientImage_iff
             (TensorProduct.map e.toLinearMap e.toLinearMap z) =
           TensorProduct.mapIncl G G (TensorProduct.mapIncl C C z) := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add x y hx hy => simp [hx, hy]
     | tmul x y => rfl
   constructor

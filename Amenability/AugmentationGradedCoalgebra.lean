@@ -4,11 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.AugmentationGradedModule
-import Amenability.TensorFiltrationGraded
-import Amenability.TripleFiltrationGraded
+module
+
+public import Amenability.AugmentationGradedModule
+public import Amenability.TripleFiltrationGraded
 
 /-! # Coalgebra maps on augmentation associated graded objects -/
+
+@[expose] public section
 
 open Coalgebra TensorProduct
 
@@ -23,7 +26,7 @@ variable [Field k] [Ring H] [HopfAlgebra k H]
 variable [AddCommGroup M] [Module k M] [Module H M] [IsScalarTower k H M]
 variable [Coalgebra k M] [IsHopfModuleCoalgebra k H M]
 
-private abbrev moduleFiltration (n : ℕ) : Submodule k M :=
+abbrev moduleFiltration (n : ℕ) : Submodule k M :=
   augmentationModuleFiltration (k := k) (H := H) (M := M) n
 
 /-- Include a finite direct sum of total-degree tensor pieces into the
@@ -57,7 +60,7 @@ theorem gradedTensorInclusion_of_tmul (n : ℕ) (i : Fin (n + 1))
   rw [← DirectSum.lof_eq_of k, gradedTensorInclusion, DirectSum.toModule_lof]
   simp [DirectSum.lof_eq_of]
 
-private def filteredComul (n : ℕ) :
+def filteredComul (n : ℕ) :
     moduleFiltration (k := k) (H := H) (M := M) n →ₗ[k]
       tensorFiltration (k := k) (moduleFiltration (k := k) (H := H) (M := M)) n :=
   (Coalgebra.comul (R := k) (A := M)).domRestrict
@@ -66,7 +69,7 @@ private def filteredComul (n : ℕ) :
     (fun x => augmentationModuleFiltration_comul (k := k) (H := H) (M := M)
       n x x.property)
 
-private def filteredComulToTensorQuotient (n : ℕ) :
+def filteredComulToTensorQuotient (n : ℕ) :
     moduleFiltration (k := k) (H := H) (M := M) n →ₗ[k]
       (tensorFiltration (k := k)
           (moduleFiltration (k := k) (H := H) (M := M)) n ⧸
@@ -80,7 +83,7 @@ private def filteredComulToTensorQuotient (n : ℕ) :
           (moduleFiltration (k := k) (H := H) (M := M)) n).subtype).mkQ.comp
     (filteredComul (k := k) (H := H) (M := M) n)
 
-private theorem filteredComulToTensorQuotient_vanishes (n : ℕ) :
+theorem filteredComulToTensorQuotient_vanishes (n : ℕ) :
     (moduleFiltration (k := k) (H := H) (M := M) (n + 1)).comap
         (moduleFiltration (k := k) (H := H) (M := M) n).subtype ≤
       LinearMap.ker
@@ -94,7 +97,7 @@ private theorem filteredComulToTensorQuotient_vanishes (n : ℕ) :
   exact augmentationModuleFiltration_comul (k := k) (H := H) (M := M)
     (n + 1) x hx
 
-private def filtrationComulQuotient (n : ℕ) :
+def filtrationComulQuotient (n : ℕ) :
     AugmentationGradedModulePiece (k := k) (H := H) (M := M) n →ₗ[k]
       (tensorFiltration (k := k)
           (moduleFiltration (k := k) (H := H) (M := M)) n ⧸
@@ -177,7 +180,7 @@ theorem augmentationGradedComul_of_mk (n : ℕ)
 
 set_option maxHeartbeats 4000000 in
 -- Nested filtration and tensor inductions normalize the total-degree coordinates.
-private theorem graded_rTensor_counit_on_tensorFiltration
+theorem graded_rTensor_counit_on_tensorFiltration
     (n : ℕ) (z : M ⊗[k] M)
     (hz : z ∈ tensorFiltration (k := k)
       (moduleFiltration (k := k) (H := H) (M := M)) n) :
@@ -217,7 +220,6 @@ private theorem graded_rTensor_counit_on_tensorFiltration
     | mem i z hzi =>
         rcases hzi with ⟨a, rfl⟩
         induction a with
-        | zero => exact L.map_zero
         | add a b ha hb =>
             calc
               L ⟨TensorProduct.mapIncl
@@ -270,7 +272,7 @@ private theorem graded_rTensor_counit_on_tensorFiltration
 
 set_option maxHeartbeats 4000000 in
 -- This is the left-handed companion to the preceding filtered tensor induction.
-private theorem graded_lTensor_counit_on_tensorFiltration
+theorem graded_lTensor_counit_on_tensorFiltration
     (n : ℕ) (z : M ⊗[k] M)
     (hz : z ∈ tensorFiltration (k := k)
       (moduleFiltration (k := k) (H := H) (M := M)) n) :
@@ -310,7 +312,6 @@ private theorem graded_lTensor_counit_on_tensorFiltration
     | mem i z hzi =>
         rcases hzi with ⟨a, rfl⟩
         induction a with
-        | zero => exact L.map_zero
         | add a b ha hb =>
             calc
               L ⟨TensorProduct.mapIncl
@@ -453,7 +454,7 @@ theorem augmentationGraded_lTensor_counit_comp_comul :
 set_option maxHeartbeats 4000000 in
 -- Two nested tensor-filtration inductions identify the left-associated symbols.
 omit [Coalgebra k M] [IsHopfModuleCoalgebra k H M] in
-private theorem gradedComul_left_tensor
+theorem gradedComul_left_tensor
     (i j n : ℕ) (hdeg : i + j = n)
     (w : M ⊗[k] M)
     (hw : w ∈ tensorFiltration (k := k) moduleFiltration i)
@@ -543,7 +544,7 @@ private theorem gradedComul_left_tensor
 set_option maxHeartbeats 4000000 in
 -- The right-associated counterpart of `gradedComul_left_tensor`.
 omit [Coalgebra k M] [IsHopfModuleCoalgebra k H M] in
-private theorem gradedComul_right_tensor
+theorem gradedComul_right_tensor
     (i j n : ℕ) (hdeg : i + j = n)
     (x : moduleFiltration (k := k) (H := H) (M := M) i)
     (w : M ⊗[k] M)
@@ -622,7 +623,7 @@ private theorem gradedComul_right_tensor
 
 set_option maxHeartbeats 4000000 in
 -- Naturality of left iterated comultiplication with total leading symbols.
-private theorem gradedComul_rTensor_on_tensorFiltration
+theorem gradedComul_rTensor_on_tensorFiltration
     (n : ℕ) (z : M ⊗[k] M)
     (hz : z ∈ tensorFiltration (k := k) moduleFiltration n) :
     TensorProduct.assoc k _ _ _
@@ -710,7 +711,7 @@ private theorem gradedComul_rTensor_on_tensorFiltration
 
 set_option maxHeartbeats 4000000 in
 -- Naturality of right iterated comultiplication with total leading symbols.
-private theorem gradedComul_lTensor_on_tensorFiltration
+theorem gradedComul_lTensor_on_tensorFiltration
     (n : ℕ) (z : M ⊗[k] M)
     (hz : z ∈ tensorFiltration (k := k) moduleFiltration n) :
     (Coalgebra.comul (R := k)

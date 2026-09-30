@@ -4,12 +4,22 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.UniversalEnvelopingExtension
-import Amenability.HopfSubalgebraProjectivity
+module
+
+public import Amenability.RoundingCore
+public import Amenability.SubmoduleFinrank
+public import Amenability.TensorProductMap
+public import Mathlib.Algebra.Lie.UniversalEnveloping
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 /-! # Amenability descent along projective modules -/
 
-open Coalgebra Module TensorProduct
+@[expose] public section
+
+open Module TensorProduct
 
 namespace HopfAmenability
 

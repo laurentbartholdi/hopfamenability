@@ -3,9 +3,10 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.DensityTransfer
-import Amenability.CoalgebraDensityClosed
-import Mathlib.LinearAlgebra.Dimension.Finrank
+
+module
+public import Amenability.DensityTransfer
+public import Amenability.CoalgebraDensityClosed
 /-!
 # Transfer estimates force inclusion in the coalgebra density filtration
 
@@ -16,6 +17,8 @@ Everything still takes place in a fixed finite-dimensional ambient
 subspace `G ≤ H`. The only coalgebraic input is that `C` is admissible,
 i.e. its ambient image is a subcoalgebra.
 -/
+
+@[expose] public section
 
 namespace HopfAmenability
 

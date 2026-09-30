@@ -4,10 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.HopfActionSubspace
-import Amenability.FiniteSubcoalgebra
+module
+
+public import Amenability.HopfActionSubspace
 
 /-! # Amenability predicates for Hopf-module coalgebras -/
+
+@[expose] public section
 
 open Coalgebra Module
 

@@ -3,14 +3,18 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.FundamentalTheoremComodule
-import Amenability.FiniteSubcoalgebra
-import Amenability.TensorContraction
-import Mathlib.LinearAlgebra.TensorProduct.Basis
+
+module
+public import Amenability.FundamentalTheoremComodule
+public import Amenability.FiniteSubcoalgebra
+public import Amenability.TensorContraction
+public import Amenability.SubmoduleFinrank
 
 /-!
 # Coefficient coalgebras of finite-dimensional comodules
 -/
+
+@[expose] public section
 
 open Module TensorProduct
 

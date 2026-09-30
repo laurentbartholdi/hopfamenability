@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.AugmentationGradedCoalgebra
+module
+
+public import Amenability.AugmentationGradedCoalgebra
 
 /-! # Hopf structure on the augmentation associated graded -/
+
+@[expose] public section
 
 open Coalgebra TensorProduct
 
@@ -432,7 +436,7 @@ theorem regularTensorSymbol_mapIncl_tmul
     (augmentationModuleFiltration_antitone (k := k) (H := H) (M := H)) n i x y
   rw [hcoords, augmentationGradedHopfTensorInclusion_of_regular_tmul]
 
-private theorem regularModuleFiltration_mul_le (i j : ℕ) :
+theorem regularModuleFiltration_mul_le (i j : ℕ) :
     augmentationModuleFiltration (k := k) (H := H) (M := H) i *
         augmentationModuleFiltration (k := k) (H := H) (M := H) j ≤
       augmentationModuleFiltration (k := k) (H := H) (M := H) (i + j) := by
@@ -441,7 +445,7 @@ private theorem regularModuleFiltration_mul_le (i j : ℕ) :
     regular_augmentationModuleFiltration_eq]
   exact augmentationFiltration_mul_le (k := k) (H := H) i j
 
-private theorem augmentationGradedHopf_mk_heq
+theorem augmentationGradedHopf_mk_heq
     {p q : ℕ} (hpq : p = q)
     (x : augmentationFiltration (k := k) (H := H) p)
     (y : augmentationFiltration (k := k) (H := H) q)
@@ -455,7 +459,7 @@ private theorem augmentationGradedHopf_mk_heq
   apply congrArg Submodule.Quotient.mk
   exact Subtype.ext hxy
 
-private theorem regularTensorFiltration_mul_le (m n : ℕ) :
+theorem regularTensorFiltration_mul_le (m n : ℕ) :
     tensorFiltration (k := k)
         (augmentationModuleFiltration (k := k) (H := H) (M := H)) m *
       tensorFiltration (k := k)
@@ -465,7 +469,7 @@ private theorem regularTensorFiltration_mul_le (m n : ℕ) :
   tensorFiltration_mul_le (k := k) (H := H) _
     (regularModuleFiltration_mul_le (k := k) (H := H)) m n
 
-private def filteredRegularTensorMul (m n : ℕ) :
+def filteredRegularTensorMul (m n : ℕ) :
     tensorFiltration (k := k)
           (augmentationModuleFiltration (k := k) (H := H) (M := H)) m ⊗[k]
         tensorFiltration (k := k)
@@ -481,14 +485,13 @@ private def filteredRegularTensorMul (m n : ℕ) :
     (by
       intro t
       induction t with
-      | zero => exact Submodule.zero_mem _
       | add a b ha hb => simpa using Submodule.add_mem _ ha hb
       | tmul a b =>
           exact regularTensorFiltration_mul_le (k := k) (H := H) m n
             (Submodule.mul_mem_mul a.property b.property))
 
 @[simp]
-private theorem filteredRegularTensorMul_tmul (m n : ℕ)
+theorem filteredRegularTensorMul_tmul (m n : ℕ)
     (a : tensorFiltration (k := k)
       (augmentationModuleFiltration (k := k) (H := H) (M := H)) m)
     (b : tensorFiltration (k := k)
@@ -501,7 +504,7 @@ private theorem filteredRegularTensorMul_tmul (m n : ℕ)
 
 set_option maxHeartbeats 4000000 in
 -- Multiplication of total leading symbols is checked on four filtered factors.
-private theorem regularTensorSymbol_mul_linear (m n : ℕ) :
+theorem regularTensorSymbol_mul_linear (m n : ℕ) :
     (regularTensorSymbol (k := k) (H := H) (m + n)).comp
         (filteredRegularTensorMul (k := k) (H := H) m n) =
       (LinearMap.mul' k
@@ -662,7 +665,7 @@ private theorem regularTensorSymbol_mul_linear (m n : ℕ) :
     exact hmain t t.property
   exact LinearMap.congr_fun hAB a
 
-private theorem regularTensorSymbol_mul (m n : ℕ)
+theorem regularTensorSymbol_mul (m n : ℕ)
     (a : tensorFiltration (k := k)
       (augmentationModuleFiltration (k := k) (H := H) (M := H)) m)
     (b : tensorFiltration (k := k)
@@ -737,13 +740,13 @@ noncomputable instance augmentationGradedHopfBialgebra :
     augmentationGradedHopf_comul_one
     (fun {a b} => augmentationGradedHopf_comul_mul a b)
 
-private def augmentationGradedHopfLeading (n : ℕ) :
+def augmentationGradedHopfLeading (n : ℕ) :
     H →ₗ[k] AugmentationGradedHopf (k := k) (H := H) :=
   filtrationGradedLeading (k := k)
     (augmentationFiltration (k := k) (H := H)) n
 
 @[simp]
-private theorem augmentationGradedHopfLeading_apply (n : ℕ)
+theorem augmentationGradedHopfLeading_apply (n : ℕ)
     (x : augmentationFiltration (k := k) (H := H) n) :
     augmentationGradedHopfLeading (k := k) (H := H) n x =
       DirectSum.of _ n (Submodule.Quotient.mk x) :=
@@ -752,7 +755,7 @@ private theorem augmentationGradedHopfLeading_apply (n : ℕ)
 
 set_option maxHeartbeats 4000000 in
 -- The induced antipode contracts each total-degree tensor symbol as upstairs.
-private theorem gradedAntipode_rTensor_mul_on_regularTensorFiltration
+theorem gradedAntipode_rTensor_mul_on_regularTensorFiltration
     (n : ℕ) (z : H ⊗[k] H)
     (hz : z ∈ tensorFiltration (k := k)
       (augmentationModuleFiltration (k := k) (H := H) (M := H)) n) :
@@ -840,7 +843,7 @@ private theorem gradedAntipode_rTensor_mul_on_regularTensorFiltration
 
 set_option maxHeartbeats 4000000 in
 -- The second induced antipode contraction is proved by the symmetric tensor argument.
-private theorem gradedAntipode_lTensor_mul_on_regularTensorFiltration
+theorem gradedAntipode_lTensor_mul_on_regularTensorFiltration
     (n : ℕ) (z : H ⊗[k] H)
     (hz : z ∈ tensorFiltration (k := k)
       (augmentationModuleFiltration (k := k) (H := H) (M := H)) n) :
@@ -928,7 +931,7 @@ private theorem gradedAntipode_lTensor_mul_on_regularTensorFiltration
     exact hmain t t.property
   exact LinearMap.congr_fun hAB ⟨z, hz⟩
 
-private theorem augmentationGradedHopfLeading_algebraMap_zero (r : k) :
+theorem augmentationGradedHopfLeading_algebraMap_zero (r : k) :
     augmentationGradedHopfLeading (k := k) (H := H) 0 (algebraMap k H r) =
       algebraMap k (AugmentationGradedHopf (k := k) (H := H)) r := by
   rw [show algebraMap k H r = r • (1 : H) by
@@ -944,13 +947,13 @@ private theorem augmentationGradedHopfLeading_algebraMap_zero (r : k) :
   rw [DirectSum.one_def]
   rfl
 
-private theorem augmentationFiltration_counit_of_succ (n : ℕ)
+theorem augmentationFiltration_counit_of_succ (n : ℕ)
     (x : augmentationFiltration (k := k) (H := H) (n + 1)) :
     Coalgebra.counit (R := k) (A := H) x = 0 := by
   change (x : H) ∈ augmentationIdeal (k := k) (H := H)
   exact Ideal.pow_le_self (Nat.succ_ne_zero n) x.property
 
-private theorem gradedAntipode_right_of_mk (n : ℕ)
+theorem gradedAntipode_right_of_mk (n : ℕ)
     (x : augmentationFiltration (k := k) (H := H) n) :
     LinearMap.mul' k (AugmentationGradedHopf (k := k) (H := H))
         ((augmentationGradedAntipode (k := k) (H := H)).rTensor _
@@ -977,7 +980,7 @@ private theorem gradedAntipode_right_of_mk (n : ℕ)
         augmentationGradedHopf_counit_of_succ, map_zero]
       simp
 
-private theorem gradedAntipode_left_of_mk (n : ℕ)
+theorem gradedAntipode_left_of_mk (n : ℕ)
     (x : augmentationFiltration (k := k) (H := H) n) :
     LinearMap.mul' k (AugmentationGradedHopf (k := k) (H := H))
         ((augmentationGradedAntipode (k := k) (H := H)).lTensor _
@@ -1004,7 +1007,7 @@ private theorem gradedAntipode_left_of_mk (n : ℕ)
         augmentationGradedHopf_counit_of_succ, map_zero]
       simp
 
-private theorem gradedAntipode_right
+theorem gradedAntipode_right
     (a : AugmentationGradedHopf (k := k) (H := H)) :
     LinearMap.mul' k (AugmentationGradedHopf (k := k) (H := H))
         ((augmentationGradedAntipode (k := k) (H := H)).rTensor _
@@ -1019,7 +1022,7 @@ private theorem gradedAntipode_right
       induction q using Submodule.Quotient.induction_on with
       | _ x => exact gradedAntipode_right_of_mk (k := k) (H := H) n x
 
-private theorem gradedAntipode_left
+theorem gradedAntipode_left
     (a : AugmentationGradedHopf (k := k) (H := H)) :
     LinearMap.mul' k (AugmentationGradedHopf (k := k) (H := H))
         ((augmentationGradedAntipode (k := k) (H := H)).lTensor _
@@ -1046,7 +1049,7 @@ noncomputable instance augmentationGradedHopfHopfAlgebra :
     intro a
     exact gradedAntipode_left (k := k) (H := H) a
 
-private def filteredRegularTensorComm (n : ℕ) :
+def filteredRegularTensorComm (n : ℕ) :
     tensorFiltration (k := k)
         (augmentationModuleFiltration (k := k) (H := H) (M := H)) n →ₗ[k]
       tensorFiltration (k := k)
@@ -1067,7 +1070,6 @@ private def filteredRegularTensorComm (n : ℕ) :
         | mem i v hvi =>
             rcases hvi with ⟨q, rfl⟩
             induction q with
-            | zero => exact Submodule.zero_mem _
             | add a b ha hb => simpa using Submodule.add_mem _ ha hb
             | tmul x y =>
                 let j : Fin (n + 1) := ⟨n - (i : ℕ), Nat.sub_lt_succ n i⟩
@@ -1087,7 +1089,7 @@ private def filteredRegularTensorComm (n : ℕ) :
 
 set_option maxHeartbeats 4000000 in
 -- Total leading symbols intertwine the tensor flip.
-private theorem regularTensorSymbol_comm (n : ℕ)
+theorem regularTensorSymbol_comm (n : ℕ)
     (z : tensorFiltration (k := k)
       (augmentationModuleFiltration (k := k) (H := H) (M := H)) n) :
     TensorProduct.comm k _ _ (regularTensorSymbol (k := k) (H := H) n z) =
@@ -1159,7 +1161,7 @@ private theorem regularTensorSymbol_comm (n : ℕ)
     exact hmain t t.property
   exact LinearMap.congr_fun hAB z
 
-private theorem augmentationGradedHopf_comm_comul_of_mk
+theorem augmentationGradedHopf_comm_comul_of_mk
     [Coalgebra.IsCocomm k H] (n : ℕ)
     (x : augmentationFiltration (k := k) (H := H) n) :
     TensorProduct.comm k _ _
@@ -1180,7 +1182,7 @@ private theorem augmentationGradedHopf_comm_comul_of_mk
   apply Subtype.ext
   exact Coalgebra.comm_comul k (x : H)
 
-private theorem augmentationGradedHopf_comm_comul
+theorem augmentationGradedHopf_comm_comul
     [Coalgebra.IsCocomm k H]
     (a : AugmentationGradedHopf (k := k) (H := H)) :
     TensorProduct.comm k _ _ (Coalgebra.comul (R := k) a) =

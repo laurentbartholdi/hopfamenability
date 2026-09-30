@@ -3,12 +3,16 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.FiniteSubcoalgebraTransferPrimal
-import Amenability.CoalgebraDensityTransfer
+
+module
+public import Amenability.FiniteSubcoalgebraTransferPrimal
+public import Amenability.CoalgebraDensityTransfer
 
 /-!
 # Product functoriality of the coalgebra density filtration
 -/
+
+@[expose] public section
 
 open Coalgebra Module
 

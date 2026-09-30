@@ -24,7 +24,7 @@ assert config['definition_names'] == []
 challenge = (root / 'Challenge.lean').read_text()
 solution = (root / 'Solution.lean').read_text()
 assert len(challenge.encode()) <= 100 * 1024 and len(challenge.splitlines()) <= 1000
-assert all((line == 'import Mathlib' or line.startswith('import Mathlib.')) for line in challenge.splitlines() if line.startswith('import '))
+assert all((re.fullmatch(r'(?:public )?import Mathlib(?:\.[A-Za-z0-9_.]+)?', line)) for line in challenge.splitlines() if re.match(r'(?:public )?import ', line))
 assert 'import Challenge' not in solution
 declarations = re.findall(r'^theorem (\w+)\b(.*?)(?=^theorem |\Z)', challenge, re.M | re.S)
 assert {name for name, body in declarations if 'by sorry' in body} == {

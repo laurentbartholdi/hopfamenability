@@ -4,13 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.TheoremD
-import Amenability.TheoremB
-import Amenability.UniversalEnvelopingExtension
-import Amenability.UniversalEnvelopingGrowth
-import Amenability.SubexponentialGrowth
+module
+
+public import Amenability.TheoremD
+public import Amenability.TheoremB
+public import Amenability.UniversalEnvelopingExtension
+public import Amenability.AlgebraGrowth
+public import Amenability.LieGeneratorTest
 
 /-! # Reusable permanence lemmas for amenable Lie algebras -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 namespace HopfAmenability
@@ -460,8 +464,7 @@ theorem isAmenableLieAlgebra_extension_direct
     change z ∈ tensorProductSubspace C.carrier K at hz
     rw [tensorProductSubspace_eq_range_mapIncl] at hz
     obtain ⟨zCK, rfl⟩ := hz
-    induction zCK using TensorProduct.induction_on with
-    | zero => simp
+    induction zCK using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         simp only [map_add]
         exact Target.add_mem hz hz'

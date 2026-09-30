@@ -4,10 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.FiniteSubcoalgebra
-import Amenability.FiniteSubcoalgebraProduct
-import Amenability.SubcoalgebraCoalgHom
-import Mathlib.RingTheory.Bialgebra.TensorProduct
+module
+
+public import Amenability.FiniteSubcoalgebra
+public import Amenability.FiniteSubcoalgebraProduct
+public import Amenability.SubcoalgebraCoalgHom
+public import Mathlib.RingTheory.Bialgebra.TensorProduct
+public import Amenability.BialgebraSubcoalgebra
 
 /-!
 # Multiplication of finite subcoalgebras as a coalgebra quotient
@@ -15,6 +18,8 @@ import Mathlib.RingTheory.Bialgebra.TensorProduct
 For finite subcoalgebras `F,C` of a bialgebra `H`, the multiplication map
 `F ⊗ C → FC` is a surjective coalgebra homomorphism.
 -/
+
+@[expose] public section
 
 open Coalgebra LinearMap TensorProduct
 
@@ -62,9 +67,7 @@ theorem ambientMulCoalgHom_mem_mul
     (F C : FiniteSubcoalgebra k H)
     (x : F.carrier ⊗[k] C.carrier) :
     ambientMulCoalgHom F C x ∈ (mul F C).carrier := by
-  induction x using TensorProduct.induction_on with
-  | zero =>
-      exact zero_mem _
+  induction x using TensorProduct.inductionOn with
   | tmul f c =>
       exact Submodule.mul_mem_mul f.2 c.2
   | add x y hx hy =>

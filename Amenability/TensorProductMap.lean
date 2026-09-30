@@ -3,13 +3,18 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Mathlib.LinearAlgebra.TensorProduct.Map
+
+module
+public import Mathlib.Algebra.Module.Submodule.Bilinear
+public import Mathlib.Tactic.NormNum.Basic
 
 /-!
 # Convenience lemmas for bilinear images of submodules
 
 These generic linear-algebra lemmas are candidates for upstreaming to Mathlib.
 -/
+
+@[expose] public section
 
 namespace Submodule
 

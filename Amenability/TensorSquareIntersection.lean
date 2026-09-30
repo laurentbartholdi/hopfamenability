@@ -4,9 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.SubcoalgebraIntersectionReduction
-import Mathlib.LinearAlgebra.TensorProduct.Prod
-import Mathlib.RingTheory.Flat.Basic
+module
+
+public import Amenability.SubcoalgebraIntersectionReduction
+public import Mathlib.RingTheory.Coalgebra.CoassocSimps
 
 /-!
 # Intersections of tensor squares over a field
@@ -22,6 +23,8 @@ The proof does not choose bases.  It uses that every vector space over a field
 is free, hence flat, so tensoring preserves the exact sequence
 `C → H → H/C`.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct
 

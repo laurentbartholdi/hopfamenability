@@ -3,12 +3,16 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.FiniteSubcoalgebra
-import Amenability.SubcoalgebraCoalgHom
+
+module
+public import Amenability.FiniteSubcoalgebra
+public import Amenability.SubmoduleFinrank
 
 /-!
 # Complete flags of finite subcoalgebras
 -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 
@@ -42,8 +46,7 @@ theorem IsSubcoalgebra.map_coalgHom
         TensorProduct.map f.toLinearMap f.toLinearMap
           (TensorProduct.mapIncl P P q) := by
     clear hq hy y hP
-    induction q using TensorProduct.induction_on with
-    | zero => exact map_zero _
+    induction q using TensorProduct.inductionOn with
     | add q q' hq hq' => simpa only [map_add] using congrArg₂ (fun a b ↦ a + b) hq hq'
     | tmul x x' => rfl
   calc

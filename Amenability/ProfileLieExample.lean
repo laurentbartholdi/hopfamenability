@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.ShiftProfileAlgebra
-import Amenability.LieGrowth
-import Mathlib.Algebra.Lie.Matrix
-import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+module
+
+public import Amenability.ShiftProfileAlgebra
+public import Amenability.LieGrowth
 
 /-!
 # The exponential locally-finite-by-one Lie algebra
@@ -16,6 +16,8 @@ This file encodes products in the shift-profile algebra by commutators of
 four elementary matrices.  It supplies the concrete example used in
 Theorem F.
 -/
+
+@[expose] public section
 
 namespace HopfAmenability.ProfileLieExample
 
@@ -844,6 +846,8 @@ instance moduleFinite_kernelEntrySpace
   exact Module.Finite.map (⊤ : Submodule k ((Fin 3 × Fin 3) →₀ P))
     (kernelEntriesSum k P)
 
+set_option synthInstance.maxHeartbeats 100000 in
+-- The nested submodule and matrix instances need extra synthesis time on Lean 4.35.
 theorem kernelEntrySpace_le_profileIdeal
     (P : Submodule k (exampleKernel k)) :
     kernelEntrySpace k P ≤ profileIdeal k := by

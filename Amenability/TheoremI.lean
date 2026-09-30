@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.ProfileLieExample
-import Amenability.TheoremG
+module
+
+public import Amenability.ProfileLieExample
+public import Amenability.TheoremG
 
 /-!
 # Theorem I: an amenable Lie algebra of exponential growth
@@ -13,6 +15,8 @@ import Amenability.TheoremG
 This file packages the explicit locally-finite-by-one construction of an
 amenable finitely generated Lie algebra of exponential growth.
 -/
+
+@[expose] public section
 
 namespace HopfAmenability
 

@@ -3,11 +3,15 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.CoefficientCoalgebra
+
+module
+public import Amenability.CoefficientCoalgebra
 
 /-!
 # The fundamental theorem of coalgebras
 -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 
@@ -46,8 +50,7 @@ theorem exists_finiteSubcoalgebra_containing_rightSubcomodule
           ((Coalgebra.counit (R := k) (A := C)).rTensor C
             ((D.carrier.subtype.lTensor C) q)) := by
     intro q
-    induction q using TensorProduct.induction_on with
-    | zero => simp
+    induction q using TensorProduct.inductionOn with
     | add q r hq hr => simp [hq, hr]
     | tmul c d' => rfl
   let d : D.carrier := TensorProduct.lid k D.carrier

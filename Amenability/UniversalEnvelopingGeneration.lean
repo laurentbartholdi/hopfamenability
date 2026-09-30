@@ -4,14 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.UniversalEnvelopingCoalgebra
-import Amenability.SubmoduleFinrank
-import Mathlib.LinearAlgebra.TensorProduct.Finiteness
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.RingTheory.TensorProduct.Finite
+module
+
+public import Amenability.UniversalEnvelopingCoalgebra
+public import Amenability.SubmoduleFinrank
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
 /-! # Finite-word generation in universal enveloping algebras -/
+
+@[expose] public section
 
 open Coalgebra Module
 namespace HopfAmenability

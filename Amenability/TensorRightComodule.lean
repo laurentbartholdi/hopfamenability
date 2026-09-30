@@ -3,18 +3,18 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.ComoduleMap
-import Amenability.SubmoduleFinrank
-import Amenability.TensorContraction
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.RingTheory.Flat.Basic
+
+module
+public import Amenability.ComoduleMap
+public import Amenability.SubmoduleFinrank
+public import Amenability.TensorContraction
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Tensor copies of the regular right comodule
 -/
+
+@[expose] public section
 
 open Module TensorProduct
 
@@ -50,8 +50,7 @@ noncomputable instance tensorRightComodule : RightComodule k C (W ⊗[k] C) wher
   coassoc := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp [tensorRightComoduleCoaction]
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         simpa only [map_add] using congrArg₂ (· + ·) hz hz'
     | tmul w c =>
@@ -67,8 +66,7 @@ noncomputable instance tensorRightComodule : RightComodule k C (W ⊗[k] C) wher
                 ((Coalgebra.comul (R := k) (A := C)).rTensor C
                   q)) := by
           intro q
-          induction q using TensorProduct.induction_on with
-          | zero => simp [tensorRightComoduleCoaction, prepend]
+          induction q using TensorProduct.inductionOn with
           | add q q' hq1 hq2 =>
               simpa only [tmul_add, map_add] using congrArg₂ (· + ·) hq1 hq2
           | tmul c₁ c₂ =>
@@ -77,8 +75,7 @@ noncomputable instance tensorRightComodule : RightComodule k C (W ⊗[k] C) wher
                 prepend, LinearMap.comp_apply]
               generalize hr : Coalgebra.comul (R := k) (A := C) c₁ = r
               clear hr c₁
-              induction r using TensorProduct.induction_on with
-              | zero => simp
+              induction r using TensorProduct.inductionOn with
               | add r r' hr1 hr2 =>
                   simpa only [map_add, add_tmul, tmul_add] using
                     congrArg₂ (· + ·) hr1 hr2
@@ -89,8 +86,7 @@ noncomputable instance tensorRightComodule : RightComodule k C (W ⊗[k] C) wher
               prepend ((Coalgebra.comul (R := k) (A := C)).lTensor C
                 q) := by
           intro q
-          induction q using TensorProduct.induction_on with
-          | zero => simp [prepend]
+          induction q using TensorProduct.inductionOn with
           | add q q' hq1 hq2 =>
               simpa only [tmul_add, map_add] using congrArg₂ (· + ·) hq1 hq2
           | tmul c₁ c₂ =>
@@ -98,8 +94,7 @@ noncomputable instance tensorRightComodule : RightComodule k C (W ⊗[k] C) wher
                 LinearMap.lTensor_tmul, prepend, LinearMap.comp_apply]
               generalize hr : Coalgebra.comul (R := k) (A := C) c₂ = r
               clear hr c₂
-              induction r using TensorProduct.induction_on with
-              | zero => simp
+              induction r using TensorProduct.inductionOn with
               | add r r' hr1 hr2 =>
                   simpa only [map_add, tmul_add] using
                     congrArg₂ (· + ·) hr1 hr2
@@ -118,8 +113,7 @@ noncomputable instance tensorRightComodule : RightComodule k C (W ⊗[k] C) wher
   counit := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp [tensorRightComoduleCoaction]
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         simpa only [map_add, LinearMap.id_apply] using
           congrArg₂ (· + ·) hz hz'
@@ -133,8 +127,7 @@ noncomputable instance tensorRightComodule : RightComodule k C (W ⊗[k] C) wher
               w ⊗ₜ[k] TensorProduct.rid k C
                 ((Coalgebra.counit (R := k) (A := C)).lTensor C q) := by
           intro q
-          induction q using TensorProduct.induction_on with
-          | zero => simp
+          induction q using TensorProduct.inductionOn with
           | add q q' hq hq' =>
               simpa only [tmul_add, map_add] using congrArg₂ (· + ·) hq hq'
           | tmul c₁ c₂ =>
@@ -167,8 +160,7 @@ theorem rTensor_isRightComoduleMap
     IsRightComoduleMap (C := C) (f.rTensor C) := by
   apply LinearMap.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' =>
       simpa only [map_add] using congrArg₂ (· + ·) hz hz'
   | tmul w c =>
@@ -176,8 +168,7 @@ theorem rTensor_isRightComoduleMap
         tensorRightComodule_coaction_tmul]
       generalize hq : Coalgebra.comul (R := k) (A := C) c = q
       clear hq c
-      induction q using TensorProduct.induction_on with
-      | zero => rfl
+      induction q using TensorProduct.inductionOn with
       | add q q' hq1 hq2 =>
           simpa only [map_add, tmul_add] using congrArg₂ (· + ·) hq1 hq2
       | tmul c₁ c₂ => rfl
@@ -190,8 +181,7 @@ theorem leftContract_isRightComoduleMap
       (TensorProduct.leftContract ell : W ⊗[k] C →ₗ[k] C) := by
   apply LinearMap.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' =>
       simpa only [map_add] using congrArg₂ (· + ·) hz hz'
   | tmul w c =>
@@ -202,8 +192,7 @@ theorem leftContract_isRightComoduleMap
       rw [map_smul]
       generalize hq : Coalgebra.comul (R := k) (A := C) c = q
       clear hq c
-      induction q using TensorProduct.induction_on with
-      | zero => rfl
+      induction q using TensorProduct.inductionOn with
       | add q q' hq1 hq2 =>
           simpa only [map_add, smul_add, tmul_add] using
             congrArg₂ (· + ·) hq1 hq2
@@ -230,8 +219,7 @@ theorem tensorSubspace_bot :
   rw [eq_bot_iff]
   rintro _ ⟨z, rfl⟩
   change (⊥ : Submodule k C).subtype.lTensor W z = 0
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' =>
       simpa only [map_add, zero_add] using congrArg₂ (· + ·) hz hz'
   | tmul w c =>
@@ -307,8 +295,7 @@ theorem tensorKernelProjection_decomposition
     ((LinearMap.ker ell).subtype.rTensor X)
         ((tensorKernelProjection ell a ha).rTensor X z) +
       a ⊗ₜ[k] TensorProduct.leftContract ell z = z := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' =>
       simp only [map_add, tmul_add]
       calc
@@ -339,8 +326,7 @@ theorem ker_leftContract_eq_range_rTensor
     exact hdecomp
   · rintro _ ⟨z, rfl⟩
     rw [LinearMap.mem_ker]
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' => simp [hz, hz']
     | tmul w x => simp
 

@@ -4,12 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.SubcoalgebraCoalgebra
-import Mathlib.RingTheory.Coalgebra.TensorProduct
+module
+
+public import Amenability.SubcoalgebraCoalgebra
 
 /-!
 # Restricting the codomain of a coalgebra homomorphism to a subcoalgebra
 -/
+
+@[expose] public section
 
 open Coalgebra LinearMap TensorProduct
 

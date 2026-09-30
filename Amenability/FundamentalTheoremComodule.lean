@@ -3,14 +3,17 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.Comodule
-import Amenability.TensorIndependentDecomposition
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+
+module
+public import Amenability.Comodule
+public import Amenability.TensorIndependentDecomposition
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # The fundamental theorem for comodules
 -/
+
+@[expose] public section
 
 open Module TensorProduct
 
@@ -42,8 +45,7 @@ theorem TensorProduct.rightContract_lTensor_assoc_tmul
     (TensorProduct.rightContract f).lTensor M
         (TensorProduct.assoc k M C C (z ⊗ₜ[k] d)) =
       f d • z := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy =>
       rw [add_tmul, map_add, map_add, hx, hy, smul_add]
   | tmul m c => simp

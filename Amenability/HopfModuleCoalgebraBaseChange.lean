@@ -3,14 +3,17 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.CoalgebraBaseChange
-import Amenability.HopfActionSubspace
-import Mathlib.Algebra.Module.RingHom
-import Mathlib.RingTheory.TensorProduct.Maps
+
+module
+public import Amenability.CoalgebraBaseChange
+public import Amenability.HopfActionSubspace
+public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 
 /-!
 # Base change of Hopf-module coalgebras
 -/
+
+@[expose] public section
 
 open Coalgebra TensorProduct
 
@@ -35,8 +38,7 @@ local instance baseChange_scalarTower : IsScalarTower k K (K ⊗[k] M) :=
 
 local instance baseChange_smulComm_scalars : SMulCommClass K k (K ⊗[k] M) :=
   ⟨fun a r z => by
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' => simp [hz, hz']
     | tmul b m => simp [smul_tmul', smul_eq_mul]⟩
 
@@ -99,8 +101,7 @@ omit [Coalgebra k M] [IsHopfModuleCoalgebra k H M] in
 theorem baseChange_actionTower :
     IsScalarTower K (K ⊗[k] H) (K ⊗[k] M) :=
   IsScalarTower.of_algebraMap_smul (fun a z => by
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         change ((a ⊗ₜ[k] (1 : H)) : K ⊗[k] H) • (z + z') = a • (z + z')
         change ((a ⊗ₜ[k] (1 : H)) : K ⊗[k] H) • z = a • z at hz
@@ -120,17 +121,14 @@ theorem baseChangeIsHopfModuleCoalgebra :
   counit_action := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' => simpa only [map_add] using congrArg₂ (fun x y => x + y) hz hz'
     | tmul x y =>
-        induction x using TensorProduct.induction_on with
-        | zero => simp
+        induction x using TensorProduct.inductionOn with
         | add x x' hx hx' =>
             simpa only [add_tmul, map_add] using congrArg₂ (fun p q => p + q) hx hx'
         | tmul a h =>
-          induction y using TensorProduct.induction_on with
-          | zero => simp
+          induction y using TensorProduct.inductionOn with
           | add y y' hy hy' =>
               simpa only [tmul_add, map_add] using congrArg₂ (fun p q => p + q) hy hy'
           | tmul b m =>
@@ -143,18 +141,15 @@ theorem baseChangeIsHopfModuleCoalgebra :
   comul_action := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' => simpa only [map_add] using congrArg₂ (fun x y => x + y) hz hz'
     | tmul x y =>
-        induction x using TensorProduct.induction_on with
-        | zero => simp
+        induction x using TensorProduct.inductionOn with
         | add x x' hx hx' =>
             simpa only [add_smul, map_add, add_tmul] using
               congrArg₂ (fun p q => p + q) hx hx'
         | tmul a h =>
-          induction y using TensorProduct.induction_on with
-          | zero => simp
+          induction y using TensorProduct.inductionOn with
           | add y y' hy hy' =>
               simpa only [smul_add, map_add, tmul_add] using
                 congrArg₂ (fun p q => p + q) hy hy'
@@ -167,14 +162,12 @@ theorem baseChangeIsHopfModuleCoalgebra :
               generalize hh : Coalgebra.comul (R := k) (A := H) h = qh
               generalize hm : Coalgebra.comul (R := k) (A := M) m = qm
               clear hh hm h m
-              induction qh using TensorProduct.induction_on with
-              | zero => simp
+              induction qh using TensorProduct.inductionOn with
               | add qh qh' hqh hqh' =>
                   simpa only [add_tmul, tmul_add, map_add] using
                     congrArg₂ (fun p q => p + q) hqh hqh'
               | tmul h₁ h₂ =>
-                induction qm using TensorProduct.induction_on with
-                | zero => simp
+                induction qm using TensorProduct.inductionOn with
                 | add qm qm' hqm hqm' =>
                     simpa only [tmul_add, map_add] using
                       congrArg₂ (fun p q => p + q) hqm hqm'
@@ -200,14 +193,12 @@ theorem actionSubspace_baseChange
     intro x hx y hy
     rcases hx with ⟨xp, rfl⟩
     rcases hy with ⟨yq, rfl⟩
-    induction xp using TensorProduct.induction_on with
-    | zero => simp
+    induction xp using TensorProduct.inductionOn with
     | add xp xp' hxp hxp' =>
         convert (baseChangeSubspace K (actionSubspace P Q)).add_mem hxp hxp' using 1
         all_goals simp only [map_add, LinearMap.add_apply]
     | tmul a p =>
-      induction yq using TensorProduct.induction_on with
-      | zero => simp
+      induction yq using TensorProduct.inductionOn with
       | add yq yq' hyq hyq' =>
           convert (baseChangeSubspace K (actionSubspace P Q)).add_mem hyq hyq' using 1
           all_goals simp only [map_add]
@@ -217,8 +208,7 @@ theorem actionSubspace_baseChange
               actionSubspace P Q), ?_⟩
           simp [baseChange_smul_tmul]
   · rintro z ⟨w, rfl⟩
-    induction w using TensorProduct.induction_on with
-    | zero => simp
+    induction w using TensorProduct.inductionOn with
     | add w w' hw hw' =>
         rw [map_add]
         exact (Submodule.map₂ (Algebra.lsmul K K (K ⊗[k] M)).toLinearMap
@@ -229,8 +219,7 @@ theorem actionSubspace_baseChange
       change a ⊗ₜ[k] (q : M) ∈ _
       rw [← hv]
       clear q hv
-      induction v using TensorProduct.induction_on with
-      | zero => simp
+      induction v using TensorProduct.inductionOn with
       | add v v' hv hv' =>
           rw [map_add, tmul_add]
           exact (Submodule.map₂ (Algebra.lsmul K K (K ⊗[k] M)).toLinearMap

@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.WeightedPBW
+module
+
+public import Amenability.WeightedPBW
 
 /-!
 # Growth of weighted PBW words
@@ -13,6 +15,8 @@ This file supplies the combinatorial half of Smith's theorem: ordered
 commutative words in a positively weighted alphabet have subexponential
 growth when the number of letters of bounded weight does.
 -/
+
+@[expose] public section
 
 namespace UniversalEnvelopingAlgebra
 
@@ -339,7 +343,7 @@ theorem prod_geom_le_fixed_mul_two
   have hgeom : (∏ i : WeightSublevel weight n,
       ∑ e : Fin (n + 1), (t ^ weight i.1) ^ (e : ℕ)) ≤
       ∏ i : WeightSublevel weight n, denom i := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro i _hi
       exact Finset.sum_nonneg fun e _ => pow_nonneg (pow_nonneg ht0 _) _
     · intro i _hi
@@ -374,7 +378,7 @@ theorem prod_geom_le_fixed_mul_two
       have hiK := (Finset.mem_filter.mp hi).2
       simp [e, denom, hiK]
     rw [heq]
-    apply Finset.prod_le_prod_of_subset_of_one_le (Finset.subset_univ _)
+    apply Finset.prod_le_prod_of_subset_of_one_le₀ (Finset.subset_univ _)
     · intro i _hi
       exact inv_nonneg.mpr (by
         have := htPow1 i.1

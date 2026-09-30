@@ -4,14 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.TheoremA
-import Amenability.HopfModuleMap
-import Amenability.TensorRightComodule
-import Amenability.HopfCodimOneActionTransfer
-import Amenability.HopfModuleCoalgebraBaseChange
-import Amenability.CocommutativeSplittingFlag
-import Mathlib.LinearAlgebra.TensorProduct.Prod
-import Mathlib.RingTheory.Flat.Basic
+module
+
+public import Amenability.TheoremA
+public import Amenability.HopfModuleMap
+public import Amenability.HopfModuleCoalgebraBaseChange
 
 /-!
 # Theorem B: quotients of amenable Hopf-module coalgebras
@@ -19,6 +16,8 @@ import Mathlib.RingTheory.Flat.Basic
 This file formalizes preservation of amenability by surjective, equivariant
 coalgebra morphisms between Hopf-module coalgebras.
 -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 open scoped HopfModuleBaseChange
@@ -59,13 +58,11 @@ theorem baseChange
     IsHopfModuleMap (k := K) (H := K ⊗[k] H)
       (M := K ⊗[k] M) (Q := K ⊗[k] Q) (f.baseChange K) := by
   intro h m
-  induction h using TensorProduct.induction_on with
-  | zero => simp
+  induction h using TensorProduct.inductionOn with
   | add h h' hh hh' =>
       simpa only [add_smul, map_add] using congrArg₂ (· + ·) hh hh'
   | tmul a x =>
-      induction m using TensorProduct.induction_on with
-      | zero => simp
+      induction m using TensorProduct.inductionOn with
       | add m m' hm hm' =>
           simpa only [smul_add, map_add] using congrArg₂ (· + ·) hm hm'
       | tmul b y =>
@@ -197,14 +194,12 @@ theorem diagonalSubcoalgebraActionBy_eq
           (TensorProduct.map A.carrier.subtype A.carrier.subtype
               (Coalgebra.comul (R := k) (A := A.carrier) a) ⊗ₜ[k] z))
   generalize Coalgebra.comul (R := k) (A := A.carrier) a = d
-  induction d using TensorProduct.induction_on with
-  | zero => simp
+  induction d using TensorProduct.inductionOn with
   | add x y hx hy =>
       simpa only [add_tmul, map_add] using
         congrArg₂ (fun p q : M ⊗[k] Q => p + q) hx hy
   | tmul x y =>
-      induction z using TensorProduct.induction_on with
-      | zero => simp
+      induction z using TensorProduct.inductionOn with
       | add z w hz hw =>
           simpa only [tmul_add, map_add] using
             congrArg₂ (fun p q : M ⊗[k] Q => p + q) hz hw
@@ -246,18 +241,14 @@ theorem quotient_diagonalSubcoalgebraAction_codimOne
           (((codimOneLower A' A).subtype.lTensor A.carrier v) ⊗ₜ[k]
             TensorProduct.mapIncl P C w)) = 0 := by
     intro v
-    induction v using TensorProduct.induction_on with
-    | zero =>
-        intro w
-        simp
+    induction v using TensorProduct.inductionOn with
     | add v v' hv hv' =>
         intro w
         simp only [map_add, add_tmul]
         rw [hv w, hv' w, add_zero]
     | tmul x y =>
         intro w
-        induction w using TensorProduct.induction_on with
-        | zero => simp
+        induction w using TensorProduct.inductionOn with
         | add w w' hw hw' =>
             simpa only [map_add, tmul_add, zero_add] using
               congrArg₂ (fun p q : M ⊗[k] (Q ⧸ D) => p + q) hw hw'
@@ -274,8 +265,7 @@ theorem quotient_diagonalSubcoalgebraAction_codimOne
         (((Algebra.lsmul k k M (g : H)).comp P.subtype).rTensor (Q ⧸ D))
           (((D.mkQ.comp (actionOnSubspace (k := k) (a : H) C)).lTensor P) w) := by
     intro w
-    induction w using TensorProduct.induction_on with
-    | zero => simp
+    induction w using TensorProduct.inductionOn with
     | add w w' hw hw' =>
         simpa only [map_add, tmul_add] using
           congrArg₂ (fun p q : M ⊗[k] (Q ⧸ D) => p + q) hw hw'
@@ -352,8 +342,7 @@ theorem mapIncl_tensorSubspaceEquiv_ambient
       TensorProduct.mapIncl P₀ (ambientImage R C)
         (TensorProduct.map LinearMap.id
           (ambientImageEquiv R C).toLinearMap z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' =>
       simpa only [map_add, Submodule.coe_add] using
         congrArg₂ (fun x y : M ⊗[k] Q => x + y) hz hz'
@@ -390,8 +379,7 @@ theorem tensorSubspaceEquiv_mem_ambientImage
   change (ambientImage C K).subtype.lTensor P w' =
     C.subtype.lTensor P (K.subtype.lTensor P w)
   dsimp [w']
-  induction w using TensorProduct.induction_on with
-  | zero => simp
+  induction w using TensorProduct.inductionOn with
   | add w w' hw hw' => simp only [map_add, hw, hw']
   | tmul p x => rfl
 
@@ -503,8 +491,7 @@ theorem quotient_actionBetweenSubspaces_natural
         (ambientImageEquiv R C).toLinearMap z) =
     ((ambientQuotientMap S D).lTensor P₀)
       (((D.mkQ.comp (actionBetweenSubspaces (k := k) a R S C ha)).lTensor P₀) z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' =>
       simpa only [map_add] using
         congrArg₂ (fun x y : P₀ ⊗[k] (Q ⧸ ambientImage S D) => x + y) hz hz'
@@ -515,8 +502,7 @@ theorem tensorSubspace_sup (U V : Submodule k Q) :
       tensorSubspace (k := k) P U ⊔ tensorSubspace (k := k) P V := by
   apply le_antisymm
   · rintro _ ⟨z, rfl⟩
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         simpa only [map_add] using add_mem hz hz'
     | tmul p q =>
@@ -570,8 +556,7 @@ theorem mapIncl_mem_tensorSubspace_ambient_iff
           (TensorProduct.mapIncl P₀ S z) =
         (P₀.subtype.rTensor (Q ⧸ ambientImage S D))
           (qmap.lTensor P₀ (D.mkQ.lTensor P₀ z)) := by
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         simpa only [map_add] using
           congrArg₂ (fun x y : M ⊗[k] (Q ⧸ ambientImage S D) => x + y) hz hz'
@@ -653,8 +638,7 @@ theorem tensorSubspace_le_iff [FiniteDimensional k P]
     have hcontract_mem : ∀ z : P ⊗[k] V,
         TensorProduct.leftContract ell ((V.subtype.lTensor P) z) ∈ V := by
       intro z
-      induction z using TensorProduct.induction_on with
-      | zero => simp
+      induction z using TensorProduct.inductionOn with
       | add z z' ih ih' =>
           simpa only [map_add] using V.add_mem ih ih'
       | tmul p v =>
@@ -1201,8 +1185,7 @@ theorem range_mapIncl_mono
   let iR : R →ₗ[k] R' :=
     LinearMap.codRestrict R' R.subtype (fun r => hR r.2)
   refine ⟨TensorProduct.map iP iR z, ?_⟩
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' => simpa only [map_add] using congrArg₂ (· + ·) hz hz'
   | tmul p r => rfl
 
@@ -1536,8 +1519,7 @@ theorem coefficientDensity_secondFactor_transfer
           ((tensorSubspaceEquiv (k := k) (P := P₀) C).apply_symm_apply xC)
       dsimp [T₀]
       rw [← hxrepr]
-      induction zC using TensorProduct.induction_on with
-      | zero => simp
+      induction zC using TensorProduct.inductionOn with
       | add z z' hz hz' => simpa only [map_add] using congrArg₂ (· + ·) hz hz'
       | tmul p c => rfl
     refine ⟨?_, ?_⟩
@@ -1546,8 +1528,7 @@ theorem coefficientDensity_secondFactor_transfer
       refine ⟨TensorProduct.map LinearMap.id
         (LinearMap.codRestrict D' f (fun c =>
           Submodule.mem_sup_right ⟨c, rfl⟩)) zC, ?_⟩
-      induction zC using TensorProduct.induction_on with
-      | zero => simp
+      induction zC using TensorProduct.inductionOn with
       | add z z' hz hz' => simpa only [map_add] using congrArg₂ (· + ·) hz hz'
       | tmul p c => rfl
   let T : XC →ₗ[k] YD' := LinearMap.codRestrict YD' T₀ htarget
@@ -1569,8 +1550,7 @@ theorem coefficientDensity_secondFactor_transfer
       change T₀ x = _
       dsimp [T₀]
       rw [← hxrepr]
-      induction zC using TensorProduct.induction_on with
-      | zero => simp
+      induction zC using TensorProduct.inductionOn with
       | add z z' hz hz' => simpa only [map_add] using congrArg₂ (· + ·) hz hz'
       | tmul p c => rfl
     have hzero : ((D.mkQ.comp f).lTensor P₀) zC = 0 := by
@@ -1581,8 +1561,7 @@ theorem coefficientDensity_secondFactor_transfer
       rw [hmap] at hxzero
       have hcomp : ((D.mkQ.comp f).lTensor P₀) zC =
           D.mkQ.lTensor P₀ (TensorProduct.map LinearMap.id f zC) := by
-        induction zC using TensorProduct.induction_on with
-        | zero => simp
+        induction zC using TensorProduct.inductionOn with
         | add z z' hz hz' =>
             simpa only [map_add] using congrArg₂ (· + ·) hz hz'
         | tmul p c => rfl
@@ -1826,8 +1805,7 @@ theorem exists_action_ratio_le_of_finite_extension
     apply le_antisymm
     · rintro _ ⟨z, hz, rfl⟩
       clear hz
-      induction z using TensorProduct.induction_on with
-      | zero => simp
+      induction z using TensorProduct.inductionOn with
       | add z z' hz hz' => simpa only [map_add] using add_mem hz hz'
       | tmul p r =>
           have hp : (p : K) = 0 := by
@@ -1860,8 +1838,7 @@ theorem exists_action_ratio_le_of_finite_extension
           (actionFromSubspace (k := k) (a : H) R S (fun r => hact a r)) x) =
       ((1 : K) ⊗ₜ[k] (a : H) : K ⊗[k] H) •
         TensorProduct.mapIncl P R x := by
-      induction (x : P ⊗[k] R) using TensorProduct.induction_on with
-      | zero => simp
+      induction (x : P ⊗[k] R) using TensorProduct.inductionOn with
       | add z z' hz hz' =>
           simpa only [map_add, smul_add] using congrArg₂ (· + ·) hz hz'
       | tmul p r => simp [baseChange_smul_tmul]
@@ -1941,8 +1918,7 @@ theorem coactionAlong_injective (q : M →ₗc[k] Q) :
             (q.toLinearMap.lTensor M z) =
           (Coalgebra.counit (R := k) (A := M)).lTensor M z := by
       intro z
-      induction z using TensorProduct.induction_on with
-      | zero => simp
+      induction z using TensorProduct.inductionOn with
       | add z z' hz hz' =>
           simpa only [map_add] using congrArg₂ (fun a b => a + b) hz hz'
       | tmul a b =>
@@ -1978,14 +1954,12 @@ theorem coactionAlong_smul (q : M →ₗc[k] Q)
   generalize hh : Coalgebra.comul (R := k) (A := H) h = dh
   generalize hm : Coalgebra.comul (R := k) (A := M) m = dm
   clear hh hm h m
-  induction dh using TensorProduct.induction_on with
-  | zero => simp
+  induction dh using TensorProduct.inductionOn with
   | add dh dh' hdh hdh' =>
       simpa only [add_tmul, map_add] using
         congrArg₂ (fun a b => a + b) hdh hdh'
   | tmul h₁ h₂ =>
-      induction dm using TensorProduct.induction_on with
-      | zero => simp
+      induction dm using TensorProduct.inductionOn with
       | add dm dm' hdm hdm' =>
           simpa only [tmul_add, map_add] using
             congrArg₂ (fun a b => a + b) hdm hdm'
@@ -2072,8 +2046,7 @@ theorem exists_action_ratio_le_of_completeFlag
     apply le_antisymm
     · rintro _ ⟨z, hz, rfl⟩
       clear hz
-      induction z using TensorProduct.induction_on with
-      | zero => simp
+      induction z using TensorProduct.inductionOn with
       | add z z' hz hz' => simpa only [map_add] using add_mem hz hz'
       | tmul p r =>
           have hp : (p : M) = 0 := by
@@ -2202,8 +2175,7 @@ theorem exists_action_ratio_le
   have hqKlinear : qK.toLinearMap = q.toLinearMap.baseChange K := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         simpa only [map_add] using congrArg₂ (· + ·) hz hz'
     | tmul a m => rfl

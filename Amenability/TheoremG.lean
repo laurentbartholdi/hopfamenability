@@ -4,11 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.TheoremD
-import Amenability.TheoremE
-import Amenability.LieAmenabilityPermanence
+module
+
+public import Amenability.TheoremE
+public import Amenability.LieAmenabilityPermanence
+public import Amenability.UniversalEnvelopingGrowth
+public import Mathlib.Data.Finset.Functor
 
 /-! # Theorem G: permanence properties for amenable Lie algebras -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 

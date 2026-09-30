@@ -4,11 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.TheoremC
-import Amenability.GroupAmenability
-import Mathlib.Algebra.MonoidAlgebra.MapDomain
+module
+
+public import Amenability.GroupAmenability
+public import Amenability.TheoremB
 
 /-! # Permutation-module amenability infrastructure -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 namespace HopfAmenability

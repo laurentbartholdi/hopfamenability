@@ -4,12 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Mathlib.Algebra.Lie.Derivation.Basic
-import Mathlib.Algebra.Lie.Matrix
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.TrivSqZeroExt.Basic
-import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
-import Mathlib.Tactic.NoncommRing
+module
+
+public import Mathlib.Algebra.Lie.Derivation.Basic
+public import Mathlib.Algebra.Lie.Matrix
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.TrivSqZeroExt.Basic
+public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
+public import Mathlib.Tactic.NoncommRing
 
 /-!
 # Derivations of exterior algebras
@@ -19,6 +21,8 @@ ordinary derivation of its exterior algebra.  We construct the extension by
 mapping into the trivial square-zero extension: the first coordinate is the
 generator and the second coordinate is its prescribed derivative.
 -/
+
+@[expose] public section
 
 namespace ExteriorAlgebra
 

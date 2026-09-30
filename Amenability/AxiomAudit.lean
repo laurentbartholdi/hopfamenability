@@ -4,18 +4,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.TheoremA
-import Amenability.TheoremB
-import Amenability.TheoremC
-import Amenability.TheoremD
-import Amenability.TheoremE
-import Amenability.TheoremF
-import Amenability.TheoremG
-import Amenability.TheoremH
-import Amenability.TheoremI
-import Amenability.TheoremJ
-import Amenability.GroupPermanence
-import Amenability.GroupCleftExactSequence
+module
+
+public import Amenability.TheoremA
+public import Amenability.TheoremB
+public import Amenability.TheoremC
+public import Amenability.TheoremD
+public import Amenability.TheoremE
+public import Amenability.TheoremF
+public import Amenability.TheoremG
+public import Amenability.TheoremH
+public import Amenability.TheoremI
+public import Amenability.TheoremJ
+public import Amenability.GroupPermanence
+public import Amenability.GroupCleftExactSequence
 
 /-!
 # Axiom audit for the manuscript's main theorems
@@ -24,6 +26,8 @@ This file is extended as Theorems A--J acquire their final public endpoints.
 The output of each command must contain no project-local assumptions except
 the two explicitly authorized in the project handoff.
 -/
+
+@[expose] public section
 
 #print axioms HopfAmenability.isAmenableHopfModuleCoalgebra_iff_hasActionFolnerSubspaces
 #print axioms HopfAmenability.exists_finiteSubcoalgebra_expansion_ratio_le

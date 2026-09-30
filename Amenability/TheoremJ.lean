@@ -4,8 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.AugmentationLeadingSymbols
-import Amenability.TheoremB
+module
+
+public import Amenability.AugmentationLeadingSymbols
+public import Amenability.TheoremB
+public import Amenability.AugmentationGradedHopfModuleCoalgebra
 
 /-!
 # Theorem J: amenability of the associated graded module coalgebra
@@ -14,6 +17,8 @@ This file exposes the final main theorem of the accompanying article using
 the concrete augmentation filtration, separated quotient, and associated
 graded structures constructed in the supporting files.
 -/
+
+@[expose] public section
 
 namespace HopfAmenability
 

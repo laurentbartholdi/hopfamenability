@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.SubmoduleFinrank
-import Mathlib.RingTheory.Coalgebra.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Map
+module
+
+public import Mathlib.RingTheory.Coalgebra.Basic
 
 /-!
 # Subcoalgebras as a predicate on submodules
@@ -18,6 +18,8 @@ lands in its tensor square, so we use the predicate `IsSubcoalgebra`.
 The nontrivial theorem that intersections are subcoalgebras is deliberately
 left for a separate file.  The zero subspace and sums are handled here.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct
 

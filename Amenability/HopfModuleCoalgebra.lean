@@ -3,15 +3,16 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
-import Mathlib.RingTheory.HopfAlgebra.GroupLike
-import Mathlib.RingTheory.Bialgebra.TensorProduct
-import Mathlib.RingTheory.Coalgebra.Hom
-import Mathlib.RingTheory.Coalgebra.TensorProduct
+
+module
+public import Mathlib.RingTheory.HopfAlgebra.GroupLike
+public import Mathlib.RingTheory.Bialgebra.TensorProduct
 
 /-!
 # Coalgebras carrying a compatible Hopf-module structure
 -/
+
+@[expose] public section
 
 open Coalgebra TensorProduct
 

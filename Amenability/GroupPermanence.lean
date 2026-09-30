@@ -4,10 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.TheoremE
-import Amenability.TheoremF
+module
+
+public import Amenability.TheoremF
+public import Amenability.TheoremD
 
 /-! # Group permanence through group Hopf algebras -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 

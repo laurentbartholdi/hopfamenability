@@ -3,7 +3,9 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.DensityFiltration
+
+module
+public import Amenability.DensityExistence
 
 /-!
 # From the transfer inequality to density-filtration functoriality
@@ -24,6 +26,8 @@ implies that the density score of `C` is at least the score of `C ∩ D`.
 Supermodularity then forces `C ⊔ D` to be another maximizer, and the
 largest-maximizer property gives `C ≤ D`.
 -/
+
+@[expose] public section
 
 open Module
 

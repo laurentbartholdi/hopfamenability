@@ -4,9 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.TheoremB
-import Amenability.GroupAmenability
-import Mathlib.Algebra.MonoidAlgebra.MapDomain
+module
+
+public import Amenability.TheoremB
+public import Amenability.HopfAlgebraAmenability
 
 /-!
 # Permutation-module quotient infrastructure
@@ -15,6 +16,8 @@ This file proves the finite-configuration linearization lemma and uses it to
 show that a quotient of a permutation module is amenable as soon as one
 nonzero orbit in its image is amenable.
 -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 
@@ -51,12 +54,10 @@ instance firstFactorTensor_isHopfModuleCoalgebra :
   have hf : f.toLinearMap = hopfModuleAction := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add x y hx hy => rw [map_add, map_add, hx, hy]
     | tmul h x =>
-      induction x using TensorProduct.induction_on with
-      | zero => simp
+      induction x using TensorProduct.inductionOn with
       | add x y hx hy => rw [tmul_add, map_add, map_add, hx, hy]
       | tmul a m => rfl
   constructor
@@ -151,8 +152,7 @@ theorem isAmenable_moduleCoalgebra_of_isAmenableHopfAlgebra
   let q : H ⊗[k] M →ₗc[k] M := hopfModuleActionCoalgHom
   apply IsAmenableHopfModuleCoalgebra.of_surjective_coalgHom q
   · intro a z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add x y hx hy => simp only [map_add, smul_add, hx, hy]
     | tmul h m =>
       change (a * h) • m = a • h • m

@@ -4,10 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.ProjectiveAmenability
-import Amenability.HopfAlgebraAmenability
+module
+
+public import Amenability.ProjectiveAmenability
+public import Amenability.HopfAlgebraAmenability
+public import Amenability.HopfSubalgebraProjectivity
 
 /-! # Theorem D: amenability of Hopf subalgebras -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 

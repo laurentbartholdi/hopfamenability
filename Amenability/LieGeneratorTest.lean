@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.LieAmenability
-import Amenability.UniversalEnvelopingGeneration
+module
+
+public import Amenability.UniversalEnvelopingGeneration
+public import Amenability.TheoremA
 
 /-!
 # The Lie-algebra generator test
@@ -13,6 +15,8 @@ import Amenability.UniversalEnvelopingGeneration
 This file separates the manuscript definition of Lie amenability from
 algebraic amenability of the regular universal-enveloping module.
 -/
+
+@[expose] public section
 
 open Coalgebra Module
 

@@ -3,9 +3,10 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Mathlib.Algebra.Lie.UniversalEnveloping
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.TensorProduct.Basic
+
+module
+public import Mathlib.Algebra.Lie.UniversalEnveloping
+public import Mathlib.RingTheory.HopfAlgebra.Basic
 
 /-!
 # The standard Hopf algebra structure on a universal enveloping algebra
@@ -15,6 +16,8 @@ the universal enveloping algebra of a Lie algebra. The declarations are kept
 in namespace Coalgebra and isolated from the amenability development so that
 they can be proposed for future inclusion in Mathlib.
 -/
+
+@[expose] public section
 
 open TensorProduct
 open Coalgebra

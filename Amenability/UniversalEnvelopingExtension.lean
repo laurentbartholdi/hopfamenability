@@ -4,16 +4,56 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.LieGeneratorTest
-import Amenability.CoalgebraInjective
-import Amenability.UniversalEnvelopingPBW
-import Amenability.ElementaryLieAlgebra
-import Amenability.HopfExactSequence
-import Amenability.CleftNormalBasis
-import Mathlib.LinearAlgebra.Finsupp.Supported
-import Mathlib.LinearAlgebra.Basis.Prod
+module
+
+public import Amenability.UniversalEnvelopingPBW
+public import Amenability.ElementaryLieAlgebra
+public import Amenability.HopfExactSequence
+public import Amenability.HopfActionSubspace
+public import Amenability.TensorProductMap
+public import Mathlib.Algebra.Module.StablyFree.Basic
+public import Mathlib.Algebra.Order.Floor.Extended
+public import Mathlib.Algebra.Order.Interval.Basic
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Combinatorics.Enumerative.DyckWord
+public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
+public import Mathlib.Data.NNRat.Floor
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Geometry.Euclidean.Altitude
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.NumberTheory.Height.Projectivization
+public import Mathlib.NumberTheory.LucasLehmer
+public import Mathlib.NumberTheory.SelbergSieve
+public import Mathlib.RingTheory.Coalgebra.CoassocSimps
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.PiTensorProduct
+public import Mathlib.RingTheory.Radical.NatInt
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.WittVector.IsPoly
+public import Mathlib.Tactic.Echelon.Zsqrtd
+public import Mathlib.Tactic.NormNum.Irrational
+public import Mathlib.Tactic.NormNum.IsCoprime
+public import Mathlib.Tactic.NormNum.IsSquare
+public import Mathlib.Tactic.NormNum.LegendreSymbol
+public import Mathlib.Tactic.NormNum.ModEq
+public import Mathlib.Tactic.NormNum.NatFib
+public import Mathlib.Tactic.NormNum.NatLog
+public import Mathlib.Tactic.NormNum.NatSqrt
+public import Mathlib.Tactic.NormNum.Ordinal
+public import Mathlib.Tactic.NormNum.Parity
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.NormNum.RealSqrt
+public import Mathlib.Tactic.ReduceModChar
+public import Mathlib.Topology.Sheaves.Init
 
 /-! # PBW structure of universal-enveloping extensions -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 namespace HopfAmenability
@@ -69,21 +109,17 @@ noncomputable def LieIdeal.quotientProdEquiv (I : LieIdeal k L) :
   refine LinearEquiv.ofBijective e ?_
   constructor
   · rintro ⟨q, a⟩ ⟨q', a'⟩ h
+    change LieIdeal.linearSection I q + (a : L) =
+      LieIdeal.linearSection I q' + (a' : L) at h
     have hq : q = q' := by
-      have := congrArg (LieIdeal.quotientMkLieHom I) h
-      have ha0 : LieIdeal.quotientMkLieHom I (I.toSubmodule.subtype a) = 0 :=
-        LieIdeal.quotientMk_coe I a
-      have ha0' : LieIdeal.quotientMkLieHom I (I.toSubmodule.subtype a') = 0 :=
-        LieIdeal.quotientMk_coe I a'
-      simpa only [e, LinearMap.add_apply, LinearMap.comp_apply,
-        LinearMap.fst_apply, LinearMap.snd_apply,
-        map_add, LieIdeal.quotientMk_linearSection,
-        ha0, ha0', add_zero] using this
+      have hquot := congrArg (LieIdeal.quotientMkLieHom I) h
+      simpa only [map_add, LieIdeal.quotientMk_linearSection,
+        LieIdeal.quotientMk_coe, add_zero] using hquot
     subst q'
     apply Prod.ext
     · rfl
     apply Subtype.ext
-    simpa [e] using h
+    exact add_left_cancel h
   · intro x
     let q : L ⧸ I := LieIdeal.quotientMkLieHom I x
     have hmem : x - LieIdeal.linearSection I q ∈ I := by
@@ -93,7 +129,8 @@ noncomputable def LieIdeal.quotientProdEquiv (I : LieIdeal k L) :
       rw [LieIdeal.quotientMk_linearSection]
       exact sub_self _
     refine ⟨(q, ⟨x - LieIdeal.linearSection I q, hmem⟩), ?_⟩
-    simp [e, q]
+    change LieIdeal.linearSection I q + (x - LieIdeal.linearSection I q) = x
+    abel
 
 @[simp]
 theorem LieIdeal.quotientProdEquiv_apply (I : LieIdeal k L)
@@ -750,8 +787,7 @@ theorem LieIdeal.extensionCoactionRetraction_apply_extension
       UniversalEnvelopingAlgebra k I) :
     LieIdeal.extensionCoactionRetraction I bQ bI
         (LieIdeal.extensionPBWCoalgEquiv I bQ bI y) = y := by
-  induction y using TensorProduct.induction_on with
-  | zero => simp
+  induction y using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul q a =>
       change LieIdeal.middleCounitContraction I
@@ -769,10 +805,10 @@ theorem LieIdeal.extensionCoactionRetraction_apply_extension
       let ra := Coalgebra.Repr.arbitrary k a
       rw [← rq.eq, ← ra.eq]
       simp only [tmul_sum, sum_tmul, map_sum]
-      simp only [CoalgEquiv.toCoalgHom_eq_coe,
-        CoalgHom.toLinearMap_eq_coe, CoalgEquiv.symm_toCoalgHom,
+      simp only [CoalgEquiv.toCoalgHom_eq_ofClass,
+        CoalgHom.toLinearMap_eq_ofClass, CoalgEquiv.symm_toCoalgHom,
         LinearEquiv.symm_mk, CoalgEquiv.invFun_eq_symm,
-        LinearMap.coe_coe, CoalgHom.coe_coe,
+        LinearMap.coe_ofClass, CoalgHom.coe_ofClass,
         AlgebraTensorModule.tensorTensorTensorComm_tmul,
         TensorProduct.map_tmul, LieIdeal.extensionPBWCoalgEquiv_apply,
         LieIdeal.extensionPBWMap_tmul, AlgHom.toLinearMap_apply, map_mul,
@@ -899,8 +935,7 @@ theorem LieIdeal.extensionPBWEquiv_symm_mem_of_coaction_mem
       change LieIdeal.middleCounitContraction I (q ⊗ₜ[k] z) ∈
         tensorProductSubspace P ⊤
       clear hz
-      induction z using TensorProduct.induction_on with
-      | zero => simp
+      induction z using TensorProduct.inductionOn with
       | add z z' hz hz' => simpa only [tmul_add, map_add] using
           (tensorProductSubspace P ⊤).add_mem hz hz'
       | tmul r a =>
@@ -975,14 +1010,12 @@ theorem LieIdeal.leftQuotientCoaction_mul_section_mem
     (CoalgHomClass.map_comp_comul_apply σ c).symm]
   rw [← hza, ← hzc]
   clear hza hzc ha hc a c
-  induction za using TensorProduct.induction_on with
-  | zero => simp
+  induction za using TensorProduct.inductionOn with
   | add x y hx hy =>
       simp only [map_add, add_mul]
       exact (tensorProductSubspace _ _).add_mem hx hy
   | tmul a₁ a₂ =>
-      induction zc using TensorProduct.induction_on with
-      | zero => simp
+      induction zc using TensorProduct.inductionOn with
       | add x y hx hy =>
           simp only [map_add, mul_add]
           exact (tensorProductSubspace _ _).add_mem hx hy
@@ -1094,8 +1127,7 @@ theorem tensorProductSubspace_eq_range_mapIncl
     intro p hp q hq
     exact ⟨(⟨p, hp⟩ : P) ⊗ₜ[k] (⟨q, hq⟩ : Q), rfl⟩
   · rintro _ ⟨z, rfl⟩
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add x y hx hy => simpa only [map_add] using
         (tensorProductSubspace P Q).add_mem hx hy
     | tmul p q =>
@@ -1222,8 +1254,7 @@ theorem LieIdeal.extensionPBWEquiv_symm_mul_ideal_mem
       tensorProductSubspace P (actionSubspace D E) := by
   rw [tensorProductSubspace_eq_range_mapIncl] at hz
   obtain ⟨zDE, rfl⟩ := hz
-  induction zDE using TensorProduct.induction_on with
-  | zero => simp
+  induction zDE using TensorProduct.inductionOn with
   | add x y hx hy =>
       simp only [map_add, add_mul]
       exact (tensorProductSubspace P (actionSubspace D E)).add_mem hx hy
@@ -1469,8 +1500,7 @@ noncomputable def LieIdeal.ueaCleftExactSequence
               (Algebra.linearMap k
                 (UniversalEnvelopingAlgebra k (L ⧸ I)))
                 (Coalgebra.counit (R := k).lTensor _ z) := by
-        induction z using TensorProduct.induction_on with
-        | zero => simp
+        induction z using TensorProduct.inductionOn with
         | add x y hx hy =>
             simpa only [map_add] using congrArg₂ (fun p q => p + q) hx hy
         | tmul x y =>

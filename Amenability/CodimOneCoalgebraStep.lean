@@ -3,16 +3,22 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.RightCoideal
-import Amenability.TensorContraction
-import Amenability.SubcoalgebraAmbient
-import Amenability.FiniteSubcoalgebraMul
-import Mathlib.RingTheory.HopfAlgebra.GroupLike
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+
+module
+public import Amenability.RightCoideal
+public import Amenability.TensorContraction
+public import Amenability.SubcoalgebraAmbient
+public import Amenability.FiniteSubcoalgebraMul
+public import Mathlib.RingTheory.HopfAlgebra.GroupLike
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.Tactic.Polynomial.Basic
 
 /-!
 # A primal codimension-one coalgebra transfer step
 -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 
@@ -111,8 +117,7 @@ theorem leftContract_comul_eq_smul_codimOneGroupLikeCandidate
     have hcontractZero : ∀ z : L ⊗[k] L,
         TensorProduct.leftContract ell (TensorProduct.mapIncl L L z) = 0 := by
       intro z
-      induction z using TensorProduct.induction_on with
-      | zero => simp
+      induction z using TensorProduct.inductionOn with
       | add z w hz hw => simp [hz, hw]
       | tmul l r => simp [TensorProduct.mapIncl, hellL]
     rcases hL hy with ⟨z, hz⟩
@@ -146,8 +151,7 @@ theorem codimOneGroupLikeCandidate_isGroupLike
         ell (TensorProduct.rid k A.carrier
           ((Coalgebra.counit (R := k) (A := A.carrier)).lTensor A.carrier z)) := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z w hz hw => simp [hz, hw]
     | tmul x y => simp [mul_comm]
   have hgCounit : Coalgebra.counit (R := k) (A := A.carrier) g = 1 := by
@@ -162,8 +166,7 @@ theorem codimOneGroupLikeCandidate_isGroupLike
             (q ⊗ₜ[k] y)) =
         TensorProduct.leftContract ell q ⊗ₜ[k] y := by
     intro q y
-    induction q using TensorProduct.induction_on with
-    | zero => simp
+    induction q using TensorProduct.inductionOn with
     | add q r hq hr => simp [hq, hr, add_tmul]
     | tmul x z => rfl
   have hleftEval : ∀ z : A.carrier ⊗[k] A.carrier,
@@ -172,8 +175,7 @@ theorem codimOneGroupLikeCandidate_isGroupLike
             ((Coalgebra.comul (R := k) (A := A.carrier)).rTensor A.carrier z)) =
         g ⊗ₜ[k] TensorProduct.leftContract ell z := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z w hz hw => simp [hz, hw, tmul_add]
     | tmul x y =>
         rw [LinearMap.rTensor_tmul, hcontractAssoc]
@@ -186,8 +188,7 @@ theorem codimOneGroupLikeCandidate_isGroupLike
         Coalgebra.comul (R := k) (A := A.carrier)
           (TensorProduct.leftContract ell z) := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z w hz hw => simp [hz, hw]
     | tmul x y => simp
   have hcoassoc := Coalgebra.coassoc_apply (R := k) (A := A.carrier) a
@@ -273,8 +274,7 @@ theorem comul_sub_tmul_codimOneGroupLikeCandidate_mem
       (L.subtype.rTensor A.carrier) (p.rTensor A.carrier z) +
           a ⊗ₜ[k] TensorProduct.leftContract ell z = z := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z w hz hw =>
       simp only [map_add, tmul_add]
       calc
@@ -323,8 +323,7 @@ theorem leftProductSubspace_mono
   rintro x ⟨z, rfl⟩
   let inclusion : U →ₗ[k] W := U.subtype.codRestrict W (fun u => hUW u.2)
   refine ⟨(inclusion.lTensor F.carrier) z, ?_⟩
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z w hz hw => simp [hz, hw]
   | tmul f u => rfl
 
@@ -336,8 +335,7 @@ theorem leftProductSubspace_top
   rintro x -
   obtain ⟨z, rfl⟩ := FiniteSubcoalgebra.mulCoalgHom_surjective F C x
   refine ⟨(Submodule.topEquiv.symm.lTensor F.carrier) z, ?_⟩
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z w hz hw => simp [hz, hw]
   | tmul f c =>
       apply Subtype.ext
@@ -445,8 +443,7 @@ theorem stepQuotientMap_surjective
   intro q
   obtain ⟨x, rfl⟩ := Q.mkQ_surjective q
   obtain ⟨z, rfl⟩ := FiniteSubcoalgebra.mulCoalgHom_surjective A C x
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp [stepQuotientMap]⟩
+  induction z using TensorProduct.inductionOn with
   | add z w hz hw =>
       rcases hz with ⟨c, hc⟩
       rcases hw with ⟨d, hd⟩
@@ -563,14 +560,12 @@ theorem quotient_comul_mul_eq
         (comulProductMap A C
           (((codimOneLower A' A).subtype.rTensor A.carrier z) ⊗ₜ[k] w)) = 0 := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => intro w; simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' => intro w; simp [hz w, hz' w, add_tmul]
     | tmul x y =>
       rw [LinearMap.rTensor_tmul]
       intro w
-      induction w using TensorProduct.induction_on with
-      | zero => simp
+      induction w using TensorProduct.inductionOn with
       | add w w' hw hw' =>
         simp only [tmul_add, map_add]
         have hz : (Q.mkQ.rTensor AC.carrier)
@@ -598,8 +593,7 @@ theorem quotient_comul_mul_eq
         ((groupLikeLeftProductMap A C g).lTensor (AC.carrier ⧸ Q))
           ((stepQuotientMap A' A C D a).rTensor C.carrier w) := by
     intro w
-    induction w using TensorProduct.induction_on with
-    | zero => simp
+    induction w using TensorProduct.inductionOn with
     | add w w' hw hw' => simp [hw, hw', tmul_add]
     | tmul c d => rfl
   rw [comul_mul_internal]
@@ -663,8 +657,7 @@ theorem stepKernel_isRightSubcomodule
     have hzeroIncl : ∀ w : Q ⊗[k] Q,
         (Q.mkQ.rTensor AC.carrier) (TensorProduct.mapIncl Q Q w) = 0 := by
       intro w
-      induction w using TensorProduct.induction_on with
-      | zero => simp
+      induction w using TensorProduct.inductionOn with
       | add z w hz hw => simp [hz, hw]
       | tmul x y =>
         simp [TensorProduct.mapIncl,
@@ -719,8 +712,7 @@ theorem ambientImage_leftProductSubspace
         Submodule.mulMap' F.carrier (ambientImage C.carrier U)
           (TensorProduct.map LinearMap.id e.toLinearMap z) := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add x y hx hy => simp [hx, hy]
     | tmul x y => rfl
   ext x
@@ -876,8 +868,7 @@ theorem stepUQuotientMap_surjective
       ∃ u : U, Q.mkQ (leftProductMap A C U z) =
         Q.mkQ (stepUProductMap A C U a u) := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => exact ⟨0, by simp⟩
+    induction z using TensorProduct.inductionOn with
     | add z w hz hw =>
       rcases hz with ⟨u, hu⟩
       rcases hw with ⟨v, hv⟩

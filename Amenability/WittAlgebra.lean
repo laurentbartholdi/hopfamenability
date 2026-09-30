@@ -4,13 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.LieGrowth
-import Amenability.ElementaryLieAlgebra
-import Mathlib.Algebra.Lie.Ideal
-import Mathlib.Algebra.Lie.Semisimple.Defs
-import Mathlib.LinearAlgebra.Finsupp.LSum
+module
+
+public import Amenability.LieGrowth
+public import Mathlib.Algebra.Lie.Semisimple.Defs
+public import Mathlib.Data.Finsupp.Pointwise
+public import Mathlib.Data.Int.Star
 
 /-! # The Witt Lie algebra and its growth -/
+
+@[expose] public section
 
 namespace HopfAmenability
 noncomputable section

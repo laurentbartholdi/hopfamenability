@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.HopfModuleCoalgebraRounding
-import Amenability.HopfModuleCoalgebraAmenability
+module
+
+public import Amenability.HopfModuleCoalgebraRounding
+public import Amenability.HopfModuleCoalgebraAmenability
 
 /-!
 # Theorem A: amenability of Hopf-module coalgebras
@@ -14,6 +16,8 @@ This file states and proves Theorem A of the accompanying article: for a
 cocommutative Hopf algebra, a module coalgebra has Følner subcoalgebras if and
 only if its underlying module has Følner subspaces.
 -/
+
+@[expose] public section
 
 open Coalgebra Module
 

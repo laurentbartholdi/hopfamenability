@@ -4,15 +4,23 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.TheoremF
-import Amenability.TheoremH
-import Amenability.TheoremI
-import Amenability.TheoremJ
-import Palomar.Proofs
+module
+
+public import Amenability.TheoremF
+public import Amenability.TheoremH
+public import Amenability.TheoremI
+public import Amenability.TheoremJ
+public import Palomar.Proofs
+public import Amenability.TheoremC
+
+/-! # Solution -/
+
+@[expose] public section
 
 -- Palomar compiles Challenge directly, without lakefile.toml options. Keep
 -- pending instance synthesis identical in both independently compiled files.
 set_option maxSynthPendingDepth 3
+set_option backward.isDefEq.respectTransparency false
 
 open Coalgebra Module
 
@@ -122,14 +130,6 @@ theorem theoremC_module {M : Type w}
     IsAmenableHopfModuleCoalgebra (k := k) (H := H) (M := M) :=
   isAmenable_moduleCoalgebra_of_isAmenableHopfAlgebra hH
 
-/-- D, conditional on the unformalized Takeuchi–Wigner input: H is projective
-as a K-module by restriction along the displayed Hopf embedding. -/
-theorem theoremD {K : Type w} [Ring K] [HopfAlgebra k K] [Coalgebra.IsCocomm k K]
-    (i : HopfSubalgebraEmbedding (k := k) (H := H) K)
-    (hprojective : letI := Module.compHom H i.toAlgHom.toRingHom; Module.Projective K H)
-    (hH : IsAmenableHopfAlgebra (k := k) (H := H)) :
-    IsAmenableHopfAlgebra (k := k) (H := K) :=
-  palomar_hopf_descent i hprojective hH
 end Hopf
 
 section Cleft
@@ -146,23 +146,6 @@ theorem theoremE_extension (e : CleftExactSequence (k := k) A B C)
     IsAmenableHopfAlgebra (k := k) (H := B) :=
   isAmenableHopfAlgebra_cleftExtension_of_components e hA hC
 
-/-- E, equivalence form: the reverse subalgebra implication is conditional
-on projectivity of B over A, the same literature input as in D. -/
-theorem theoremE_iff (e : CleftExactSequence (k := k) A B C)
-    (hprojective : letI := Module.compHom B e.inclusion.toAlgHom.toRingHom;
-      Module.Projective A B) :
-    IsAmenableHopfAlgebra (k := k) (H := B) ↔
-      IsAmenableHopfAlgebra (k := k) (H := A) ∧
-        IsAmenableHopfAlgebra (k := k) (H := C) :=
-  by
-    constructor
-    · intro hB
-      constructor
-      · exact palomar_hopf_descent
-          { e.inclusion with injective := e.inclusion_injective } hprojective hB
-      · exact e.isAmenableHopfAlgebra_quotient hB
-    · rintro ⟨hA, hC⟩
-      exact isAmenableHopfAlgebra_cleftExtension_of_components e hA hC
 end Cleft
 end
 end Palomar
@@ -287,25 +270,6 @@ theorem theoremH_charZero [CharZero k] :
       IsSubexponentiallyAmenableLieObject k A ∧ ¬ IsElementaryLieObject.{u, u, u} A :=
   elementaryLieAlgebras_ne_subexponentiallyAmenableLieAlgebras k
 
-/-- H over an arbitrary field, conditional on the positive-characteristic
-PSZ construction. The explicit input supplies a finitely generated algebra
-of subexponential growth outside EL in each prime characteristic. -/
-theorem theoremH
-    (hPSZ : ∀ p : ℕ, ∀ (_ : Fact p.Prime) (_ : CharP k p),
-      ∃ A : LieAlgebraObject.{u, u} k,
-        HasSubexponentialLieGrowth k A.Carrier ∧ ¬ IsElementaryLieObject.{u, u, u} A) :
-    ∃ A : LieAlgebraObject.{u, u} k,
-      IsSubexponentiallyAmenableLieObject k A ∧ ¬ IsElementaryLieObject.{u, u, u} A :=
-  by
-    let p := ringChar k
-    let : CharP k p := ringChar.charP k
-    rcases CharP.char_is_prime_or_zero k p with hp | hp
-    · obtain ⟨A, hA, hn⟩ := hPSZ p ⟨hp⟩ inferInstance
-      exact ⟨A, IsSubexponentiallyAmenableLieObject.subexponential A hA, hn⟩
-    · let : CharP k 0 := CharP.congr p hp
-      let : CharZero k := CharP.charP_to_charZero k
-      exact theoremH_charZero k
-
 /-- I: an amenable finitely generated Lie algebra of exponential growth,
 with locally finite-dimensional ideal and split one-dimensional quotient. -/
 theorem theoremI : ∃ A : LieAlgebraObject.{u, u} k, ∃ K : LieIdeal k A.Carrier,
@@ -368,8 +332,7 @@ private theorem graded_comul_decomposition (n : ℕ) (m : W n)
     (tensorFiltrationCoordinates (k := k) W n)
   have hT (i : Fin (n + 1)) (a : W i ⊗[k] W (n - i)) :
       T (lift i a) = TensorProduct.map (symbol W i) (symbol W (n - i)) a := by
-    induction a using TensorProduct.induction_on with
-    | zero => simp only [map_zero]
+    induction a using TensorProduct.inductionOn with
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul a b =>
       change gradedTensorInclusion (k := k) (H := H) (M := M) n

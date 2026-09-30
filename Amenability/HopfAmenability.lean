@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.HopfAlgebraAmenability
-import Amenability.HopfAlgebraHom
-import Amenability.HopfExactSequence
-import Amenability.HopfSubalgebraProjectivity
-import Amenability.TheoremB
+module
+
+public import Amenability.HopfAlgebraAmenability
+public import Amenability.HopfAlgebraHom
+public import Amenability.HopfExactSequence
+public import Amenability.HopfSubalgebraProjectivity
+public import Amenability.TheoremB
 
 /-!
 # Hopf-algebra amenability compatibility aggregator
@@ -17,6 +19,8 @@ This module re-exports the descriptive Hopf amenability, morphism, exact
 sequence, and projectivity modules.  Augmentation and associated-graded
 constructions deliberately live outside this compatibility layer.
 -/
+
+@[expose] public section
 
 namespace HopfAmenability
 

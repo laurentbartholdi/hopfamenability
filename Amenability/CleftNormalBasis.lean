@@ -4,8 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.HopfExactSequence
-import Mathlib.RingTheory.HopfAlgebra.Quotient
+module
+
+public import Amenability.HopfExactSequence
+public import Mathlib.RingTheory.HopfAlgebra.Quotient
+public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 
 /-!
 # Normal-basis infrastructure for cleft Hopf extensions
@@ -14,6 +17,8 @@ This file derives the convolution identities and coinvariant projections
 used to prove the normal-basis theorem. No normal-basis equivalence is taken
 as an assumption here.
 -/
+
+@[expose] public section
 
 open Coalgebra LinearMap TensorProduct WithConv
 
@@ -151,13 +156,11 @@ theorem HopfAlgebraHom.antipode_cancel_first_three
         TensorProduct.map fC (LinearMap.id : B →ₗ[k] B) := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z w hz hw =>
         simpa only [map_add] using congrArg₂ (fun x y => x + y) hz hw
     | tmul xy z =>
-      induction xy using TensorProduct.induction_on with
-      | zero => simp
+      induction xy using TensorProduct.inductionOn with
       | add x y hx hy =>
           simpa only [TensorProduct.add_tmul, map_add] using
             congrArg₂ (fun x y => x + y) hx hy
@@ -394,8 +397,7 @@ theorem CleftExactSequence.leftCoaction_mul_sectionAntipode :
         (Coalgebra.comul (R := k) (A := B ⊗[k] B)) := by
   apply LinearMap.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z w hz hw => simpa only [map_add] using congrArg₂ (fun x y => x + y) hz hw
   | tmul b₁ b₂ =>
     simp only [CleftExactSequence.leftCoaction,
@@ -504,8 +506,7 @@ theorem CleftExactSequence.leftCoinvariantProjection_mem (b : B) :
         (TensorProduct.comm k C B).toLinearMap
           (TensorProduct.map e.projection.toAlgHom.toLinearMap
             LinearMap.id z) := by
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z w hz hw => simpa only [map_add] using congrArg₂ (fun a b => a + b) hz hw
     | tmul y z => simp
   have hright :
@@ -592,8 +593,7 @@ theorem CleftExactSequence.rightNormalBasisMap_comp_inverse :
           e.leftCoinvariantProjection := by
     apply LinearMap.ext
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add x y hx hy =>
         simpa only [map_add] using congrArg₂ (fun u v => u + v) hx hy
     | tmul x y => rw [LinearMap.comp_apply, TensorProduct.map_tmul,
@@ -742,8 +742,7 @@ theorem CleftExactSequence.rightNormalBasisInverse_comp_map :
     e.rightNormalBasisInverse.comp e.rightNormalBasisMap = LinearMap.id := by
   apply LinearMap.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy =>
       simpa only [map_add] using congrArg₂ (fun u v => u + v) hx hy
   | tmul c a => exact e.rightNormalBasisInverse_map_tmul c a
@@ -781,8 +780,7 @@ noncomputable def CleftExactSequence.rightNormalBasis :
       have hfun : (e.rightNormalBasisCoalgHom : C ⊗[k] A → B) =
           e.rightNormalBasisLinearEquiv := by
         funext z
-        induction z using TensorProduct.induction_on with
-        | zero => simp
+        induction z using TensorProduct.inductionOn with
         | add x y hx hy =>
             simpa only [map_add] using congrArg₂ (fun u v => u + v) hx hy
         | tmul c a => rfl

@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.SubcoalgebraBasic
-import Mathlib.RingTheory.Coalgebra.Hom
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import Amenability.SubcoalgebraBasic
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # The induced coalgebra structure on a subcoalgebra: structure maps
@@ -20,6 +21,8 @@ as the unique lift of the ambient comultiplication through
 
 The coalgebra axioms are proved in `SubcoalgebraCoalgebra.lean`.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct
 

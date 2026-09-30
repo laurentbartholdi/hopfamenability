@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.ExteriorShiftDerivation
-import Mathlib.Algebra.Lie.SemiDirect
-import Mathlib.Data.Matrix.PEquiv
-import Mathlib.LinearAlgebra.Matrix.StdBasis
+module
+
+public import Amenability.ExteriorShiftDerivation
+public import Mathlib.Algebra.Lie.SemiDirect
+public import Mathlib.Data.Matrix.PEquiv
+public import Mathlib.LinearAlgebra.Matrix.StdBasis
 
 /-!
 # A locally-finite-by-one Lie algebra with exponential growth
@@ -17,6 +19,8 @@ finite ideal consists of finite matrices over an exterior algebra.  A shift
 derivation supplies the one-dimensional extension, while matrix-unit
 commutators encode binary words as independent exterior monomials.
 -/
+
+@[expose] public section
 
 namespace HopfAmenability
 

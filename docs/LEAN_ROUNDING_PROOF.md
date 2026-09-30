@@ -1160,24 +1160,21 @@ package is part of the current argument.
 
 ## Palomar packaging
 
-The `palomar` branch adds independent `Challenge.lean` statements and
-`Solution.lean` proofs for all A–J, selected in `comparator.json`. The Challenge
-imports Mathlib only and its listed theorem placeholders are intentionally
-allowed by `AGENTS.md`. D and E iff expose projectivity as a hypothesis; general
-H exposes the positive-characteristic PSZ input. `Palomar/Proofs.lean` provides
-hypothesis-based Hopf descent and uses the existing relative-PBW descent proof
-for unconditional G. Existing public manuscript endpoints are unchanged.
-J specifies its graded action and coalgebra on homogeneous representatives.
-See `docs/PALOMAR.md` and run `scripts/check_palomar.sh` after packaging changes.
+The independent `Challenge.lean` and proved `Solution.lean` select 18 claims
+in `comparator.json`: A, B, C, E extension, F, G, H hierarchy inclusions and
+characteristic-zero separation, I, and J. The externally conditional D,
+E iff, and arbitrary-characteristic H claims are excluded from the wrappers.
+Their proof-library endpoints and the checks in `Amenability.lean` remain.
+`Palomar/Proofs.lean` uses relative PBW for unconditional Lie subalgebra descent.
+The library still records the Takeuchi–Wigner axiom and designated PSZ hole;
+none of the selected proofs depends on either.
 
-The Palomar declaration check uses structural equality, matching Comparator,
-rather than kernel definitional equality. Shared statement definitions use named
-scalar-tower and scalar-map proofs to avoid context-dependent `_proof_` names;
-the elementary directed-union constructor specifies `CompleteLattice.toSupSet`
-explicitly. These changes preserve the mathematical interfaces and proofs.
-
-Palomar compiles Challenge directly, bypassing the repository's Lake options.
-Both Challenge and Solution therefore set `maxSynthPendingDepth 3` explicitly;
-without it, the canonical J statement selects different implicit instances.
-`scripts/check_palomar.sh` now writes a directly compiled Challenge to a temporary
-module alias and compares that artifact against the Lake-built Solution.
+All committed Lean sources use modules on Lean 4.35.0-rc2. Public definitions
+retain exposed bodies so the independent Challenge can reproduce them.
+Palomar compiles Challenge directly, bypassing repository Lake options, so
+both wrappers explicitly set `maxSynthPendingDepth 3` and the compatibility
+option `backward.isDefEq.respectTransparency false`.
+`scripts/check_palomar.sh` compiles the Challenge directly under a temporary
+module alias and checks structural declaration equality with the Solution.
+The axiom audit allows only `propext`, `Classical.choice`, and `Quot.sound`.
+See `docs/PALOMAR.md` for the statement map and full hosted preflight.

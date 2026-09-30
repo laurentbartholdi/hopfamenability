@@ -4,7 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.DensityExistence
+module
+
+public import Amenability.DensityExistence
+public import Mathlib.Tactic.ENatToNat
 
 /-!
 # Basic properties of the density filtration
@@ -17,6 +20,8 @@ subspace maximizing
 This file records the filtration properties that will be used by the
 coalgebraic transfer argument.
 -/
+
+@[expose] public section
 
 open Module
 

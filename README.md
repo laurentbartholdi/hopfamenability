@@ -1,6 +1,6 @@
 # Amenability
 
-[![Lean CI](https://github.com/laurentbartholdi/amenability/actions/workflows/lean_action_ci.yml/badge.svg?branch=main&event=push)](https://github.com/laurentbartholdi/amenability/actions/workflows/lean_action_ci.yml)
+[![Lean CI](https://github.com/laurentbartholdi/hopfamenability/actions/workflows/lean_action_ci.yml/badge.svg?branch=main&event=push)](https://github.com/laurentbartholdi/hopfamenability/actions/workflows/lean_action_ci.yml)
 
 This Lean 4 project proves coalgebraic rounding theorems for cocommutative
 Hopf algebras, Hopf-module coalgebras, Lie-module coalgebras, and linearized
@@ -180,11 +180,20 @@ lake build
 
 ## Palomar submission
 
-The Palomar package covers **all manuscript main theorems A–J**, with 21
-compared declarations. [Challenge.lean](Challenge.lean) gives the independent
-statements; [Solution.lean](Solution.lean) supplies the proofs. D and the
-reverse implication of E retain an explicit projectivity hypothesis; the
-general-field H retains the positive-characteristic PSZ hypothesis. G uses
-relative PBW and is unconditional. All compared proofs use only standard Lean
-axioms. See [the submission guide](docs/PALOMAR.md) and
-[metadata](formalization.yaml) for the complete map and verification steps.
+The Palomar package selects **18 claims proved without external mathematical
+inputs** from A, B, C, E, F, G, H, I, and J.
+[Challenge.lean](Challenge.lean) gives the independent statements and
+[Solution.lean](Solution.lean) supplies the proofs. Theorem D, the equivalence
+form of E, and arbitrary-characteristic strictness in H are excluded because
+they require projectivity or the positive-characteristic PSZ construction.
+Their library statements and the checks in `Amenability.lean` remain intact.
+G uses relative PBW; H retains both hierarchy inclusions and characteristic-zero
+strictness. The compared proofs use only the standard Lean axioms.
+
+The submission pins Lean and Mathlib 4.35.0-rc2 and uses Lean modules.
+Run `lake shake --fix --add-public Amenability Solution` and then
+`lake shake --fix --add-public Challenge` to minimize imports separately,
+then rebuild and run `bash scripts/check_palomar.sh`.
+The complete pinned **Palomar mechanical preflight** workflow verifies the
+exact public commit before submission. See [the submission guide](docs/PALOMAR.md)
+and [metadata](formalization.yaml) for the claim map and verification steps.

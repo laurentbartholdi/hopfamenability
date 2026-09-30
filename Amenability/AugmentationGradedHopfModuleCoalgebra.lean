@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.AugmentationGradedHopf
+module
+
+public import Amenability.AugmentationGradedHopf
 
 /-! # Hopf-module coalgebra structure on the augmentation associated graded -/
+
+@[expose] public section
 
 open Coalgebra TensorProduct
 
@@ -21,7 +25,7 @@ variable [Field k] [Ring H] [HopfAlgebra k H]
 variable [AddCommGroup M] [Module k M] [Module H M] [IsScalarTower k H M]
 variable [Coalgebra k M] [IsHopfModuleCoalgebra k H M]
 
-private theorem augmentationGraded_counit_action_of_mk
+theorem augmentationGraded_counit_action_of_mk
     (i j : ℕ)
     (h : augmentationFiltration (k := k) (H := H) i)
     (m : augmentationModuleFiltration (k := k) (H := H) (M := M) j) :
@@ -97,7 +101,7 @@ theorem augmentationGraded_counit_smul
                   exact augmentationGraded_counit_action_of_mk
                     (k := k) (H := H) (M := M) i j h m
 
-private def moduleTensorSymbol (n : ℕ) :
+def moduleTensorSymbol (n : ℕ) :
     tensorFiltration (k := k)
         (augmentationModuleFiltration (k := k) (H := H) (M := M)) n →ₗ[k]
       AugmentationGradedModule (k := k) (H := H) (M := M) ⊗[k]
@@ -108,7 +112,7 @@ private def moduleTensorSymbol (n : ℕ) :
 
 omit [Coalgebra k M] [IsHopfModuleCoalgebra k H M] in
 @[simp]
-private theorem moduleTensorSymbol_mapIncl_tmul
+theorem moduleTensorSymbol_mapIncl_tmul
     (n : ℕ) (i : Fin (n + 1))
     (x : augmentationModuleFiltration (k := k) (H := H) (M := M) i)
     (y : augmentationModuleFiltration (k := k) (H := H) (M := M) (n - i)) :
@@ -124,7 +128,7 @@ private theorem moduleTensorSymbol_mapIncl_tmul
       (augmentationModuleFiltration_antitone (k := k) (H := H) (M := M)),
     gradedTensorInclusion_of_tmul]
 
-private def tensorDiagonalAction :
+def tensorDiagonalAction :
     (H ⊗[k] H) ⊗[k] (M ⊗[k] M) →ₗ[k] M ⊗[k] M :=
   (TensorProduct.map
       (hopfModuleAction (k := k) (H := H) (M := M))
@@ -133,7 +137,7 @@ private def tensorDiagonalAction :
 
 omit [Coalgebra k M] [IsHopfModuleCoalgebra k H M] in
 @[simp]
-private theorem tensorDiagonalAction_tmul_tmul
+theorem tensorDiagonalAction_tmul_tmul
     (h₁ h₂ : H) (m₁ m₂ : M) :
     tensorDiagonalAction (k := k) (H := H) (M := M)
         ((h₁ ⊗ₜ[k] h₂) ⊗ₜ[k] (m₁ ⊗ₜ[k] m₂)) =
@@ -144,7 +148,7 @@ private theorem tensorDiagonalAction_tmul_tmul
 set_option maxHeartbeats 4000000 in
 -- Nested tensor-filtration inductions track four homogeneous factors.
 omit [Coalgebra k M] [IsHopfModuleCoalgebra k H M] in
-private theorem tensorDiagonalAction_mem (p q : ℕ)
+theorem tensorDiagonalAction_mem (p q : ℕ)
     (dh : H ⊗[k] H)
     (hdh : dh ∈ tensorFiltration (k := k)
       (augmentationModuleFiltration (k := k) (H := H) (M := H)) p)
@@ -167,7 +171,6 @@ private theorem tensorDiagonalAction_mem (p q : ℕ)
     | mem i a hai =>
         rcases hai with ⟨a', rfl⟩
         induction a' with
-        | zero => simp [tensorDiagonalAction]
         | add a₁ a₂ ha₁ ha₂ =>
             simpa [add_tmul, map_add] using Submodule.add_mem _ ha₁ ha₂
         | tmul h₁ h₂ =>
@@ -175,7 +178,6 @@ private theorem tensorDiagonalAction_mem (p q : ℕ)
             | mem j b hbj =>
                 rcases hbj with ⟨b', rfl⟩
                 induction b' with
-                | zero => simp [tensorDiagonalAction]
                 | add b₁ b₂ hb₁ hb₂ =>
                     simpa [tmul_add, map_add] using Submodule.add_mem _ hb₁ hb₂
                 | tmul m₁ m₂ =>
@@ -218,7 +220,7 @@ private theorem tensorDiagonalAction_mem (p q : ℕ)
         simpa [add_tmul, map_add] using Submodule.add_mem _ ha₁' ha₂'
   exact main dh hdh dm hdm
 
-private def filteredTensorDiagonalAction (p q : ℕ) :
+def filteredTensorDiagonalAction (p q : ℕ) :
     tensorFiltration (k := k)
           (augmentationModuleFiltration (k := k) (H := H) (M := H)) p ⊗[k]
         tensorFiltration (k := k)
@@ -234,7 +236,6 @@ private def filteredTensorDiagonalAction (p q : ℕ) :
     (by
       intro t
       induction t with
-      | zero => exact Submodule.zero_mem _
       | add a b ha hb => simpa using Submodule.add_mem _ ha hb
       | tmul a b =>
           exact tensorDiagonalAction_mem (k := k) (H := H) (M := M)
@@ -242,7 +243,7 @@ private def filteredTensorDiagonalAction (p q : ℕ) :
 
 omit [Coalgebra k M] [IsHopfModuleCoalgebra k H M] in
 @[simp]
-private theorem filteredTensorDiagonalAction_tmul (p q : ℕ)
+theorem filteredTensorDiagonalAction_tmul (p q : ℕ)
     (a : tensorFiltration (k := k)
       (augmentationModuleFiltration (k := k) (H := H) (M := H)) p)
     (b : tensorFiltration (k := k)
@@ -255,7 +256,7 @@ private theorem filteredTensorDiagonalAction_tmul (p q : ℕ)
   rfl
 
 omit [Coalgebra k M] [IsHopfModuleCoalgebra k H M] in
-private theorem augmentationGradedModule_mk_heq'
+theorem augmentationGradedModule_mk_heq'
     {p q : ℕ} (hpq : p = q)
     (x : augmentationModuleFiltration (k := k) (H := H) (M := M) p)
     (y : augmentationModuleFiltration (k := k) (H := H) (M := M) q)
@@ -269,7 +270,7 @@ private theorem augmentationGradedModule_mk_heq'
   apply congrArg Submodule.Quotient.mk
   exact Subtype.ext hxy
 
-private def gradedTensorDiagonalAction :
+def gradedTensorDiagonalAction :
     (AugmentationGradedHopf (k := k) (H := H) ⊗[k]
         AugmentationGradedHopf (k := k) (H := H)) ⊗[k]
       (AugmentationGradedModule (k := k) (H := H) (M := M) ⊗[k]
@@ -283,7 +284,7 @@ private def gradedTensorDiagonalAction :
 set_option maxHeartbeats 6000000 in
 -- Passing to total leading symbols intertwines the diagonal tensor action.
 omit [Coalgebra k M] [IsHopfModuleCoalgebra k H M] in
-private theorem tensorSymbol_diagonalAction_linear (p q : ℕ) :
+theorem tensorSymbol_diagonalAction_linear (p q : ℕ) :
     (moduleTensorSymbol (k := k) (H := H) (M := M) (p + q)).comp
         (filteredTensorDiagonalAction (k := k) (H := H) (M := M) p q) =
       (gradedTensorDiagonalAction (k := k) (H := H) (M := M)).comp
@@ -447,7 +448,7 @@ private theorem tensorSymbol_diagonalAction_linear (p q : ℕ) :
   exact LinearMap.congr_fun hAB a
 
 omit [Coalgebra k M] [IsHopfModuleCoalgebra k H M] in
-private theorem tensorSymbol_diagonalAction (p q : ℕ)
+theorem tensorSymbol_diagonalAction (p q : ℕ)
     (dh : tensorFiltration (k := k)
       (augmentationModuleFiltration (k := k) (H := H) (M := H)) p)
     (dm : tensorFiltration (k := k)
@@ -463,7 +464,7 @@ private theorem tensorSymbol_diagonalAction (p q : ℕ)
     (dh ⊗ₜ[k] dm)
   simpa using h
 
-private theorem augmentationGraded_comul_action_of_mk
+theorem augmentationGraded_comul_action_of_mk
     (i j : ℕ)
     (h : augmentationFiltration (k := k) (H := H) i)
     (m : augmentationModuleFiltration (k := k) (H := H) (M := M) j) :

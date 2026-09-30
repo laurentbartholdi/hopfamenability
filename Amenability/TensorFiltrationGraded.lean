@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.TensorFiltrationIntersection
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.TensorProduct.Quotient
+module
+
+public import Amenability.TensorFiltrationIntersection
 
 /-! # Graded pieces of a tensor-product filtration -/
+
+@[expose] public section
 
 open TensorProduct
 
@@ -71,8 +72,7 @@ def tensorFiltrationMap {V' : Type v'} [AddCommGroup V'] [Module k V']
         induction hv using Submodule.iSup_induction' with
         | mem i z hzi =>
             rcases hzi with ⟨t, rfl⟩
-            induction t with
-            | zero => simp
+            induction t using TensorProduct.inductionOn with
             | add a b ha hb => simpa only [map_add] using Submodule.add_mem _ ha hb
             | tmul x y =>
                 apply Submodule.mem_iSup_of_mem i
@@ -155,7 +155,7 @@ def tensorFiltrationCoordinates (W : ℕ → Submodule k V) (n : ℕ) :
       (tensorFiltrationCoordinate (k := k) W n i).comp
         (tensorFiltration (k := k) W n).subtype)
 
-private abbrev tensorFiltrationNextIn (W : ℕ → Submodule k V) (n : ℕ) :
+abbrev tensorFiltrationNextIn (W : ℕ → Submodule k V) (n : ℕ) :
     Submodule k (tensorFiltration (k := k) W n) :=
   (tensorFiltration (k := k) W (n + 1)).comap
     (tensorFiltration (k := k) W n).subtype
@@ -182,14 +182,14 @@ theorem tensorFiltrationQuotientMap_mk {V' : Type v'}
       Submodule.Quotient.mk (tensorFiltrationMap (k := k) W W' f hf n z) :=
   rfl
 
-private theorem mapIncl_tmul_mem_tensorFiltration
+theorem mapIncl_tmul_mem_tensorFiltration
     (W : ℕ → Submodule k V) (n : ℕ) (i : Fin (n + 1))
     (x : W i) (y : W (n - i)) :
     TensorProduct.mapIncl (W i) (W (n - i)) (x ⊗ₜ[k] y) ∈
       tensorFiltration (k := k) W n :=
   Submodule.mem_iSup_of_mem i ⟨x ⊗ₜ[k] y, rfl⟩
 
-private def pairTensorLinear (W : ℕ → Submodule k V)
+def pairTensorLinear (W : ℕ → Submodule k V)
     (n : ℕ) (i : Fin (n + 1)) (x : W i) :
     W (n - i) →ₗ[k]
       (tensorFiltration (k := k) W n ⧸ tensorFiltrationNextIn (k := k) W n) where
@@ -207,7 +207,7 @@ private def pairTensorLinear (W : ℕ → Submodule k V)
     apply Subtype.ext
     simp
 
-private theorem pairTensorLinear_vanishes_right
+theorem pairTensorLinear_vanishes_right
     (W : ℕ → Submodule k V) (n : ℕ) (i : Fin (n + 1)) (x : W i) :
     (W (n - i + 1)).comap (W (n - i)).subtype ≤
       LinearMap.ker (pairTensorLinear (k := k) W n i x) := by
@@ -224,7 +224,7 @@ private theorem pairTensorLinear_vanishes_right
   let y' : W (n + 1 - (i' : ℕ)) := ⟨y, heq.symm ▸ hy⟩
   exact ⟨x ⊗ₜ[k] y', rfl⟩
 
-private def pairTensorLeft (W : ℕ → Submodule k V)
+def pairTensorLeft (W : ℕ → Submodule k V)
     (n : ℕ) (i : Fin (n + 1)) (x : W i) :
     FiltrationPiece W (n - i) →ₗ[k]
       (tensorFiltration (k := k) W n ⧸ tensorFiltrationNextIn (k := k) W n) :=
@@ -232,7 +232,7 @@ private def pairTensorLeft (W : ℕ → Submodule k V)
     (pairTensorLinear (k := k) W n i x)
     (pairTensorLinear_vanishes_right (k := k) W n i x)
 
-private def pairTensorLeftLinear (W : ℕ → Submodule k V)
+def pairTensorLeftLinear (W : ℕ → Submodule k V)
     (n : ℕ) (i : Fin (n + 1)) :
     W i →ₗ[k] (FiltrationPiece W (n - i) →ₗ[k]
       (tensorFiltration (k := k) W n ⧸ tensorFiltrationNextIn (k := k) W n)) where
@@ -267,7 +267,7 @@ private def pairTensorLeftLinear (W : ℕ → Submodule k V)
       apply Subtype.ext
       exact smul_tmul' _ _ _
 
-private theorem pairTensorLeftLinear_vanishes
+theorem pairTensorLeftLinear_vanishes
     (W : ℕ → Submodule k V) (n : ℕ) (i : Fin (n + 1)) :
     (W (i + 1)).comap (W i).subtype ≤
       LinearMap.ker (pairTensorLeftLinear (k := k) W n i) := by
@@ -322,7 +322,7 @@ theorem pairSymbolsToTensorFiltrationQuotient_mk_tmul_mk
 
 set_option maxHeartbeats 4000000 in
 -- The proof performs nested induction over a finite supremum and tensors.
-private theorem tensorFiltrationCoordinates_vanishes_next
+theorem tensorFiltrationCoordinates_vanishes_next
     (W : ℕ → Submodule k V) (hW : Antitone W) (n : ℕ) :
     tensorFiltrationNextIn (k := k) W n ≤
       LinearMap.ker (tensorFiltrationCoordinates (k := k) W n) := by
@@ -339,8 +339,7 @@ private theorem tensorFiltrationCoordinates_vanishes_next
     induction hv using Submodule.iSup_induction' with
     | mem r v hvrange =>
         rcases hvrange with ⟨t, rfl⟩
-        induction t with
-        | zero => simp
+        induction t using TensorProduct.inductionOn with
         | add a b ha hb => simpa using congrArg₂ (fun x y => x + y) ha hb
         | tmul x y =>
             by_cases hir : (i : ℕ) < r
@@ -465,7 +464,7 @@ theorem tensorFiltrationSymbolsToQuotient_of
 
 set_option maxHeartbeats 1000000 in
 -- The proof uses extensionality on a dependent direct sum and two quotient inductions.
-private theorem quotientCoordinates_comp_symbolsToQuotient
+theorem quotientCoordinates_comp_symbolsToQuotient
     (W : ℕ → Submodule k V) (hW : Antitone W) (n : ℕ) :
     (tensorFiltrationQuotientCoordinates (k := k) W hW n).comp
         (tensorFiltrationSymbolsToQuotient (k := k) W n) = LinearMap.id := by
@@ -473,8 +472,7 @@ private theorem quotientCoordinates_comp_symbolsToQuotient
   intro i
   apply LinearMap.ext
   intro t
-  induction t with
-  | zero => simp
+  induction t using TensorProduct.inductionOn with
   | add a b ha hb => simpa using congrArg₂ (fun x y => x + y) ha hb
   | tmul a b =>
       induction a using Submodule.Quotient.induction_on with
@@ -494,7 +492,7 @@ private theorem quotientCoordinates_comp_symbolsToQuotient
 
 set_option maxHeartbeats 4000000 in
 -- The proof expands membership in the finite supremum defining `T_n`.
-private theorem symbolsToQuotient_comp_quotientCoordinates
+theorem symbolsToQuotient_comp_quotientCoordinates
     (W : ℕ → Submodule k V) (hW : Antitone W) (n : ℕ) :
     (tensorFiltrationSymbolsToQuotient (k := k) W n).comp
         (tensorFiltrationQuotientCoordinates (k := k) W hW n) = LinearMap.id := by
@@ -512,17 +510,7 @@ private theorem symbolsToQuotient_comp_quotientCoordinates
       induction hv using Submodule.iSup_induction' with
       | mem i v hvi =>
           rcases hvi with ⟨t, rfl⟩
-          induction t with
-          | zero =>
-              have hzero : (Submodule.Quotient.mk
-                  (⟨TensorProduct.mapIncl (W i) (W (n - i)) 0,
-                    Submodule.mem_iSup_of_mem i ⟨0, rfl⟩⟩ :
-                    tensorFiltration (k := k) W n) :
-                    tensorFiltration (k := k) W n ⧸
-                      tensorFiltrationNextIn (k := k) W n) = 0 := by
-                apply (Submodule.Quotient.mk_eq_zero _).2
-                simp
-              rw [hzero, map_zero]
+          induction t using TensorProduct.inductionOn with
           | add a b ha hb =>
               have hab : Submodule.Quotient.mk
                     (⟨TensorProduct.mapIncl (W i) (W (n - i)) (a + b),

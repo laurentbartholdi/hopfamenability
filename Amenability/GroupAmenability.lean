@@ -3,12 +3,13 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.HopfAlgebraAmenability
-import Amenability.TheoremA
-import Amenability.TensorContraction
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.RingTheory.Coalgebra.MonoidAlgebra
-import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+
+module
+public import Amenability.TheoremA
+public import Amenability.TensorContraction
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+public import Mathlib.RingTheory.Etale.Weakly
 
 /-!
 # Rounding and amenability for group actions
@@ -16,6 +17,8 @@ import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 This is the opt-in specialization of coalgebraic rounding to the diagonal
 coalgebra on the linearization of a group action.
 -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 

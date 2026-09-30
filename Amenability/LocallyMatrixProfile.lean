@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Mathlib.Algebra.Colimit.DirectLimit
-import Mathlib.Data.Set.Finite.List
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.LinearAlgebra.Matrix.StdBasis
+module
+
+public import Mathlib.Algebra.Colimit.DirectLimit
+public import Mathlib.Data.Set.Finite.List
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # The locally matrix profile algebra
@@ -19,6 +20,8 @@ This file constructs the direct limit of the tower
 example.  We realize each left-regular embedding as a repeated diagonal block
 inside a full matrix algebra.
 -/
+
+@[expose] public section
 
 namespace HopfAmenability.LocallyMatrixProfile
 

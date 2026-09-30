@@ -4,9 +4,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.HopfActionSubspace
+module
+
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+public import Mathlib.Tactic.NormNum.Abs
+public import Mathlib.Tactic.NormNum.DivMod
+public import Mathlib.Tactic.NormNum.OfScientific
 
 /-! # Morphisms of Hopf algebras -/
+
+@[expose] public section
 
 open Coalgebra Module
 

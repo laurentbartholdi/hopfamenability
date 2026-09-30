@@ -4,7 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Mathlib
+module
+
+public import Mathlib.Data.Rat.BigOperators
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
 
 /-!
 # Unified rounding: formal numerical core
@@ -24,6 +30,8 @@ certificate from the density filtration `C_t(E)` and to prove
 Current mathlib has coalgebras and bialgebras but no bundled `Subcoalgebra`,
 so that interface must first be supplied locally (or upstreamed).
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

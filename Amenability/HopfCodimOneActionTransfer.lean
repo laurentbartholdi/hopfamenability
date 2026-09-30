@@ -3,14 +3,17 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.HopfActionSubspace
-import Amenability.CodimOneCoalgebraStep
-import Amenability.TwoSidedCoideal
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+
+module
+public import Amenability.HopfActionSubspace
+public import Amenability.CodimOneCoalgebraStep
+public import Amenability.TwoSidedCoideal
 
 /-!
 # The codimension-one transfer step for Hopf-module coalgebras
 -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 
@@ -45,8 +48,7 @@ theorem comul_sub_codimOneGroupLikeCandidate_tmul_mem
       (TensorProduct.comm k A.carrier A.carrier)
         (((codimOneLower A' A).subtype.rTensor A.carrier) z) := by
           clear hz hz'
-          induction z using TensorProduct.induction_on with
-          | zero => simp
+          induction z using TensorProduct.inductionOn with
           | add x y hx hy => simp [hx, hy]
           | tmul x y => rfl
     _ = _ := by simpa [map_sub, Coalgebra.comm_comul] using hz'
@@ -171,10 +173,7 @@ theorem actionStepQuotientMap_surjective
   intro q
   obtain ⟨y, rfl⟩ := Q.mkQ_surjective q
   obtain ⟨z, rfl⟩ := actionToActMap_surjective A C y
-  induction z using TensorProduct.induction_on with
-  | zero =>
-      refine ⟨0, ?_⟩
-      rw [map_zero, map_zero, map_zero]
+  induction z using TensorProduct.inductionOn with
   | add z w hz hw =>
       rcases hz with ⟨c, hc⟩
       rcases hw with ⟨d, hd⟩
@@ -325,18 +324,14 @@ theorem quotient_comul_action_eq
         (comulActionMap A C
           (((codimOneLower A' A).subtype.rTensor A.carrier z) ⊗ₜ[k] w)) = 0 := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero =>
-        intro w
-        rw [map_zero, zero_tmul, map_zero, map_zero]
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         intro w
         rw [map_add, add_tmul, map_add, map_add, hz w, hz' w, add_zero]
     | tmul x y =>
       rw [LinearMap.rTensor_tmul]
       intro w
-      induction w using TensorProduct.induction_on with
-      | zero => rw [tmul_zero, map_zero, map_zero]
+      induction w using TensorProduct.inductionOn with
       | add w w' hw hw' =>
         simp only [tmul_add, map_add]
         have hz : (Q.mkQ.rTensor AC.carrier)
@@ -364,8 +359,7 @@ theorem quotient_comul_action_eq
         ((groupLikeActionMap A C g).lTensor (AC.carrier ⧸ Q))
           ((actionStepQuotientMap A' A C D a).rTensor C.carrier w) := by
     intro w
-    induction w using TensorProduct.induction_on with
-    | zero => rw [tmul_zero, map_zero, map_zero, map_zero, map_zero]
+    induction w using TensorProduct.inductionOn with
     | add w w' hw hw' =>
         simpa only [tmul_add, map_add] using
           congrArg₂ (fun x y => x + y) hw hw'
@@ -433,8 +427,7 @@ theorem actionStepKernel_isRightSubcomodule
     have hzeroIncl : ∀ w : Q ⊗[k] Q,
         (Q.mkQ.rTensor AC.carrier) (TensorProduct.mapIncl Q Q w) = 0 := by
       intro w
-      induction w using TensorProduct.induction_on with
-      | zero => rw [map_zero, map_zero]
+      induction w using TensorProduct.inductionOn with
       | add z w hz hw => rw [map_add, map_add, hz, hw, add_zero]
       | tmul x y =>
         change Q.mkQ x ⊗ₜ[k] (y : AC.carrier) = 0
@@ -498,18 +491,14 @@ theorem quotient_comul_action_eq_left
         (comulActionMap A C
           (((codimOneLower A' A).subtype.lTensor A.carrier z) ⊗ₜ[k] w)) = 0 := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero =>
-        intro w
-        rw [map_zero, zero_tmul, map_zero, map_zero]
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         intro w
         rw [map_add, add_tmul, map_add, map_add, hz w, hz' w, add_zero]
     | tmul x y =>
       rw [LinearMap.lTensor_tmul]
       intro w
-      induction w using TensorProduct.induction_on with
-      | zero => rw [tmul_zero, map_zero, map_zero]
+      induction w using TensorProduct.inductionOn with
       | add w w' hw hw' =>
         simp only [tmul_add, map_add]
         have hz : (Q.mkQ.lTensor AC.carrier)
@@ -537,8 +526,7 @@ theorem quotient_comul_action_eq_left
         ((groupLikeActionMap A C g).rTensor (AC.carrier ⧸ Q))
           ((actionStepQuotientMap A' A C D a).lTensor C.carrier w) := by
     intro w
-    induction w using TensorProduct.induction_on with
-    | zero => rw [tmul_zero, map_zero, map_zero, map_zero, map_zero]
+    induction w using TensorProduct.inductionOn with
     | add w w' hw hw' =>
         simpa only [tmul_add, map_add] using
           congrArg₂ (fun x y => x + y) hw hw'
@@ -605,8 +593,7 @@ theorem actionStepKernel_isLeftCoideal
     have hzeroIncl : ∀ w : Q ⊗[k] Q,
         (Q.mkQ.lTensor AC.carrier) (TensorProduct.mapIncl Q Q w) = 0 := by
       intro w
-      induction w using TensorProduct.induction_on with
-      | zero => rw [map_zero, map_zero]
+      induction w using TensorProduct.inductionOn with
       | add z w hz hw => rw [map_add, map_add, hz, hw, add_zero]
       | tmul x y =>
         change (x : AC.carrier) ⊗ₜ[k] Q.mkQ y = 0
@@ -684,8 +671,7 @@ theorem ambientImage_actionUSubspace
         restrictedHopfModuleAction A.carrier (ambientImage C.carrier U)
           (TensorProduct.map LinearMap.id e.toLinearMap z) := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => rfl
+    induction z using TensorProduct.inductionOn with
     | add x y hx hy =>
         rw [map_add, map_add, map_add]
         exact congrArg₂ (fun p q : M => p + q) hx hy
@@ -839,10 +825,7 @@ theorem actionStepUQuotientMap_surjective
       ∃ u : U, Q.mkQ (actionUMap A C U z) =
         Q.mkQ (actionStepUActionMap A C U a u) := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero =>
-      refine ⟨0, ?_⟩
-      rw [map_zero, map_zero, map_zero, map_zero]
+    induction z using TensorProduct.inductionOn with
     | add z w hz hw =>
       rcases hz with ⟨u, hu⟩
       rcases hw with ⟨v, hv⟩

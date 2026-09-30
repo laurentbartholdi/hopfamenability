@@ -3,14 +3,17 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.TensorSemistability
-import Mathlib.RingTheory.Coalgebra.TensorProduct
-import Mathlib.Algebra.Module.Submodule.RestrictScalars
-import Mathlib.FieldTheory.Tower
+
+module
+public import Amenability.TensorSemistability
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.Tactic.Polynomial.Basic
 
 /-!
 # Base change of coalgebra semistability
 -/
+
+@[expose] public section
 
 open Module TensorProduct
 
@@ -43,8 +46,7 @@ theorem baseChangeSubspace_bot :
   rw [eq_bot_iff]
   rintro _ ⟨z, rfl⟩
   change (⊥ : Submodule k V).subtype.baseChange K z = 0
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' =>
       simpa only [map_add, zero_add] using congrArg₂ (· + ·) hz hz'
   | tmul a p =>
@@ -68,8 +70,7 @@ theorem baseChangeSubspace_sup (P Q : Submodule k V) :
         baseChangeSubspace (k := k) K Q := by
   apply le_antisymm
   · rintro _ ⟨z, rfl⟩
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         rw [map_add]
         exact (baseChangeSubspace K P ⊔
@@ -143,16 +144,14 @@ theorem cancelBaseChange_comul_eq_coaction (z : K ⊗[k] C) :
         (Coalgebra.comul (R := K) (A := K ⊗[k] C) z) =
       RightComodule.coaction
         (k := k) (C := C) (M := K ⊗[k] C) z := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' => simp [hz, hz']
   | tmul a c =>
       rw [tensorRightComodule_coaction_tmul]
       rw [TensorProduct.comul_tmul]
       generalize hq : Coalgebra.comul (R := k) (A := C) c = q
       clear hq c
-      induction q using TensorProduct.induction_on with
-      | zero => simp
+      induction q using TensorProduct.inductionOn with
       | add q q' hq hq' =>
           simpa only [map_add, tmul_add] using congrArg₂ (· + ·) hq hq'
       | tmul c₁ c₂ =>
@@ -174,8 +173,7 @@ theorem cancelBaseChangeLeft_comul_eq_coaction (z : K ⊗[k] C) :
     cancelBaseChangeLeft (k := k) (K := K) (C := C)
         (Coalgebra.comul (R := K) (A := K ⊗[k] C) z) =
       Coalgebra.tensorLeftCoaction (k := k) (C := C) (W := K) z := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp [cancelBaseChangeLeft]
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' =>
       simpa only [map_add] using congrArg₂ (fun x y => x + y) hz hz'
   | tmul a c =>
@@ -183,8 +181,7 @@ theorem cancelBaseChangeLeft_comul_eq_coaction (z : K ⊗[k] C) :
       rw [TensorProduct.comul_tmul]
       generalize hq : Coalgebra.comul (R := k) (A := C) c = q
       clear hq c
-      induction q using TensorProduct.induction_on with
-      | zero => simp [cancelBaseChangeLeft]
+      induction q using TensorProduct.inductionOn with
       | add q q' hq hq' =>
           simpa only [tmul_add, map_add] using congrArg₂ (fun x y => x + y) hq hq'
       | tmul c₁ c₂ =>
@@ -206,8 +203,7 @@ theorem restrictScalars_isRightSubcomodule_of_isSubcoalgebra
           ((z₁ : K ⊗[k] C) ⊗ₜ[K] y) ∈
         LinearMap.range ((Z.restrictScalars k).subtype.rTensor C) := by
     intro z₁ y
-    induction y using TensorProduct.induction_on with
-    | zero => exact ⟨0, by simp⟩
+    induction y using TensorProduct.inductionOn with
     | add y y' hy hy' =>
         rw [tmul_add, map_add]
         exact (LinearMap.range
@@ -217,8 +213,7 @@ theorem restrictScalars_isRightSubcomodule_of_isSubcoalgebra
             Z.restrictScalars k) ⊗ₜ[k] c, ?_⟩
         simp
   clear hq
-  induction q using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
+  induction q using TensorProduct.inductionOn with
   | add q q' hq hq' =>
       rw [map_add, map_add]
       exact (LinearMap.range
@@ -241,8 +236,7 @@ theorem restrictScalars_isTensorLeftSubcomodule_of_isSubcoalgebra
           (x ⊗ₜ[K] (z₂ : K ⊗[k] C)) ∈
         LinearMap.range ((Z.restrictScalars k).subtype.lTensor C) := by
     intro x z₂
-    induction x using TensorProduct.induction_on with
-    | zero => exact ⟨0, by simp [cancelBaseChangeLeft]⟩
+    induction x using TensorProduct.inductionOn with
     | add x x' hx hx' =>
         rw [add_tmul, map_add]
         exact (LinearMap.range
@@ -252,8 +246,7 @@ theorem restrictScalars_isTensorLeftSubcomodule_of_isSubcoalgebra
             Z.restrictScalars k), ?_⟩
         simp [cancelBaseChangeLeft]
   clear hq
-  induction q using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp [cancelBaseChangeLeft]⟩
+  induction q using TensorProduct.inductionOn with
   | add q q' hq hq' =>
       rw [map_add, map_add]
       exact (LinearMap.range
@@ -271,8 +264,7 @@ theorem isSubcoalgebra_baseChangeSubspace
     (P.subtype.baseChange K).rangeRestrict
   intro z hz
   rcases hz with ⟨x, rfl⟩
-  induction x using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
+  induction x using TensorProduct.inductionOn with
   | add x x' hx hx' =>
       rw [map_add, map_add]
       exact (LinearMap.range (TensorProduct.mapIncl PK PK)).add_mem hx hx'
@@ -290,8 +282,7 @@ theorem isSubcoalgebra_baseChangeSubspace
               k K C C
               (a ⊗ₜ[k] TensorProduct.mapIncl P P q) := by
         intro q
-        induction q using TensorProduct.induction_on with
-        | zero => simp
+        induction q using TensorProduct.inductionOn with
         | add q q' hq hq' =>
             simpa only [tmul_add, map_add] using congrArg₂ (· + ·) hq hq'
         | tmul p₁ p₂ => rfl
@@ -301,8 +292,7 @@ theorem isSubcoalgebra_baseChangeSubspace
       rw [TensorProduct.comul_tmul]
       generalize hr : Coalgebra.comul (R := k) (A := C) (p : C) = r
       clear hr p q hq
-      induction r using TensorProduct.induction_on with
-      | zero => simp
+      induction r using TensorProduct.inductionOn with
       | add r r' hr hr' =>
           simpa only [tmul_add, map_add] using congrArg₂ (· + ·) hr hr'
       | tmul c₁ c₂ =>

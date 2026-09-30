@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.SubcoalgebraCoalgebra
-import Mathlib.RingTheory.Coalgebra.Convolution
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+module
+
+public import Mathlib.RingTheory.Coalgebra.Convolution -- shake: keep (instance checks)
+
+public import Amenability.SubcoalgebraCoalgebra
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Algebra.WithConv
 
 /-!
 # Cocommutativity and finite subcoalgebras
@@ -15,6 +19,8 @@ Cocommutativity descends along injective coalgebra homomorphisms. We apply
 this to subcoalgebras and package finite-dimensional subcoalgebras for use
 in the transfer argument.
 -/
+
+@[expose] public section
 
 open Coalgebra LinearMap TensorProduct
 

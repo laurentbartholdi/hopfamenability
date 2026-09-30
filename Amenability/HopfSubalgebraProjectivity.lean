@@ -4,9 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.HopfAlgebraHom
+module
+
+public import Amenability.HopfAlgebraHom
+public import Mathlib.Algebra.Module.Projective
 
 /-! # Projectivity over Hopf subalgebras -/
+
+@[expose] public section
 
 open Coalgebra Module
 

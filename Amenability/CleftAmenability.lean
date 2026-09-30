@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.CleftNormalBasis
-import Amenability.HopfModuleMap
-import Amenability.TheoremB
-import Amenability.TheoremD
+module
+
+public import Amenability.CleftNormalBasis
+public import Amenability.TheoremB
+public import Amenability.HopfAlgebraAmenability
+public import Amenability.UniversalEnvelopingExtension
 
 /-!
 # Amenability of cleft Hopf extensions
@@ -15,6 +17,8 @@ import Amenability.TheoremD
 This file proves the Følner theorem for the intrinsic cleft-exact-sequence
 data.  Its normal-basis equivalence is derived in `CleftNormalBasis`.
 -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 
@@ -56,8 +60,7 @@ theorem CleftExactSequence.coactionRetraction_eq_inverse :
   apply LinearMap.ext
   intro b
   obtain ⟨z, rfl⟩ := e.rightNormalBasis.surjective b
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' =>
       simpa only [map_add] using congrArg₂ (fun p q => p + q) hz hz'
   | tmul c a =>
@@ -117,8 +120,7 @@ theorem CleftExactSequence.rightNormalBasis_symm_mem_of_leftCoaction_mem
       change e.middleCounitContraction (c ⊗ₜ[k] z) ∈
         tensorProductSubspace P ⊤
       clear hz
-      induction z using TensorProduct.induction_on with
-      | zero => simp
+      induction z using TensorProduct.inductionOn with
       | add z z' hz hz' =>
           simpa only [TensorProduct.tmul_add, map_add] using
             (tensorProductSubspace P ⊤).add_mem hz hz'
@@ -153,14 +155,12 @@ theorem CleftExactSequence.leftCoaction_mul_section_mem
     (CoalgHomClass.map_comp_comul_apply e.coalgebraSection c).symm]
   rw [← hzb, ← hzc]
   clear hzb hzc hb hc b c
-  induction zb using TensorProduct.induction_on with
-  | zero => simp
+  induction zb using TensorProduct.inductionOn with
   | add p q hp hq =>
       simp only [map_add, add_mul]
       exact (tensorProductSubspace _ _).add_mem hp hq
   | tmul b₁ b₂ =>
-      induction zc using TensorProduct.induction_on with
-      | zero => simp
+      induction zc using TensorProduct.inductionOn with
       | add p q hp hq =>
           simp only [map_add, mul_add]
           exact (tensorProductSubspace _ _).add_mem hp hq
@@ -246,8 +246,7 @@ theorem CleftExactSequence.rightNormalBasis_symm_mul_inclusion_mem
       tensorProductSubspace P (actionSubspace D E) := by
   rw [tensorProductSubspace_eq_range_mapIncl] at hz
   obtain ⟨zDE, rfl⟩ := hz
-  induction zDE using TensorProduct.induction_on with
-  | zero => simp
+  induction zDE using TensorProduct.inductionOn with
   | add p q hp hq =>
       simp only [map_add, add_mul]
       exact (tensorProductSubspace P (actionSubspace D E)).add_mem hp hq

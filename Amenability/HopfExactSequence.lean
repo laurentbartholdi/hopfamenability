@@ -4,10 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.HopfAlgebraHom
-import Mathlib.RingTheory.HopfAlgebra.Quotient
+module
+
+public import Amenability.HopfAlgebraHom
 
 /-! # Cleft exact sequences of Hopf algebras -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 
@@ -19,11 +22,25 @@ universe u v w x
 
 variable {k : Type u}
 
+/-- Stable scalar-map composition proof for independent coinvariant statements. -/
+theorem coinvariantCompTriple {k : Type u} [Field k] :
+    RingHomCompTriple (RingHom.id k) (RingHom.id k) (RingHom.id k) :=
+  RingHomCompTriple.ids
+
+/-- Stable commutation proof for scalar actions in the coinvariant map. -/
+theorem coinvariantScalarComm {k : Type u} [Field k] (V : Type*)
+    [AddCommGroup V] [Module k V] : SMulCommClass k k V :=
+  ⟨fun r s x => by simp only [smul_smul, mul_comm]⟩
+
 /-- The right coinvariants of a Hopf morphism `B → C`. -/
 noncomputable def rightCoinvariants
     {B : Type v} {C : Type w} [Field k]
     [Ring B] [HopfAlgebra k B] [Ring C] [HopfAlgebra k C]
     (p : HopfAlgebraHom (k := k) (H := B) C) : Submodule k B :=
+  letI : RingHomCompTriple (RingHom.id k) (RingHom.id k) (RingHom.id k) :=
+    coinvariantCompTriple
+  letI : SMulCommClass k k B := coinvariantScalarComm (k := k) B
+  letI : SMulCommClass k k (B ⊗[k] C) := coinvariantScalarComm (k := k) (B ⊗[k] C)
   LinearMap.ker
     ((TensorProduct.map LinearMap.id p.toAlgHom.toLinearMap).comp
         (Coalgebra.comul (R := k) (A := B)) -
@@ -51,8 +68,7 @@ theorem leftCoaction_eq_of_mem_rightCoinvariants
           ((TensorProduct.comm k B B).toLinearMap z) =
         (TensorProduct.comm k B C).toLinearMap
           (TensorProduct.map LinearMap.id p.toAlgHom.toLinearMap z) := by
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add x y hx hy =>
         simpa only [map_add] using congrArg₂ (fun u v => u + v) hx hy
     | tmul x y => simp

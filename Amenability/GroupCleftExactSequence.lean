@@ -4,11 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.GroupPermanence
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
+module
+
+public import Amenability.GroupPermanence
+public import Amenability.TheoremE
 
 /-! # The cleft Hopf sequence attached to a normal subgroup -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 

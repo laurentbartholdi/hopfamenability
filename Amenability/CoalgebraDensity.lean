@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.DensityFiltration
-import Amenability.SubcoalgebraBasic
+module
+
+public import Amenability.DensityFiltration
+public import Amenability.SubcoalgebraBasic
 
 /-!
 # The density filtration for subcoalgebras inside a finite ambient subspace
@@ -21,6 +23,8 @@ The only coalgebraic lattice fact not proved in `SubcoalgebraBasic.lean` is
 closure under intersections.  This file takes precisely that fact as an
 explicit hypothesis `hInf`.  A later file will discharge it.
 -/
+
+@[expose] public section
 
 open Module
 

@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability
+module
+
+public import Amenability
 
 /-! # Compile-time conformance checks for the manuscript endpoints -/
+
+@[expose] public section
 
 #check HopfAmenability.isAmenableHopfModuleCoalgebra_iff_hasActionFolnerSubspaces
 #check HopfAmenability.IsAmenableHopfModuleCoalgebra.of_surjective_coalgHom

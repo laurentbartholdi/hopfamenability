@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.CoalgebraDensity
+module
+
+public import Amenability.CoalgebraDensity
 
 /-!
 # Reducing intersections of subcoalgebras to a tensor-product identity
@@ -22,6 +24,8 @@ This file isolates that identity as `TensorSquareIntersectionProperty` and
 proves that it implies all the intersection-closure hypotheses used by
 `CoalgebraDensity.lean`.
 -/
+
+@[expose] public section
 
 namespace HopfAmenability
 

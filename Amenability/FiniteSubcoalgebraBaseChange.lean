@@ -3,16 +3,20 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.CoalgebraBaseChange
-import Amenability.CompleteSubcoalgebraFlag
-import Amenability.SubcoalgebraCoalgHom
-import Amenability.SubcoalgebraAmbient
-import Mathlib.RingTheory.Coalgebra.Equiv
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+
+module
+public import Amenability.CoalgebraBaseChange
+public import Amenability.CompleteSubcoalgebraFlag
+public import Amenability.SubcoalgebraCoalgHom
+public import Amenability.SubcoalgebraAmbient
+public import Mathlib.LinearAlgebra.TensorProduct.Submodule
+public import Mathlib.RingTheory.PiTensorProduct
 
 /-!
 # Finite subcoalgebras under scalar extension
 -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 
@@ -55,8 +59,7 @@ theorem baseChangeInclusion_toLinearMap (C : FiniteSubcoalgebra k H) :
       C.carrier.subtype.baseChange K := by
   apply LinearMap.ext
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add z z' hz hz' => simpa only [map_add] using congrArg₂ (fun x y ↦ x + y) hz hz'
   | tmul a x => rfl
 
@@ -127,8 +130,7 @@ theorem ambientImage_baseChangeSubspace_internal
   constructor
   · rintro ⟨y, ⟨x, ⟨q, rfl⟩, rfl⟩, rfl⟩
     refine ⟨eK q, ?_⟩
-    induction q using TensorProduct.induction_on with
-    | zero => exact map_zero _
+    induction q using TensorProduct.inductionOn with
     | add q q' hq hq' => simpa only [map_add] using congrArg₂ (fun a b ↦ a + b) hq hq'
     | tmul a u => rfl
   · rintro ⟨q, rfl⟩
@@ -143,8 +145,7 @@ theorem ambientImage_baseChangeSubspace_internal
       change C.carrier.subtype.baseChange K (U.subtype.baseChange K q') =
         (ambientImage C.carrier U).subtype.baseChange K q
       subst q'
-      induction q using TensorProduct.induction_on with
-      | zero => simp [eK]
+      induction q using TensorProduct.inductionOn with
       | add q q' hq hq' => simpa only [map_add] using congrArg₂ (fun a b ↦ a + b) hq hq'
       | tmul a u =>
           simp only [eK, LinearEquiv.baseChange_symm_tmul,
@@ -198,8 +199,7 @@ theorem baseChangeSubspace_mul (P Q : Submodule k A) :
           Submodule K (K ⊗[k] A)) := by
   apply le_antisymm
   · rintro _ ⟨z, rfl⟩
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         rw [map_add]
         exact Submodule.add_mem _ hz hz'
@@ -211,8 +211,7 @@ theorem baseChangeSubspace_mul (P Q : Submodule k A) :
         change a ⊗ₜ[k] (r : A) ∈ _
         rw [← hq]
         clear hq r
-        induction q using TensorProduct.induction_on with
-        | zero => simp
+        induction q using TensorProduct.inductionOn with
         | add q q' hq hq' => simpa only [map_add, tmul_add] using
             (Submodule.add_mem _ hq hq')
         | tmul p q =>
@@ -225,8 +224,7 @@ theorem baseChangeSubspace_mul (P Q : Submodule k A) :
             all_goals simp
   · rw [← Submodule.mulMap_range]
     rintro _ ⟨z, rfl⟩
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add z z' hz hz' => simpa only [map_add] using Submodule.add_mem _ hz hz'
     | tmul x y =>
         rcases x.2 with ⟨qx, hqx⟩
@@ -234,14 +232,12 @@ theorem baseChangeSubspace_mul (P Q : Submodule k A) :
         have hmul (qx : K ⊗[k] P) (qy : K ⊗[k] Q) :
             (P.subtype.baseChange K qx) * (Q.subtype.baseChange K qy) ∈
               HopfAmenability.baseChangeSubspace (k := k) K (P * Q) := by
-          induction qx using TensorProduct.induction_on with
-          | zero => simp
+          induction qx using TensorProduct.inductionOn with
           | add qx qx' hx hx' =>
               simpa only [map_add, add_mul] using
                 (Submodule.add_mem _ hx hx')
           | tmul a p =>
-              induction qy using TensorProduct.induction_on with
-              | zero => simp
+              induction qy using TensorProduct.inductionOn with
               | add qy qy' hy hy' =>
                   simpa only [map_add, mul_add] using
                     (Submodule.add_mem _ hy hy')

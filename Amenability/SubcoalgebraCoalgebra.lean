@@ -4,7 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.CoalgebraInjective
+module
+
+public import Amenability.CoalgebraInjective
+public import Amenability.SubcoalgebraCoalgebraStruct
 
 /-!
 # The induced coalgebra on a subcoalgebra
@@ -15,6 +18,8 @@ genuine coalgebra structure from the ambient coalgebra.
 
 The subtype inclusion is then a coalgebra homomorphism.
 -/
+
+@[expose] public section
 
 open Coalgebra LinearMap TensorProduct
 

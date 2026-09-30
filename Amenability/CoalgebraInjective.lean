@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.SubcoalgebraCoalgebraStruct
-import Mathlib.RingTheory.Coalgebra.TensorProduct
-import Mathlib.RingTheory.Flat.Basic
+module
+
+public import Mathlib.RingTheory.Coalgebra.TensorProduct
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # Pulling a coalgebra structure back along an injective coalgebra map
@@ -18,6 +20,8 @@ first provide that weaker version.
 We then use it to transport the coalgebra axioms from a genuine coalgebra
 `H` back along an injective coalgebra-structure morphism `C → H`.
 -/
+
+@[expose] public section
 
 open Coalgebra LinearMap TensorProduct
 open scoped TensorProduct
@@ -145,7 +149,7 @@ theorem tensorCubeRight_injective
 Compatibility of `f ⊗ f` with the comultiplication preserved by `f`.
 -/
 @[simp]
-private theorem tensorMapStruct_comul
+theorem tensorMapStruct_comul
     (f : C →ₗc[k] H) (x : C) :
     CoalgHom.tensorMapStruct f f
         (Coalgebra.comul (R := k) (A := C) x) =
@@ -177,9 +181,7 @@ private theorem tensorMapStruct_rTensor_comul
         ((Coalgebra.comul (R := k) (A := C)).rTensor C z) =
       (Coalgebra.comul (R := k) (A := H)).rTensor H
         (CoalgHom.tensorMapStruct f f z) := by
-  induction z using TensorProduct.induction_on with
-  | zero =>
-      simp
+  induction z using TensorProduct.inductionOn with
   | tmul x y =>
       simp
   | add x y hx hy =>
@@ -196,9 +198,7 @@ private theorem tensorMapStruct_lTensor_comul
         ((Coalgebra.comul (R := k) (A := C)).lTensor C z) =
       (Coalgebra.comul (R := k) (A := H)).lTensor H
         (CoalgHom.tensorMapStruct f f z) := by
-  induction z using TensorProduct.induction_on with
-  | zero =>
-      simp
+  induction z using TensorProduct.inductionOn with
   | tmul x y =>
       simp
   | add x y hx hy =>
@@ -207,16 +207,14 @@ private theorem tensorMapStruct_lTensor_comul
 /--
 Transport `ε ⊗ id` through `id_k ⊗ f`.
 -/
-private theorem tensorMapStruct_rTensor_counit
+theorem tensorMapStruct_rTensor_counit
     (f : C →ₗc[k] H)
     (z : C ⊗[k] C) :
     CoalgHom.tensorMapStruct (CoalgHom.id k k) f
         ((Coalgebra.counit (R := k) (A := C)).rTensor C z) =
       (Coalgebra.counit (R := k) (A := H)).rTensor H
         (CoalgHom.tensorMapStruct f f z) := by
-  induction z using TensorProduct.induction_on with
-  | zero =>
-      simp
+  induction z using TensorProduct.inductionOn with
   | tmul x y =>
       simp
   | add x y hx hy =>
@@ -225,16 +223,14 @@ private theorem tensorMapStruct_rTensor_counit
 /--
 Transport `id ⊗ ε` through `f ⊗ id_k`.
 -/
-private theorem tensorMapStruct_lTensor_counit
+theorem tensorMapStruct_lTensor_counit
     (f : C →ₗc[k] H)
     (z : C ⊗[k] C) :
     CoalgHom.tensorMapStruct f (CoalgHom.id k k)
         ((Coalgebra.counit (R := k) (A := C)).lTensor C z) =
       (Coalgebra.counit (R := k) (A := H)).lTensor H
         (CoalgHom.tensorMapStruct f f z) := by
-  induction z using TensorProduct.induction_on with
-  | zero =>
-      simp
+  induction z using TensorProduct.inductionOn with
   | tmul x y =>
       simp
   | add x y hx hy =>

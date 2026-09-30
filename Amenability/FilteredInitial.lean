@@ -4,13 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.AugmentationGradedHopfModuleCoalgebra
-import Amenability.HopfActionSubspace
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.LinearAlgebra.DirectSum.Finite
-import Mathlib.LinearAlgebra.Dimension.DivisionRing
+module
+
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.LinearAlgebra.DirectSum.Finite
+public import Mathlib.LinearAlgebra.Dimension.DivisionRing
+public import Amenability.AugmentationGradedHopf
 
 /-! # Initial subspaces for separated descending filtrations -/
+
+@[expose] public section
 
 namespace HopfAmenability
 
@@ -90,14 +93,14 @@ abbrev InducedFiltrationPiece (W : ℕ → Submodule k V)
   inducedFiltration W E n ⧸
     (inducedFiltration W E (n + 1)).comap (inducedFiltration W E n).subtype
 
-private def inducedFiltrationInclusion
+def inducedFiltrationInclusion
     (W : ℕ → Submodule k V) (E : Submodule k V) (n : ℕ) :
     inducedFiltration W E n →ₗ[k] W n where
   toFun x := ⟨x.1.1, x.2⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-private theorem inducedFiltrationInclusion_maps_next
+theorem inducedFiltrationInclusion_maps_next
     (W : ℕ → Submodule k V) (E : Submodule k V) (n : ℕ) :
     (inducedFiltration W E (n + 1)).comap
         (inducedFiltration W E n).subtype ≤

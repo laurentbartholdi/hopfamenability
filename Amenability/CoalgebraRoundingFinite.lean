@@ -3,9 +3,11 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Amenability.DensityRounding
-import Amenability.DensityProductTransferPrimal
-import Amenability.SubcoalgebraAmbient
+
+module
+public import Amenability.DensityRounding
+public import Amenability.DensityProductTransferPrimal
+public import Amenability.SubcoalgebraAmbient
 
 /-!
 # Finite coalgebraic rounding
@@ -13,6 +15,8 @@ import Amenability.SubcoalgebraAmbient
 This file combines finite density averaging with the pointwise compatibility
 of the coalgebra density filtration with left multiplication.
 -/
+
+@[expose] public section
 
 open Coalgebra Module
 

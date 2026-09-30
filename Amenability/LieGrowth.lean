@@ -4,9 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.LieAmenability
-import Amenability.ElementaryLieAlgebra
-import Amenability.SubexponentialGrowth
+module
+
+public import Amenability.LieAmenability
+public import Amenability.ElementaryLieAlgebra
+public import Amenability.SubexponentialGrowth
+public import Mathlib.Order.CompletePartialOrder
 
 /-!
 # Growth conditions for Lie algebras
@@ -14,6 +17,8 @@ import Amenability.SubexponentialGrowth
 This file contains the reusable definitions of Lie balls, local finite
 dimensionality and Lie growth used by Theorems G--I.
 -/
+
+@[expose] public section
 
 namespace HopfAmenability
 

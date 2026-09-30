@@ -4,10 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.CleftAmenability
-import Amenability.TheoremD
+module
+
+public import Amenability.CleftAmenability
+public import Amenability.TheoremD
 
 /-! # Theorem E: amenability and cleft Hopf extensions -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 namespace HopfAmenability
@@ -106,8 +110,7 @@ theorem isAmenableHopfAlgebra_cleftExtension_of_components
     change z ∈ tensorProductSubspace P.carrier Q.carrier at hz
     rw [tensorProductSubspace_eq_range_mapIncl] at hz
     obtain ⟨zPQ, rfl⟩ := hz
-    induction zPQ using TensorProduct.induction_on with
-    | zero => simp
+    induction zPQ using TensorProduct.inductionOn with
     | add z z' hz hz' =>
         simp only [map_add]
         exact Target.add_mem hz hz'

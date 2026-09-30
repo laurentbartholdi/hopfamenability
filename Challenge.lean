@@ -4,33 +4,59 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Mathlib
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
-import Mathlib.LinearAlgebra.TensorProduct.Submodule
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+module
+
+public import Mathlib.Algebra.Lie.Abelian
+public import Mathlib.Algebra.Lie.Quotient
+public import Mathlib.Algebra.Lie.UniversalEnveloping
+public import Mathlib.Algebra.Order.Floor.Extended
+public import Mathlib.Algebra.Order.Interval.Basic
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Combinatorics.Enumerative.DyckWord
+public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
+public import Mathlib.Data.NNRat.Floor
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Geometry.Euclidean.Altitude
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.NumberTheory.Height.Projectivization
+public import Mathlib.NumberTheory.LucasLehmer
+public import Mathlib.NumberTheory.SelbergSieve
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Radical.NatInt
+public import Mathlib.Tactic.Echelon.Zsqrtd
+public import Mathlib.Tactic.NormNum.Irrational
+public import Mathlib.Tactic.NormNum.IsCoprime
+public import Mathlib.Tactic.NormNum.IsSquare
+public import Mathlib.Tactic.NormNum.LegendreSymbol
+public import Mathlib.Tactic.NormNum.ModEq
+public import Mathlib.Tactic.NormNum.NatFib
+public import Mathlib.Tactic.NormNum.NatLog
+public import Mathlib.Tactic.NormNum.NatSqrt
+public import Mathlib.Tactic.NormNum.Ordinal
+public import Mathlib.Tactic.NormNum.Parity
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.NormNum.RealSqrt
+public import Mathlib.Topology.Sheaves.Init
 
 -- Palomar compiles Challenge directly, without lakefile.toml options. Keep
 -- pending instance synthesis identical in both independently compiled files.
 set_option maxSynthPendingDepth 3
+set_option backward.isDefEq.respectTransparency false
 
 /-!
-# Amenability of Lie, group and Hopf algebras: Theorems A–J
+# Amenability of Lie, group and Hopf algebras: independently proved claims
 
 Independent statements for Laurent Bartholdi's arXiv:2609.10373v1.
-A gives sharp coalgebraic rounding and equivalence of the two Følner conditions.
-B–E give Hopf-module quotients, the all-module characterization, subalgebra
-permanence and cleft extensions. F concerns permutation modules and amenable
-groups. G gives Lie growth and permanence. H gives EL ⊆ SL ⊆ AL and strictness
-of EL ⊆ SL. I constructs an amenable Lie algebra of exponential growth with
-a locally finite-dimensional ideal and split one-dimensional quotient.
-J constructs the canonical graded action and coalgebra and proves amenability.
-
-D and the reverse implication of E explicitly assume the unformalized
-Takeuchi–Masuoka–Wigner projectivity input. The arbitrary-characteristic H
-explicitly assumes the positive-characteristic PSZ construction; its
-characteristic-zero version and both hierarchy inclusions are unconditional.
-No compared Solution declaration uses these inputs as axioms or proof holes.
+The 18 claims cover A, B, C, E (extension direction), F, G, H (hierarchy
+inclusions and characteristic-zero strictness), I, and J. Theorem D,
+the equivalence form of E, and arbitrary-characteristic strictness in H
+are excluded because they require unformalized literature inputs.
+Their library statements and top-level manuscript checks remain available.
 
 All mathematical definitions appear here or in Mathlib. The common library
 names below have the same definitions in Solution's imports. Palomar.LieAmenable
@@ -42,6 +68,8 @@ homogeneous representatives, without importing the proof's graded structures.
 
 See docs/PALOMAR.md for the complete statement-to-proof map and disclosures.
 -/
+
+@[expose] public section
 
 open Coalgebra Module TensorProduct
 namespace HopfAmenability
@@ -107,8 +135,13 @@ def restrictedHopfModuleAction (F : Submodule k H) (E : Submodule k M) :
     F ⊗[k] E →ₗ[k] M :=
   hopfModuleAction.comp (TensorProduct.mapIncl F E)
 
+/-- Stable surjectivity instance for the identity scalar map in Hopf action ranges. -/
+theorem actionScalarSurjective : RingHomSurjective (RingHom.id k) :=
+  RingHomSurjective.ids
+
 /-- The span F E of products h acting on m, for h in F and m in E. -/
 def actionSubspace (F : Submodule k H) (E : Submodule k M) : Submodule k M :=
+  letI : RingHomSurjective (RingHom.id k) := actionScalarSurjective
   LinearMap.range (restrictedHopfModuleAction F E)
 
 /-- The expansion E + F E. -/
@@ -207,11 +240,25 @@ def IsAmenableHopfAlgebra : Prop :=
   IsAmenableHopfModuleCoalgebra (k := k) (H := H) (M := H)
 end Hopf
 variable {k : Type u}
+/-- Stable scalar-map composition proof for independent coinvariant statements. -/
+theorem coinvariantCompTriple {k : Type u} [Field k] :
+    RingHomCompTriple (RingHom.id k) (RingHom.id k) (RingHom.id k) :=
+  RingHomCompTriple.ids
+
+/-- Stable commutation proof for scalar actions in the coinvariant map. -/
+theorem coinvariantScalarComm {k : Type u} [Field k] (V : Type*)
+    [AddCommGroup V] [Module k V] : SMulCommClass k k V :=
+  ⟨fun r s x => by simp only [smul_smul, mul_comm]⟩
+
 /-- The right coinvariants of a Hopf morphism `B → C`. -/
 noncomputable def rightCoinvariants
     {B : Type v} {C : Type w} [Field k]
     [Ring B] [HopfAlgebra k B] [Ring C] [HopfAlgebra k C]
     (p : HopfAlgebraHom (k := k) (H := B) C) : Submodule k B :=
+  letI : RingHomCompTriple (RingHom.id k) (RingHom.id k) (RingHom.id k) :=
+    coinvariantCompTriple
+  letI : SMulCommClass k k B := coinvariantScalarComm (k := k) B
+  letI : SMulCommClass k k (B ⊗[k] C) := coinvariantScalarComm (k := k) (B ⊗[k] C)
   LinearMap.ker
     ((TensorProduct.map LinearMap.id p.toAlgHom.toLinearMap).comp
         (Coalgebra.comul (R := k) (A := B)) -
@@ -482,14 +529,6 @@ theorem theoremC_module {M : Type w}
     IsAmenableHopfModuleCoalgebra (k := k) (H := H) (M := M) :=
   by sorry
 
-/-- D, conditional on the unformalized Takeuchi–Wigner input: H is projective
-as a K-module by restriction along the displayed Hopf embedding. -/
-theorem theoremD {K : Type w} [Ring K] [HopfAlgebra k K] [Coalgebra.IsCocomm k K]
-    (i : HopfSubalgebraEmbedding (k := k) (H := H) K)
-    (hprojective : letI := Module.compHom H i.toAlgHom.toRingHom; Module.Projective K H)
-    (hH : IsAmenableHopfAlgebra (k := k) (H := H)) :
-    IsAmenableHopfAlgebra (k := k) (H := K) :=
-  by sorry
 end Hopf
 
 section Cleft
@@ -506,15 +545,6 @@ theorem theoremE_extension (e : CleftExactSequence (k := k) A B C)
     IsAmenableHopfAlgebra (k := k) (H := B) :=
   by sorry
 
-/-- E, equivalence form: the reverse subalgebra implication is conditional
-on projectivity of B over A, the same literature input as in D. -/
-theorem theoremE_iff (e : CleftExactSequence (k := k) A B C)
-    (hprojective : letI := Module.compHom B e.inclusion.toAlgHom.toRingHom;
-      Module.Projective A B) :
-    IsAmenableHopfAlgebra (k := k) (H := B) ↔
-      IsAmenableHopfAlgebra (k := k) (H := A) ∧
-        IsAmenableHopfAlgebra (k := k) (H := C) :=
-  by sorry
 end Cleft
 end
 end Palomar
@@ -596,17 +626,6 @@ theorem theoremH_SL_AL (A : LieAlgebraObject.{u, u} k)
 /-- H: in characteristic zero the inclusion EL ⊆ SL is strict, witnessed
 in the proof by the Witt algebra. No literature input is assumed here. -/
 theorem theoremH_charZero [CharZero k] :
-    ∃ A : LieAlgebraObject.{u, u} k,
-      IsSubexponentiallyAmenableLieObject k A ∧ ¬ IsElementaryLieObject.{u, u, u} A :=
-  by sorry
-
-/-- H over an arbitrary field, conditional on the positive-characteristic
-PSZ construction. The explicit input supplies a finitely generated algebra
-of subexponential growth outside EL in each prime characteristic. -/
-theorem theoremH
-    (hPSZ : ∀ p : ℕ, ∀ (_ : Fact p.Prime) (_ : CharP k p),
-      ∃ A : LieAlgebraObject.{u, u} k,
-        HasSubexponentialLieGrowth k A.Carrier ∧ ¬ IsElementaryLieObject.{u, u, u} A) :
     ∃ A : LieAlgebraObject.{u, u} k,
       IsSubexponentiallyAmenableLieObject k A ∧ ¬ IsElementaryLieObject.{u, u, u} A :=
   by sorry

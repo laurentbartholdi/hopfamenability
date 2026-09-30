@@ -4,12 +4,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.SubexponentialGrowth
-import Amenability.HopfActionSubspace
+module
+
+public import Amenability.SubexponentialGrowth
+public import Amenability.SubmoduleFinrank
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
 
 /-! # Growth of associative algebras -/
 
-open Coalgebra Module
+@[expose] public section
+
+open Module
 namespace HopfAmenability
 noncomputable section
 universe u v

@@ -4,8 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Amenability.LocallyMatrixProfile
-import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+module
+
+public import Amenability.LocallyMatrixProfile
 
 /-!
 # The shift-profile algebra
@@ -15,6 +16,8 @@ endomorphisms of a countably generated free module.  The shift moves basis
 vectors to the right, while the profile operator stores the sequence in its
 zeroth row.
 -/
+
+@[expose] public section
 
 namespace HopfAmenability.ShiftProfileAlgebra
 

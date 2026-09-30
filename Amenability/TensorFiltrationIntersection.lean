@@ -4,14 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
-import Mathlib.LinearAlgebra.TensorProduct.Finiteness
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Order.OrderIsoNat
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Coalgebra.Quotient
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.Coalgebra.Quotient
 
 /-! # Tensor products and separated descending filtrations -/
+
+@[expose] public section
 
 open Module TensorProduct
 
@@ -76,8 +77,7 @@ theorem tensorFiltration_le_ker_quotientMap
   rintro _ ⟨z, rfl⟩
   change TensorProduct.map (W r).mkQ (W s).mkQ
       (TensorProduct.mapIncl (W i) (W (r + s - i)) z) = 0
-  induction z with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp [hx, hy]
   | tmul x y =>
       by_cases hir : r ≤ (i : ℕ)
@@ -156,8 +156,7 @@ theorem iInf_tensorFiltration_eq_bot_of_iInf_eq_bot
   have hcomm : TensorProduct.map qr qs zp =
       TensorProduct.map (W r).mkQ (W s).mkQ
         (TensorProduct.mapIncl P Q zp) := by
-    induction zp with
-    | zero => simp
+    induction zp using TensorProduct.inductionOn with
     | add x y hx hy => simp [hx, hy]
     | tmul x y => rfl
   apply hzp
@@ -207,8 +206,7 @@ theorem tensorFiltration_map_separatedQuotient
       (TensorProduct.mapIncl (W i) (W (n - i)) z) ∈
         tensorFiltration (k := k)
           (separatedQuotientFiltration (k := k) W) n
-  induction z with
-  | zero => exact Submodule.zero_mem _
+  induction z using TensorProduct.inductionOn with
   | add x y hx hy => simpa using Submodule.add_mem _ hx hy
   | tmul x y =>
       change (⨅ m, W m).mkQ (x : V) ⊗ₜ[k]
@@ -257,8 +255,7 @@ theorem iInf_tensorFiltration_eq
       rw [tensorFiltration]
       apply Submodule.mem_iSup_of_mem ⟨0, Nat.zero_lt_succ n⟩
       rw [Nat.sub_zero, hzero]
-      induction z with
-      | zero => exact Submodule.zero_mem _
+      induction z using TensorProduct.inductionOn with
       | add x y hx hy => simpa using Submodule.add_mem _ hx hy
       | tmul x y => exact ⟨⟨x, Submodule.mem_top⟩ ⊗ₜ[k]
           ⟨y, (Submodule.mem_iInf _).1 y.property n⟩, rfl⟩
@@ -267,8 +264,7 @@ theorem iInf_tensorFiltration_eq
       intro n
       rw [tensorFiltration]
       apply Submodule.mem_iSup_of_mem ⟨n, Nat.lt_succ_self n⟩
-      induction z with
-      | zero => exact Submodule.zero_mem _
+      induction z using TensorProduct.inductionOn with
       | add x y hx hy => simpa using Submodule.add_mem _ hx hy
       | tmul x y =>
           have hy0 : y ∈ W (n - n) := by

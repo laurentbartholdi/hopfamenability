@@ -3,14 +3,18 @@ Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
-import Mathlib.RingTheory.Coalgebra.Basic
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+
+module
+public import Mathlib.RingTheory.Coalgebra.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
 /-!
 # Right comodules over coalgebras
 
 Reusable definitions and elementary constructions for right comodules.
 -/
+
+@[expose] public section
 
 open TensorProduct
 
