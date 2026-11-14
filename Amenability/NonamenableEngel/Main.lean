@@ -13,6 +13,8 @@ import Amenability.WeightedPrimitiveExpansion
 import Amenability.GradedExpansion
 import Amenability.FreeLieEnvelopingPresentation
 import Amenability.FirstLetterRelationKernel
+import Amenability.PresentedEnvelopingGrading
+import Amenability.PBWIntrinsicGrading
 import Amenability.ProductMeasureCorrelation
 import Amenability.PBWSubcoalgebraDensity
 import Amenability.FreeLieEngel

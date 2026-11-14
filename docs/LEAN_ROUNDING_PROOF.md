@@ -36,8 +36,22 @@ now prove the ordinary UEA quotient equivalence and its exact two-sided
 kernel. `FreeAlgebraFirstLetter.lean` constructs the actual word-basis
 operators; `FirstLetterRelationKernel.lean` proves the right-module inclusion
 for relations computed before a further quotient, and extracts a common
-finite relator set for a finite-dimensional relation space. Their intrinsic
-degree estimates and the finite Lie truncation remain to be assembled.
+finite relator set for a finite-dimensional relation space.
+`FreeAlgebraGrading.lean` proves the actual word grading and first-letter
+degree lowering. `HomogeneousGeneration.lean` proves homogeneity of generated
+Lie subalgebras, Lie ideals and two-sided ideals. `FreeLieGrading.lean` gives
+the positive free Lie grading through the proved PBW injection.
+`GradingQuotient.lean`, `GradedLieQuotient.lean`, and
+`FreeLieQuotientGrading.lean` construct actual quotient gradings, preserve
+independent degree-one generators under relators of degree at least two,
+and prove finite Lie truncation with injectivity on lower Lie components.
+`PresentedEnvelopingGrading.lean` grades the ordinary UEA through its actual
+presentation and proves that its canonical Lie map preserves degree.
+`GradingBasis.lean` constructs homogeneous bases, and
+`PBWIntrinsicGrading.lean` identifies the PBW vector grading with any genuine
+UEA algebra grading having the stated homogeneous basis weights.
+Low-degree UEA truncation injectivity and the weighted kernel estimate are
+still open, as are the actual formal-coefficient relators and final endpoints.
 Separate modules prove the numerical relator budget and generic Lie
 derivation/free-pair lemmas. No new project assumptions have been introduced.
 See `docs/NONAMENABLE_ENGEL.md` for the precise proved/missing boundary and

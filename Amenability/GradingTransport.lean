@@ -6,6 +6,7 @@ Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 
 import Mathlib.Algebra.DirectSum.Decomposition
 import Mathlib.LinearAlgebra.Isomorphisms
+import Mathlib.RingTheory.GradedAlgebra.Basic
 
 /-! # Transporting an actual homogeneous decomposition along a linear equivalence -/
 
@@ -63,3 +64,29 @@ theorem comapDecomposition_component (e : V ≃ₗ[k] W) (G : ι → Submodule k
 end
 
 end DirectSum
+
+namespace GradedAlgebra
+
+noncomputable section
+
+variable {k A B ι : Type*} [Field k] [Ring A] [Algebra k A] [Ring B] [Algebra k B]
+variable [DecidableEq ι] [AddMonoid ι]
+
+/-- Transport a genuine algebra grading along an algebra equivalence. -/
+@[instance_reducible]
+def comapEquiv (e : A ≃ₐ[k] B) (G : ι → Submodule k B) [GradedAlgebra G] :
+    GradedAlgebra (fun n => (G n).comap e.toLinearMap) where
+  __ := DirectSum.comapDecomposition e.toLinearEquiv G
+  one_mem := by
+    change e 1 ∈ G 0
+    rw [map_one]
+    exact SetLike.one_mem_graded G
+  mul_mem := by
+    intro i j a b ha hb
+    change e (a * b) ∈ G (i + j)
+    rw [map_mul]
+    exact SetLike.mul_mem_graded ha hb
+
+end
+
+end GradedAlgebra

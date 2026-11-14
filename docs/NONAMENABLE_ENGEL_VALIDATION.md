@@ -222,3 +222,30 @@ All 114 closures use only standard foundations. Regressions include the
 ordinary presentation type over four generators, first-letter reconstruction,
 the relator product rule, and a relation computed in `H` before a map to `B`.
 The final construction and manuscript-conformance endpoints are still absent.
+
+## Intrinsic gradings and finite Lie truncations
+
+Starting HEAD was `4ea3ca1fa48a9960c7e2f176c037c7a038d8aa15`.
+Ten new structural modules construct actual free associative and free Lie
+gradings, homogeneous generated ideals, quotient decompositions and algebra/
+Lie gradings, finite Lie truncations with low-degree Lie injectivity, and
+the ordinary UEA presentation grading. The first-letter operators lower
+intrinsic degree by one. Degree-at-least-two relators preserve independent
+degree-one generators. Homogeneous component bases assemble into a genuine
+basis, and the proved PBW vector grading equals the actual UEA algebra
+grading whenever the canonical basis letters have the stated degrees.
+
+| Exact command | Exit | Evidence |
+| --- | --- | --- |
+| `lake build Amenability.Tests.NonamenableEngelFoundations Amenability.Tests.NonamenableEngelAxiomAudit` | 0 | `validation/nonamenable-engel/grading-build.txt`; 8,823 jobs |
+| `lake build` | 0 | `validation/nonamenable-engel/grading-full-build.txt`; 8,970 jobs |
+| `lake env lean Amenability/Tests/NonamenableEngelAxiomAudit.lean` | 0 | `validation/nonamenable-engel/grading-axioms.txt`; all 143 closures |
+| `bash scripts/check_architecture.sh` | 0 | `validation/nonamenable-engel/grading-architecture.txt`; no output |
+
+All 143 closures contain only standard foundations. The ten new source
+headers and a proof-shortcut scan passed. The added regression examples
+check positivity, finite components and truncations, low-degree Lie
+injectivity, generator independence under genuine degree hypotheses, the
+first-letter shift, ordinary UEA grading, and the intrinsic/PBW equality.
+Low-degree UEA injectivity, the weighted kernel estimate, the actual Engel
+relators, and final manuscript endpoints remain open.

@@ -251,4 +251,43 @@ example {k L ι : Type*} [Field k] [LieRing L] [LieAlgebra k L] [LinearOrder ι]
   simp only [UniversalEnvelopingAlgebra.letterContraction_exponent,
     Finsupp.coe_zero, Pi.zero_apply, zero_nsmul]
 
+example : FreeLieAlgebra.wordGrading ℚ (Fin 4) 0 = ⊥ :=
+  FreeLieAlgebra.wordGrading_zero
+
+example (n : ℕ) :
+    FiniteDimensional ℚ (FreeLieAlgebra.wordGrading ℚ (Fin 4) n) := inferInstance
+
+example (d : ℕ) : FiniteDimensional ℚ
+    (LieIdeal.truncation (FreeLieAlgebra.wordGrading ℚ (Fin 4)) d) := inferInstance
+
+example (d n : ℕ) (hn : n < d) : Set.InjOn
+    (HopfAmenability.LieIdeal.quotientMkLieHom
+      (LieIdeal.degreeGE (FreeLieAlgebra.wordGrading ℚ (Fin 4)) d))
+    (FreeLieAlgebra.wordGrading ℚ (Fin 4) n) :=
+  LieIdeal.truncation_injOn_piece _ hn
+
+example (R : Set (FreeLieAlgebra ℚ (Fin 4)))
+    (hR : ∀ r ∈ R, ∃ n, 2 ≤ n ∧ r ∈ FreeLieAlgebra.wordGrading ℚ (Fin 4) n) :
+    LinearIndependent ℚ (fun i : Fin 4 =>
+      HopfAmenability.LieIdeal.quotientMkLieHom (FreeLieAlgebra.relatorIdeal R)
+        (FreeLieAlgebra.of ℚ i)) :=
+  FreeLieAlgebra.quotient_generators_linearIndependent R hR
+
+example (i : Fin 4) (n : ℕ) :
+    (FreeAlgebra.wordGrading ℚ (Fin 4) (n + 1)).map (FreeAlgebra.firstLetter i) ≤
+      FreeAlgebra.wordGrading ℚ (Fin 4) n :=
+  FreeAlgebra.firstLetter_map_wordGrading i n
+
+noncomputable example (R : Set (FreeLieAlgebra ℚ (Fin 4)))
+    (hR : ∀ r ∈ R, ∃ n, r ∈ FreeLieAlgebra.wordGrading ℚ (Fin 4) n) :
+    GradedAlgebra (FreeLieAlgebra.envelopingWordGrading R) :=
+  FreeLieAlgebra.envelopingWordGradedAlgebra R hR
+
+example {k L : Type*} [Field k] [LieRing L] [LieAlgebra k L] {n : ℕ}
+    (G : ℕ → Submodule k (UniversalEnvelopingAlgebra k L)) [GradedAlgebra G]
+    (b : Module.Basis (Fin n) k L) (d : Fin n → ℕ)
+    (hb : ∀ i, UniversalEnvelopingAlgebra.ι k (b i) ∈ G (d i)) :
+    UniversalEnvelopingAlgebra.pbwHomogeneousSubmodule b d = G :=
+  UniversalEnvelopingAlgebra.pbwHomogeneousSubmodule_eq_intrinsic G b d hb
+
 end HopfAmenability.NonamenableEngel.Tests
