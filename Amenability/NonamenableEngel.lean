@@ -9,7 +9,7 @@ import Amenability.NonamenableEngel.Main
 /-!
 # Nonamenable Engel construction
 
-The implementation is in progress; see `docs/NONAMENABLE_ENGEL.md`.
-There is deliberately no declaration of the manuscript's final construction
-until its defining presentation and both required properties are proved.
+The actual rational quotient and all-field-extension Engel/free-pair
+theorems are implemented. Expansion and nonamenability remain in progress;
+see `docs/NONAMENABLE_ENGEL.md` for the precise proved boundary.
 -/

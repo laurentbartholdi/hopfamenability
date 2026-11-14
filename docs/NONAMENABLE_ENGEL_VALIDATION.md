@@ -277,3 +277,34 @@ bound, and four-generator matrix estimate in full. The actual original
 kernel still needs to be mapped through finite truncation with preservation
 of its mass and subcoalgebra containment; the actual coefficient relators,
 coalgebra envelopes, and final manuscript endpoints remain absent.
+
+## Actual Engel construction and all-field-extension endpoints
+
+Starting HEAD was `03b216a0c0ab7c2232e07b7b4a69b012559cbe76`.
+The construction is now an actual quotient, rather than a free-Lie stand-in.
+`GradingBasisEnumeration` orders the homogeneous basis by degree;
+`NonamenableEngel.FreeBasis` supplies the infinite rational free basis.
+`Relators` defines coefficient elements by finite word expansion grouped by
+parameter multiplicities, proves their intrinsic degrees and actual numerical
+budget, and defines `ConstructedLie`. `Construction` proves positivity,
+finite components, independent degree-one generation and the ordinary graded
+UEA. `EngelCoefficients` proves specialization over commutative rings.
+`ScalarExtension` proves the actual Engel and no-free-pair endpoints for an
+arbitrary field extension, using a finite prefix of the base-changed basis
+for each element and Lie-derivation local nilpotence on generators.
+
+| Exact command | Exit | Evidence |
+| --- | --- | --- |
+| `lake build Amenability.Tests.NonamenableEngelFoundations Amenability.Tests.NonamenableEngelConformance Amenability.Tests.NonamenableEngelAxiomAudit` | 0 | `validation/nonamenable-engel/engel-build.txt`; 8,836 jobs |
+| `lake build` | 0 | `validation/nonamenable-engel/engel-full-build.txt`; 8,982 jobs |
+| `lake env lean Amenability/Tests/NonamenableEngelAxiomAudit.lean` | 0 | `validation/nonamenable-engel/engel-axioms.txt`; all 174 closures |
+| `bash scripts/check_architecture.sh` | 0 | `validation/nonamenable-engel/engel-architecture.txt`; no output |
+
+All 174 closures, including both completed manuscript endpoints, contain
+only `propext`, `Classical.choice`, and `Quot.sound`. Neither old project
+assumption nor `sorryAx` occurs. Header and proof-shortcut scans passed for
+the six new implementation modules and the new conformance module.
+`NonamenableEngelConformance` checks the actual construction's generation,
+positivity, finite components, ordinary UEA, and the exact all-field-extension
+quantifiers `∀ a b, ∃ n`. Expansion and nonamenability remain open and are
+not represented by theorem placeholders or extra hypotheses.

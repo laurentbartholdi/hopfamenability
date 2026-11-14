@@ -1,9 +1,13 @@
 # Nonamenable Engel formalization: incomplete
 
-Theorem 1.1 of `nonamenable-lie-algebra-en.pdf` is **not yet formalized**.
-The current implementation contains proved foundations; it does not define
-the manuscript's rational quotient `ConstructedLie`, and it does not claim
-its scalar-extension Engel property, expansion, or nonamenability.
+Theorem 1.1 of `nonamenable-lie-algebra-en.pdf` is **not yet fully formalized**.
+The manuscript's fixed rational quotient `ConstructedLie` is now defined by
+the actual coefficient relators. Its positive locally finite grading,
+independent degree-one generators, and ordinary graded UEA are implemented.
+`constructed_ad_locallyNilpotent` proves its Engel property after every field
+extension, and `constructed_no_free_pair` proves the corresponding exclusion
+of injective rank-two free Lie maps. The expansion and nonamenability parts
+are still open.
 
 The starting checkout was branch `palomar` at
 `e2d0d1c37b78196f5473e074625263c77107de37`, with substantial unrelated
@@ -17,8 +21,8 @@ The earlier untracked `Amenability/NonamenableEngel.lean` identified
 `ConstructedLie` with the rank-four free Lie algebra and contained four
 unproved main declarations. The free Lie algebra cannot satisfy the requested
 Engel property. That implementation has been replaced with a compatibility
-import of `Amenability.NonamenableEngel.Main`. The new umbrella exports only
-the proved support below. None of the missing final results is encoded as an
+import of `Amenability.NonamenableEngel.Main`. The new umbrella exports the
+genuine quotient, completed endpoints, and proved support below. None of the missing final results is encoded as an
 axiom, field, instance, definition, or hypothesis of a named final endpoint.
 
 ## Proved declarations and manuscript correspondence
@@ -57,18 +61,21 @@ axiom, field, instance, definition, or hypothesis of a named final endpoint.
 | Weighted finite relation bound | `GradingPi.mass_eq_componentMass`, `GradedRightModuleMass.finite_rightSpan_mass_le`, `WeightedRelationBound.finite_relation_mass_le` | Actual componentwise direct-sum grading on finite powers, compatible Hilbert mass, and a proved finite homogeneous right-module generation bound. The PBW density estimate gives the finite relation-space bound with its precise degree budget. |
 | First-letter weights and matrix expansion | `GradedFirstLetterRelations.exists_finite_derivative_mass_bound`, `GradedMatrixExpansion.four_generator_expansion_of_kernel_bound` | The finite relator reduction now applies to actual first-letter vectors, using the degree-lowering theorem. Shifted rank--nullity on the four-coordinate matrix converts a kernel bound of `h(C)/2` into the exact `7h(C)/4` expansion. Mapping the actual original kernel through finite truncation still needs assembly. |
 | Section 2, Engel exponents | `NonamenableEngel.RelatorBudget`: `exists_exponentBudget`, `engelExponent`, `engelExponent_spec`, `engelExponent_min` | Least exponents, using stages numbered from zero. Values at stages zero, one, two are proved to be 4, 9, 13. |
-| Section 2, coefficient count | `card_stageMultiindex`, `card_stageLabel` | Actual weak-composition label types, with stars-and-bars equivalences. Coefficient Lie elements have not yet been defined. |
-| Section 2, finite relator budget | `finite_degree_budget` | Every finite set of labels has total weight at most 1/2, provided the coefficient-degree lower bound is supplied. That degree bound must still be proved for actual relators. |
+| Section 2, coefficient count | `card_stageMultiindex`, `card_stageLabel` | Actual weak-composition label types, with stars-and-bars equivalences. The corresponding actual coefficient Lie elements are now defined in `Relators`. |
+| Section 2, finite relator budget | `finite_degree_budget`, `Relators.actual_finite_degree_budget` | Every finite set of labels has total weight at most 1/2. The actual coefficient-degree lower bound is proved and discharges the numerical theorem's hypothesis. |
 | Section 2, extending Engel identities from generators | `LieDerivationLocalNilpotence`: `iterate_lie_eq_zero`, `locallyNilpotentSubalgebra`, `locallyNilpotent_of_generators` | Proved for arbitrary Lie derivations over commutative rings. The sum exponent is sufficient; no uniform nilpotence assumption is imposed on all vectors. |
-| Section 2, excluding free pairs | `FreeLieEngel`: `iterate_ad_of_ne_zero`, `not_injective_of_ad_locallyNilpotent` | A generic theorem over every field. Nonvanishing uses the matrix representation `[E₀₀,E₀₁]=E₀₁`, rather than a free-associative coefficient calculation. It has not yet been instantiated on the manuscript construction. |
+| Section 2, excluding free pairs | `FreeLieEngel`: `iterate_ad_of_ne_zero`, `not_injective_of_ad_locallyNilpotent` | A generic theorem over every field. Nonvanishing uses the matrix representation `[E₀₀,E₀₁]=E₀₁`. It is instantiated by `ScalarExtension.constructed_no_free_pair` on the actual construction. |
+| Section 2, ordered homogeneous basis | `GradingBasisEnumeration.naturalHomogeneousBasis`, `FreeBasis.freeBasis`, `freeBasisDegree_monotone` | A genuine basis indexed by natural numbers in nondecreasing intrinsic degree. Free iterated adjoints prove that every positive degree is nonzero, making the basis index infinite. |
+| Section 2, actual presentation | `NonamenableEngel.Relators`: `engelRelator`, `engelRelator_mem`, `relatorDegree_lower_bound`, `ConstructedLie`, `generator_linearIndependent`; `Construction`: `constructedGradedLieAlgebra`, `generator_lieSpan`, `envelopingGradedAlgebra` | Coefficients are finite sums of ordered iterated brackets grouped by parameter multiplicity. They generate the actual Lie ideal. The resulting fixed rational quotient has positive finite-dimensional homogeneous pieces, four independent generating elements in degree one, and the ordinary UEA with an actual algebra grading. |
+| Section 2, arbitrary field extensions | `EngelCoefficients.iterate_ad_sum_eq_coefficients`; `NonamenableEngel.ScalarExtension`: `scalar_exists_stage`, `stage_ad_kills_generators`, `constructed_ad_locallyNilpotent`, `constructed_no_free_pair` | The finite word expansion specializes over any commutative ring. Every element of `K ⊗[ℚ] ConstructedLie` lies in a finite basis stage; its adjoint kills the four generators at that stage and is locally nilpotent on every vector by Lie-derivation propagation. `K` is an arbitrary field extension, with no dimension or cardinality restriction. |
 
 The generic modules import structural support and Mathlib only. They do not
 import the global `Amenability` module or use the old projectivity/PSZ inputs.
 
 ## Remaining proof obligations
 
-1. Apply the proved grading and truncation machinery, including low-degree
-   injectivity of the ordinary UEA truncation map, to the actual relators.
+1. Assemble the actual construction's finite Lie truncation and ordinary
+   UEA maps, using the proved low-degree injectivity theorem.
 2. Choose the finite truncation's homogeneous basis and instantiate the proved
    PBW/intrinsic grading identification and partition formula there.
 3. Map the actual original relation kernel into the finite truncation,
@@ -79,18 +86,16 @@ import the global `Amenability` module or use the old projectivity/PSZ inputs.
 4. Instantiate the proved generic weighted transfer with finite homogeneous
    coalgebra envelopes from the actual quotient grading. Lemma 4.1, which
    supplies its subcoalgebra-expansion input, remains open.
-5. Define the formal-coefficient Engel relators and their actual Lie quotient;
-   prove homogeneity, the coefficient-degree lower bounds, generation, and
-   all-field-extension specialization identities.
-6. Prove homogeneous expansion and pass to arbitrary nonhomogeneous finite
+5. Prove homogeneous expansion and pass to arbitrary nonhomogeneous finite
    subspaces through dimension-preserving initial spaces. Then deduce the
    two nonamenability conclusions using the existing predicates.
-7. Add actual manuscript-conformance examples for the completed construction
-   and audit all final endpoints. The existing foundation regression tests
-   are not a substitute for these examples.
+6. Extend actual manuscript-conformance examples to expansion and
+   nonamenability and audit those final endpoints. The construction and
+   all-field-extension Engel/free-pair endpoints already have conformance
+   examples and axiom-closure audits.
 
-The next central steps are the presentation/truncation machinery and the
-actual Engel quotient. The full PBW density estimate and generic weighted
+The next central step is applying the presentation/truncation machinery
+to subcoalgebra expansion in the actual quotient. The full PBW density estimate and generic weighted
 primitive transfer are available, as is the conversion to ordinary dimensions
 on single homogeneous components. No final theorem
 should be added by assuming one of the remaining bridges.

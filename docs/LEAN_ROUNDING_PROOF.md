@@ -4,8 +4,9 @@
 
 The separate manuscript `nonamenable-lie-algebra-en.pdf` is being formalized
 under `Amenability.NonamenableEngel.Main`. It is incomplete: that module
-currently exports verified foundations, not a `ConstructedLie` or the final
-Engel/expansion/nonamenability endpoints. The preliminary free-Lie-algebra
+now exports the actual `ConstructedLie`, its graded ordinary UEA, and the
+all-field-extension Engel and no-free-pair endpoints. Expansion and
+nonamenability remain open. The preliminary free-Lie-algebra
 stand-in and its four unproved declarations have been removed.
 
 New structural modules provide extended-nonnegative Hilbert mass, convergent
@@ -58,8 +59,19 @@ homogeneous right-generator mass bound; `WeightedRelationBound.lean` combines
 it with PBW density. `GradedFirstLetterRelations.lean` applies the finite
 bound to actual derivative vectors. `GradedMatrixExpansion.lean` proves the
 exact `7/4` matrix estimate from the half-mass kernel bound. The original
-kernel's mass-preserving passage through finite truncation, actual relators,
-subcoalgebra envelopes, and final endpoints still need assembly.
+kernel's mass-preserving passage through finite truncation, subcoalgebra
+envelopes, and expansion/nonamenability endpoints still need assembly.
+`GradingBasisEnumeration.lean` and `NonamenableEngel/FreeBasis.lean` now
+construct an actual homogeneous basis enumerated in nondecreasing degree.
+`NonamenableEngel/Relators.lean` defines the genuine coefficient Lie elements,
+proves their homogeneity and degree lower bounds, and defines the fixed
+rational quotient `ConstructedLie`. `Construction.lean` proves its positive
+locally finite grading, independent degree-one generation, and ordinary UEA
+grading. `EngelCoefficients.lean` proves finite coefficient specialization
+over commutative rings. `NonamenableEngel/ScalarExtension.lean` proves
+`constructed_ad_locallyNilpotent` and `constructed_no_free_pair` for every
+field extension `K/ℚ`, including arbitrary cardinalities. No uniform
+nilpotence exponent on all vectors is claimed.
 Separate modules prove the numerical relator budget and generic Lie
 derivation/free-pair lemmas. No new project assumptions have been introduced.
 See `docs/NONAMENABLE_ENGEL.md` for the precise proved/missing boundary and

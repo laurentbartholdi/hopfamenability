@@ -23,12 +23,14 @@ import Amenability.PBWSubcoalgebraDensity
 import Amenability.FreeLieEngel
 import Amenability.LieDerivationLocalNilpotence
 import Amenability.NonamenableEngel.RelatorBudget
+import Amenability.NonamenableEngel.ScalarExtension
 
 /-!
-# Foundations for the nonamenable Engel construction
+# The Engel construction and proved expansion foundations
 
-This umbrella currently exports proved support lemmas only. The explicit
-rational Lie quotient and the main endpoints of Theorem 1.1 are not yet
-implemented. In particular, there is no declaration named `ConstructedLie`.
+The explicit rational quotient `ConstructedLie`, its positive locally finite
+grading, and independent degree-one generators are implemented. Its Engel
+property and absence of a free pair hold after every field extension.
+The expansion and nonamenability endpoints of Theorem 1.1 remain incomplete.
 See `docs/NONAMENABLE_ENGEL.md` for the precise proved/missing boundary.
 -/
