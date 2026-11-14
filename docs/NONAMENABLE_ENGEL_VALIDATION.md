@@ -249,3 +249,31 @@ injectivity, generator independence under genuine degree hypotheses, the
 first-letter shift, ordinary UEA grading, and the intrinsic/PBW equality.
 Low-degree UEA injectivity, the weighted kernel estimate, the actual Engel
 relators, and final manuscript endpoints remain open.
+
+## Low-degree UEA injectivity and finite weighted relation bounds
+
+Starting HEAD was `db872026cb7fd79d759144688433e4dcddcc05c3`.
+`GradedEnvelopingTruncation` now proves the exact low-degree injectivity
+statement for the ordinary UEA quotient map, using its proved two-sided
+kernel and the actual high-degree associative ideal. `GradingPi` constructs
+the componentwise decomposition on finite powers and identifies its mass.
+`GradedRightModuleMass` proves the homogeneous finite right-generator mass
+bound. `WeightedRelationBound` combines it with PBW density, and
+`GradedFirstLetterRelations` applies the result to actual first-letter vectors
+using a proved common finite relator set. `GradedMatrixExpansion` proves the
+exact `7/4` conversion from the half-mass matrix-kernel bound.
+
+| Exact command | Exit | Evidence |
+| --- | --- | --- |
+| `lake build Amenability.Tests.NonamenableEngelFoundations Amenability.Tests.NonamenableEngelAxiomAudit` | 0 | `validation/nonamenable-engel/relation-build.txt`; 8,829 jobs |
+| `lake build` | 0 | `validation/nonamenable-engel/relation-full-build.txt`; 8,976 jobs |
+| `lake env lean Amenability/Tests/NonamenableEngelAxiomAudit.lean` | 0 | `validation/nonamenable-engel/relation-axioms.txt`; all 154 closures |
+| `bash scripts/check_architecture.sh` | 0 | `validation/nonamenable-engel/relation-architecture.txt`; no output |
+
+All 154 audited closures contain only standard foundations. Header and
+proof-shortcut scans passed for the six new sources. Regression examples
+state the UEA truncation injectivity, finite homogeneous right-module mass
+bound, and four-generator matrix estimate in full. The actual original
+kernel still needs to be mapped through finite truncation with preservation
+of its mass and subcoalgebra containment; the actual coefficient relators,
+coalgebra envelopes, and final manuscript endpoints remain absent.

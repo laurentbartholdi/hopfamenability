@@ -63,6 +63,25 @@ theorem degreeGE_bilinear_right (f : V →ₗ[k] V →ₗ[k] V)
   rw [homogeneousCore_eq G ⊤ (fun _ _ _ => Submodule.mem_top)]
   exact Submodule.mem_top
 
+omit [DirectSum.Decomposition G] in
+theorem map_degreeGE_le {W : Type*} [AddCommGroup W] [Module k W]
+    (H : ℕ → Submodule k W) (f : V →ₗ[k] W)
+    (hf : ∀ n x, x ∈ G n → f x ∈ H n) (d : ℕ) :
+    (degreeGE G d).map f ≤ degreeGE H d := by
+  rw [degreeGE, Submodule.map_span, Submodule.span_le]
+  rintro _ ⟨x, ⟨n, hn, hx⟩, rfl⟩
+  exact mem_degreeGE H hn (hf n x hx)
+
+theorem injOn_piece_of_ker_le_degreeGE {W : Type*} [AddCommGroup W] [Module k W]
+    (f : V →ₗ[k] W) {d n : ℕ} (hf : f.ker ≤ degreeGE G d) (hn : n < d) :
+    Set.InjOn f (G n) := by
+  intro x hx y hy hxy
+  apply sub_eq_zero.mp
+  have hz : x - y ∈ degreeGE G d ⊓ G n :=
+    ⟨hf (by change f (x - y) = 0; rw [map_sub, hxy, sub_self]), (G n).sub_mem hx hy⟩
+  rw [degreeGE_inf_piece G hn] at hz
+  exact hz
+
 /-- Killing all degrees at least `d` leaves a genuinely finite-dimensional
 quotient when the original homogeneous pieces are finite dimensional. -/
 theorem finiteDimensional_quotient_of_degreeGE_le [∀ n, FiniteDimensional k (G n)]
@@ -109,3 +128,28 @@ theorem degreeGE_isHomogeneous (d : ℕ) : (degreeGE G d).toSubmodule.IsHomogene
   GradedHilbert.degreeGE_isHomogeneous G d
 
 end LieIdeal
+
+namespace TwoSidedIdeal
+
+variable {k A : Type*} [Field k] [Ring A] [Algebra k A]
+variable (G : ℕ → Submodule k A) [GradedAlgebra G]
+
+/-- In a nonnegatively graded algebra the high-degree tail is a two-sided
+ideal, since multiplication adds intrinsic degrees. -/
+def degreeGE (d : ℕ) : TwoSidedIdeal A :=
+  let C := GradedHilbert.degreeGE G d
+  .mk' C C.zero_mem (fun hx hy => C.add_mem hx hy) (fun hx => C.neg_mem hx)
+    (fun hy => GradedHilbert.degreeGE_bilinear_right G (LinearMap.mul k A)
+      (fun _ _ _ hx _ hy => SetLike.mul_mem_graded hx hy) d _ hy)
+    (fun hx => GradedHilbert.degreeGE_bilinear_right G (LinearMap.mul k A).flip
+      (fun i j x hx y hy => by
+        change y * x ∈ G (i + j)
+        simpa only [Nat.add_comm] using SetLike.mul_mem_graded hy hx) d _ hx)
+
+@[simp]
+theorem mem_degreeGE (d : ℕ) (x : A) :
+    x ∈ degreeGE G d ↔ x ∈ GradedHilbert.degreeGE G d := by
+  change x - 0 ∈ GradedHilbert.degreeGE G d ↔ _
+  rw [sub_zero]
+
+end TwoSidedIdeal

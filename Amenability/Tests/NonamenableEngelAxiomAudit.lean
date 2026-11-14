@@ -156,3 +156,14 @@ support lemmas currently exported by `NonamenableEngel.Main`.
 #print axioms GradedHilbert.homogeneousBasis
 #print axioms GradedHilbert.homogeneousBasis_degree_pos
 #print axioms UniversalEnvelopingAlgebra.pbwHomogeneousSubmodule_eq_intrinsic
+#print axioms TwoSidedIdeal.degreeGE
+#print axioms UniversalEnvelopingAlgebra.quotientMap_ker_le_degreeGE
+#print axioms UniversalEnvelopingAlgebra.truncationMap_injOn_piece
+#print axioms GradedVector.powerDecomposition
+#print axioms GradedVector.mass_eq_componentMass
+#print axioms GradedVector.power_isHomogeneous
+#print axioms GradedVector.finite_rightSpan_mass_le
+#print axioms UniversalEnvelopingAlgebra.finite_relation_mass_le
+#print axioms FreeAlgebra.firstLetterVector_mem_degree
+#print axioms FreeAlgebra.exists_finite_derivative_mass_bound
+#print axioms GradedVector.four_generator_expansion_of_kernel_bound

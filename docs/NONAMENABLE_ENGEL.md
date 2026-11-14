@@ -51,8 +51,11 @@ axiom, field, instance, definition, or hypothesis of a named final endpoint.
 | Section 4, relation inclusion and finite relators | `FirstLetterRelationKernel.relationVector_mem_derivativeRightModule`, `exists_finite_derivativeRightModule_for_subspace` | A relation is computed in the original presented algebra before mapping to a further quotient. Its image belongs to the genuine right module over the opposite algebra. A finite-dimensional relation space uses a common finite relator set. This is not yet the weighted relation-kernel estimate. |
 | Intrinsic free gradings | `FreeAlgebraGrading.wordGradedAlgebra`, `firstLetter_map_wordGrading`; `FreeLieGrading.wordGradedLieAlgebra`, `wordGrading_zero`, `finiteDimensional_wordGrading` | Actual word-length grading, first-letter degree lowering, and a positive free Lie grading obtained through the proved PBW injection. Components are finite for finite alphabets. |
 | Homogeneous presentations | `HomogeneousGeneration`, `GradingQuotient`, `FreeLieQuotientGrading`, `PresentedEnvelopingGrading` | Homogeneous Lie subalgebra, Lie ideal and two-sided ideal generation; actual quotient decompositions and Lie/algebra gradings. The ordinary UEA grading is transported through its presentation equivalence, and its canonical Lie map preserves degree. Relators of degree at least two preserve independent degree-one generators. |
-| Finite Lie truncations | `GradedTruncation.finiteDimensional_quotient_of_degreeGE_le`, `GradedLieQuotient.finiteDimensional_truncation`, `truncation_injOn_piece` | High-degree pieces form an actual Lie ideal. Its quotient is finite dimensional and the quotient map is injective on each component below the cutoff. The corresponding low-degree UEA injectivity still needs proof. |
+| Finite Lie truncations | `GradedTruncation.finiteDimensional_quotient_of_degreeGE_le`, `GradedLieQuotient.finiteDimensional_truncation`, `truncation_injOn_piece` | High-degree pieces form an actual Lie ideal. Its quotient is finite dimensional and the quotient map is injective on each component below the cutoff. Low-degree UEA injectivity is a separate result below. |
 | Homogeneous bases and PBW degree identification | `GradingBasis.homogeneousBasis`, `homogeneousBasis_degree_pos`; `PBWIntrinsicGrading.pbwHomogeneousSubmodule_eq_intrinsic` | An actual basis assembled from finite component bases. Any genuine UEA algebra grading in which the basis letters have weights `d` equals the proved PBW vector grading. This separates intrinsic degree from PBW length. |
+| Low-degree UEA truncation | `GradedEnvelopingTruncation.truncationMap_injOn_piece` | The exact ordinary UEA quotient kernel is contained in the high-degree two-sided ideal. The induced UEA map is therefore injective below the Lie cutoff. This is proved separately from Lie component injectivity. |
+| Weighted finite relation bound | `GradingPi.mass_eq_componentMass`, `GradedRightModuleMass.finite_rightSpan_mass_le`, `WeightedRelationBound.finite_relation_mass_le` | Actual componentwise direct-sum grading on finite powers, compatible Hilbert mass, and a proved finite homogeneous right-module generation bound. The PBW density estimate gives the finite relation-space bound with its precise degree budget. |
+| First-letter weights and matrix expansion | `GradedFirstLetterRelations.exists_finite_derivative_mass_bound`, `GradedMatrixExpansion.four_generator_expansion_of_kernel_bound` | The finite relator reduction now applies to actual first-letter vectors, using the degree-lowering theorem. Shifted rank--nullity on the four-coordinate matrix converts a kernel bound of `h(C)/2` into the exact `7h(C)/4` expansion. Mapping the actual original kernel through finite truncation still needs assembly. |
 | Section 2, Engel exponents | `NonamenableEngel.RelatorBudget`: `exists_exponentBudget`, `engelExponent`, `engelExponent_spec`, `engelExponent_min` | Least exponents, using stages numbered from zero. Values at stages zero, one, two are proved to be 4, 9, 13. |
 | Section 2, coefficient count | `card_stageMultiindex`, `card_stageLabel` | Actual weak-composition label types, with stars-and-bars equivalences. Coefficient Lie elements have not yet been defined. |
 | Section 2, finite relator budget | `finite_degree_budget` | Every finite set of labels has total weight at most 1/2, provided the coefficient-degree lower bound is supplied. That degree bound must still be proved for actual relators. |
@@ -64,14 +67,15 @@ import the global `Amenability` module or use the old projectivity/PSZ inputs.
 
 ## Remaining proof obligations
 
-1. Apply the proved grading and truncation machinery to the actual relators.
-   Prove low-degree injectivity of the induced ordinary UEA truncation map;
-   Lie component injectivity alone is not this statement.
+1. Apply the proved grading and truncation machinery, including low-degree
+   injectivity of the ordinary UEA truncation map, to the actual relators.
 2. Choose the finite truncation's homogeneous basis and instantiate the proved
    PBW/intrinsic grading identification and partition formula there.
-3. Establish the weighted relation-kernel bound, combining the proved
-   first-letter degree shift, original-presentation relation inclusion,
-   finite relator reduction, and weighted right-module density estimate.
+3. Map the actual original relation kernel into the finite truncation,
+   preserve its Hilbert mass and subcoalgebra power, and apply the proved
+   finite first-letter mass bound and matrix estimate. The degree shift,
+   original-presentation relation inclusion, finite relator reduction,
+   right-module generation mass bound, and PBW density estimate are proved.
 4. Instantiate the proved generic weighted transfer with finite homogeneous
    coalgebra envelopes from the actual quotient grading. Lemma 4.1, which
    supplies its subcoalgebra-expansion input, remains open.

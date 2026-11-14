@@ -50,8 +50,16 @@ presentation and proves that its canonical Lie map preserves degree.
 `GradingBasis.lean` constructs homogeneous bases, and
 `PBWIntrinsicGrading.lean` identifies the PBW vector grading with any genuine
 UEA algebra grading having the stated homogeneous basis weights.
-Low-degree UEA truncation injectivity and the weighted kernel estimate are
-still open, as are the actual formal-coefficient relators and final endpoints.
+`GradedEnvelopingTruncation.lean` now proves low-degree UEA truncation
+injectivity through the exact two-sided kernel. `GradingPi.lean` constructs
+the actual componentwise decomposition of finite powers and identifies its
+mass with `GradedVector.mass`. `GradedRightModuleMass.lean` proves the finite
+homogeneous right-generator mass bound; `WeightedRelationBound.lean` combines
+it with PBW density. `GradedFirstLetterRelations.lean` applies the finite
+bound to actual derivative vectors. `GradedMatrixExpansion.lean` proves the
+exact `7/4` matrix estimate from the half-mass kernel bound. The original
+kernel's mass-preserving passage through finite truncation, actual relators,
+subcoalgebra envelopes, and final endpoints still need assembly.
 Separate modules prove the numerical relator budget and generic Lie
 derivation/free-pair lemmas. No new project assumptions have been introduced.
 See `docs/NONAMENABLE_ENGEL.md` for the precise proved/missing boundary and

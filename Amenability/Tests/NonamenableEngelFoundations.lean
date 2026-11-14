@@ -290,4 +290,35 @@ example {k L : Type*} [Field k] [LieRing L] [LieAlgebra k L] {n : ℕ}
     UniversalEnvelopingAlgebra.pbwHomogeneousSubmodule b d = G :=
   UniversalEnvelopingAlgebra.pbwHomogeneousSubmodule_eq_intrinsic G b d hb
 
+example {k L : Type*} [Field k] [LieRing L] [LieAlgebra k L]
+    (G : ℕ → Submodule k (UniversalEnvelopingAlgebra k L)) [GradedAlgebra G]
+    (J : ℕ → Submodule k L) [GradedLieAlgebra J]
+    (hι : ∀ n x, x ∈ J n → UniversalEnvelopingAlgebra.ι k x ∈ G n)
+    (d n : ℕ) (hn : n < d) :
+    Set.InjOn (UniversalEnvelopingAlgebra.quotientMap (LieIdeal.degreeGE J d)) (G n) :=
+  UniversalEnvelopingAlgebra.truncationMap_injOn_piece G J hι hn
+
+example {k A : Type*} [Field k] [Ring A] [Algebra k A] {r : ℕ}
+    (G : ℕ → Submodule k A) [GradedAlgebra G] [∀ n, FiniteDimensional k (G n)]
+    {ι : Type*} (v : ι → Fin r → A) (d : ι → ℕ) (hv : ∀ j i, v j i ∈ G (d j))
+    (s : Finset ι) :
+    letI := GradedVector.powerDecomposition G r
+    let D := (Submodule.span Aᵐᵒᵖ (v '' (s : Set ι))).restrictScalars k
+    D.IsHomogeneous (GradedVector.powerGrading G r) ∧
+      GradedVector.mass G D ≤ (∑ j ∈ s, (2 : ℝ≥0∞)⁻¹ ^ d j) *
+        GradedHilbert.componentMass G ⊤ :=
+  GradedVector.finite_rightSpan_mass_le G v d hv s
+
+example {k A : Type*} [Field k] [Ring A] [Algebra k A]
+    (G : ℕ → Submodule k A) [GradedAlgebra G] [∀ n, FiniteDimensional k (G n)]
+    (x : Fin 4 → A) (hx : ∀ i, x i ∈ G 1)
+    (C : Submodule k A) [FiniteDimensional k C] (hC : C.IsHomogeneous G)
+    (hZ : GradedVector.mass G
+      (GradedVector.power C 4 ⊓ (GradedVector.leftProductMap x).ker) ≤
+        (2 : ℝ≥0∞)⁻¹ * GradedHilbert.componentMass G C) :
+    (7 / 4 : ℝ) * GradedHilbert.realMass G C ≤
+      GradedHilbert.realMass G
+        ((GradedVector.power C 4).map (GradedVector.leftProductMap x)) :=
+  GradedVector.four_generator_expansion_of_kernel_bound G x hx C hC hZ
+
 end HopfAmenability.NonamenableEngel.Tests

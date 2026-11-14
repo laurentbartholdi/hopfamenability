@@ -5,6 +5,7 @@ Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
 import Amenability.PBWInitialRightIdeal
+import Amenability.GradingBasis
 import Amenability.WeightedPolynomialDensity
 import Amenability.GradedVectorMass
 import Amenability.GradingTransport
@@ -74,6 +75,17 @@ theorem pbwDecomposition_component (b : Basis (Fin n) k L) (d : Fin n → ℕ)
   simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
   congr 1
   exact MvPolynomial.weightedDecomposition.decompose'_apply k d (pbwSymbol b x) j
+
+/-- Projection is independent of the chosen decomposition instance. This
+also applies when the PBW pieces carry an independently constructed algebra grading. -/
+theorem componentProjection_pbw (b : Basis (Fin n) k L) (d : Fin n → ℕ)
+    [inst : DirectSum.Decomposition (pbwHomogeneousSubmodule b d)] (j : ℕ) :
+    GradedHilbert.componentProjection (pbwHomogeneousSubmodule b d) j = pbwComponent b d j := by
+  have he : inst = pbwDecomposition b d := Subsingleton.elim _ _
+  subst inst
+  apply LinearMap.ext
+  intro x
+  exact pbwDecomposition_component b d x j
 
 theorem pbwComponent_mem (b : Basis (Fin n) k L) (d : Fin n → ℕ) (j : ℕ)
     (x : UniversalEnvelopingAlgebra k L) :

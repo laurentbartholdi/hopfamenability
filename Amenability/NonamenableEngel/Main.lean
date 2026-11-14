@@ -15,6 +15,9 @@ import Amenability.FreeLieEnvelopingPresentation
 import Amenability.FirstLetterRelationKernel
 import Amenability.PresentedEnvelopingGrading
 import Amenability.PBWIntrinsicGrading
+import Amenability.GradedEnvelopingTruncation
+import Amenability.GradedFirstLetterRelations
+import Amenability.GradedMatrixExpansion
 import Amenability.ProductMeasureCorrelation
 import Amenability.PBWSubcoalgebraDensity
 import Amenability.FreeLieEngel
