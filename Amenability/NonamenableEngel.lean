@@ -9,7 +9,7 @@ import Amenability.NonamenableEngel.Main
 /-!
 # Nonamenable Engel construction
 
-The actual rational quotient and all-field-extension Engel/free-pair
-theorems are implemented. Expansion and nonamenability remain in progress;
-see `docs/NONAMENABLE_ENGEL.md` for the precise proved boundary.
+The actual rational quotient, all-field-extension Engel/free-pair theorems,
+ordinary expansion on arbitrary finite subspaces, and nonamenability are
+proved. See `docs/NONAMENABLE_ENGEL.md` for manuscript correspondence.
 -/

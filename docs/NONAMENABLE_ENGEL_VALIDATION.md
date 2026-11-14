@@ -1,8 +1,10 @@
-# Nonamenable Engel foundation validation — 2026-11-14
+# Nonamenable Engel formalization validation — 2026-11-14
 
-**Status: incomplete formalization.** These checks certify the new foundations,
-not Theorem 1.1 or an explicit nonamenable Engel Lie algebra. The full remaining
-obligations and source correspondence are in `NONAMENABLE_ENGEL.md`.
+**Status: complete main formalization.** The final checks below certify the
+actual rational construction, all-field-extension Engel and no-free-pair
+endpoints, ordinary expansion on arbitrary finite subspaces, and nonamenability.
+Earlier sections retain the incremental validation history. The final section
+contains the current complete validation evidence.
 
 ## Revisions and environment
 
@@ -39,7 +41,7 @@ result. A successful baseline therefore did not certify the preliminary Engel
 claims. Its named `ConstructedLie` was the free Lie algebra, rather than the
 required quotient.
 
-## Final checks
+## Initial foundation checks
 
 | Exact command | Exit | Evidence |
 | --- | --- | --- |
@@ -339,3 +341,40 @@ native ordinary UEA grading and its PBW equality, and injectivity below the
 cutoff on a sum of homogeneous pieces. The original matrix-kernel bound,
 its transfer and passage to arbitrary subspaces, and nonamenability remain
 open.
+
+## Complete main result: final validation
+
+Starting HEAD for the final expansion work was
+`0b4a7dccaf98ee209b8b950accd2ff2b1d422526`. The original relation kernel now
+passes through the actual finite truncation with preserved mass. The finite
+actual relator budget and PBW density prove the half-mass kernel bound.
+Weighted primitive transfer is instantiated on the actual coalgebra envelopes.
+The lowest-degree initial-piece argument then proves ordinary expansion on
+arbitrary finite subspaces. Expansion contradicts the existing ordinary
+Følner-subspace predicate, and the existing Lie generator test proves Lie
+nonamenability. All five requested main properties are implemented.
+
+| Exact command | Exit | Evidence |
+| --- | --- | --- |
+| `lake build Amenability.Tests.NonamenableEngelFoundations Amenability.Tests.NonamenableEngelConformance Amenability.Tests.NonamenableEngelAxiomAudit` | 0 | `validation/nonamenable-engel/final-build.txt`; 8,909 jobs |
+| `lake build` | 0 | `validation/nonamenable-engel/final-full-build.txt`; 8,999 jobs |
+| `lake env lean Amenability/Tests/NonamenableEngelAxiomAudit.lean` | 0 | `validation/nonamenable-engel/final-axioms.txt`; all 207 closures |
+| `bash scripts/check_architecture.sh` | 0 | `validation/nonamenable-engel/final-architecture.txt`; no output |
+| Header, proof-shortcut and global-umbrella import checks on all new Lean sources | 0 | `validation/nonamenable-engel/final-source-integrity.txt`; all 79 sources |
+| `rg -n '\b(sorry|admit)\b|^[[:space:]]*axiom\b' Amenability --glob '*.lean'` | 0 | `validation/nonamenable-engel/final-source-assumptions.txt`; exactly the two authorized historical sites |
+| `git diff --check` | 0 | no whitespace errors |
+
+The transitive closures of `constructed_ad_locallyNilpotent`,
+`constructed_no_free_pair`, `constructed_expansion`,
+`constructed_uea_not_algebraicallyAmenable`, and `constructed_not_amenable`
+contain only `propext`, `Classical.choice`, and `Quot.sound`. Neither
+`sorryAx` nor either old project-local assumption is present. All 207 audited
+declarations satisfy the same restriction.
+
+Conformance checks state the exact arbitrary-field-extension quantifiers,
+the ordinary UEA type, positive finite components and independent generation,
+and the exact expansion statement with the canonical generator span and
+arbitrary finite-dimensional `W`. A line spanned by `1+x₀` is also checked.
+Both ordinary and Lie nonamenability use the existing project predicates.
+The toolchain, Mathlib manifest and existing Theorems A--J were preserved;
+unrelated working-tree changes remain unstaged.

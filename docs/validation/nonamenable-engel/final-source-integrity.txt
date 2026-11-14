@@ -1,0 +1,4 @@
+Headers and proof-shortcut scan passed for all 79 new Lean sources.
+No new source imports the global Amenability umbrella.
+All 207 audited transitive axiom closures contain only propext, Classical.choice, Quot.sound.
+All five principal manuscript endpoints appear in the audit.

@@ -6,14 +6,11 @@ Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 
 import Amenability.NonamenableEngel.Main
 
-/-! # Statement checks for the completed construction endpoints
-
-Expansion and nonamenability remain open and are intentionally absent here.
--/
-
-namespace HopfAmenability.NonamenableEngel.Tests
+/-! # Statement checks for all main manuscript endpoints -/
 
 open scoped TensorProduct
+
+namespace HopfAmenability.NonamenableEngel.Tests
 
 example : LinearIndependent ℚ generator := generator_linearIndependent
 
@@ -57,5 +54,29 @@ example (N : ℕ) :
 example (m : ℕ) : Set.InjOn (envelopingTruncationMap (m + 1))
     (GradedHilbert.degreeLE envelopingGrading m) :=
   envelopingTruncationMap_injOn_degreeLE (by omega)
+
+-- The test space is arbitrary: no homogeneity or coalgebra hypothesis.
+example (W : Submodule ℚ (UniversalEnvelopingAlgebra ℚ ConstructedLie)) [FiniteDimensional ℚ W] :
+    3 * Module.finrank ℚ W ≤ 2 * sfinrank ℚ
+      (actionSubspace
+        (Submodule.span ℚ (Set.range (fun i : Fin 4 =>
+          UniversalEnvelopingAlgebra.ι ℚ (generator i)))) W) :=
+  constructed_expansion W
+
+example : ¬ HasActionFolnerSubspaces
+    (k := ℚ) (H := UniversalEnvelopingAlgebra ℚ ConstructedLie)
+    (M := UniversalEnvelopingAlgebra ℚ ConstructedLie) :=
+  constructed_uea_not_algebraicallyAmenable
+
+example : ¬ IsAlgebraicallyAmenableLieAlgebra (k := ℚ) (L := ConstructedLie) :=
+  constructed_not_algebraicallyAmenable
+
+example : ¬ IsAmenableLieAlgebra (k := ℚ) (L := ConstructedLie) := constructed_not_amenable
+
+-- A test line containing two different intrinsic degrees is covered too.
+example :
+    3 * Module.finrank ℚ (ℚ ∙ (1 + envelopingGenerator 0)) ≤
+      2 * sfinrank ℚ (actionSubspace generatorSpace (ℚ ∙ (1 + envelopingGenerator 0))) :=
+  constructed_expansion _
 
 end HopfAmenability.NonamenableEngel.Tests

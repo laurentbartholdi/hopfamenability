@@ -26,13 +26,15 @@ import Amenability.NonamenableEngel.RelatorBudget
 import Amenability.NonamenableEngel.ScalarExtension
 import Amenability.NonamenableEngel.EnvelopingEnvelopes
 import Amenability.NonamenableEngel.Truncation
+import Amenability.NonamenableEngel.Nonamenability
 
 /-!
-# The Engel construction and proved expansion foundations
+# A nonamenable Lie algebra with no free pair after any field extension
 
-The explicit rational quotient `ConstructedLie`, its positive locally finite
-grading, and independent degree-one generators are implemented. Its Engel
-property and absence of a free pair hold after every field extension.
-The expansion and nonamenability endpoints of Theorem 1.1 remain incomplete.
-See `docs/NONAMENABLE_ENGEL.md` for the precise proved/missing boundary.
+The explicit rational quotient has a positive locally finite grading and four
+independent degree-one generators. Its Engel property and absence of a free
+pair hold after every field extension. Its ordinary UEA satisfies the `3/2`
+expansion bound on every finite-dimensional subspace. Both ordinary UEA and
+Lie nonamenability use the project's existing predicates.
+See `docs/NONAMENABLE_ENGEL.md` for the manuscript correspondence and validation.
 -/

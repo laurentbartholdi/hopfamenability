@@ -7,6 +7,7 @@ Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 import Amenability.NonamenableEngel.Construction
 import Amenability.GradedEnvelopingEnvelope
 import Amenability.PrimitiveTransferFiltration
+import Mathlib.RingTheory.Bialgebra.Primitive
 
 /-! # Actual finite homogeneous coalgebra envelopes for the construction -/
 
@@ -22,12 +23,32 @@ def envelopingGenerators : List ConstructedEnveloping := List.ofFn envelopingGen
 theorem envelopingGenerator_mem (i : Fin 4) : envelopingGenerator i ∈ envelopingGrading 1 :=
   iota_mem_envelopingGrading (generator_mem_degree_one i)
 
+theorem envelopingGenerator_isPrimitive (i : Fin 4) :
+    Bialgebra.IsPrimitiveElem ℚ (envelopingGenerator i) := by
+  apply (Bialgebra.isPrimitiveElem_iff_comul_eq_tmul_add_tmul).mpr
+  change Coalgebra.delta (UniversalEnvelopingAlgebra.ι ℚ (generator i)) = _
+  rw [Coalgebra.delta_iota, add_comm]
+  rfl
+
+theorem envelopingGenerators_isPrimitive :
+    ∀ x ∈ envelopingGenerators, Bialgebra.IsPrimitiveElem ℚ x := by
+  intro x hx
+  obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx
+  exact envelopingGenerator_isPrimitive i
+
 theorem envelopingGenerator_raisesDegree (i : Fin 4) :
     GradedHilbert.RaisesDegree envelopingGrading envelopingGrading 1
       (LinearMap.mulLeft ℚ (envelopingGenerator i)) := by
   intro n x hx
   change envelopingGenerator i * x ∈ envelopingGrading (n + 1)
   simpa only [Nat.add_comm] using SetLike.mul_mem_graded (envelopingGenerator_mem i) hx
+
+theorem envelopingGenerators_raiseDegree :
+    ∀ x ∈ envelopingGenerators, GradedHilbert.RaisesDegree envelopingGrading envelopingGrading 1
+      (LinearMap.mulLeft ℚ x) := by
+  intro x hx
+  obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx
+  exact envelopingGenerator_raisesDegree i
 
 theorem enveloping_degreeLE_isSubcoalgebra (m : ℕ) :
     IsSubcoalgebra (GradedHilbert.degreeLE envelopingGrading m) := by

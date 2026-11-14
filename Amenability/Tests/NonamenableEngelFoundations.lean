@@ -9,8 +9,8 @@ import Amenability.NonamenableEngel.Main
 /-!
 # Regression checks for the proved Engel foundations
 
-These examples test the support lemmas. They are not manuscript conformance
-checks: the constructed Lie algebra and its main endpoints are still missing.
+These examples test the support lemmas. `NonamenableEngelConformance.lean`
+separately checks the actual construction and every main manuscript endpoint.
 -/
 
 open scoped ENNReal

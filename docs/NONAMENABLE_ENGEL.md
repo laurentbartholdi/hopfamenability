@@ -1,13 +1,14 @@
-# Nonamenable Engel formalization: incomplete
+# Nonamenable Engel formalization: complete
 
-Theorem 1.1 of `nonamenable-lie-algebra-en.pdf` is **not yet fully formalized**.
-The manuscript's fixed rational quotient `ConstructedLie` is now defined by
-the actual coefficient relators. Its positive locally finite grading,
-independent degree-one generators, and ordinary graded UEA are implemented.
-`constructed_ad_locallyNilpotent` proves its Engel property after every field
-extension, and `constructed_no_free_pair` proves the corresponding exclusion
-of injective rank-two free Lie maps. The expansion and nonamenability parts
-are still open.
+Theorem 1.1 of `nonamenable-lie-algebra-en.pdf` is formalized.
+The fixed rational quotient `ConstructedLie` is defined by the actual formal
+coefficient relators. It has a positive locally finite grading and four
+independent generating elements in degree one. Its ordinary universal
+enveloping algebra satisfies the exact `3/2` expansion inequality on every
+finite-dimensional subspace, including nonhomogeneous subspaces. The Engel
+property and exclusion of free pairs hold after every field extension.
+Both ordinary UEA and Lie nonamenability use the project's existing predicates.
+All audited dependency closures use only standard Lean foundations.
 
 The starting checkout was branch `palomar` at
 `e2d0d1c37b78196f5473e074625263c77107de37`, with substantial unrelated
@@ -22,8 +23,8 @@ The earlier untracked `Amenability/NonamenableEngel.lean` identified
 unproved main declarations. The free Lie algebra cannot satisfy the requested
 Engel property. That implementation has been replaced with a compatibility
 import of `Amenability.NonamenableEngel.Main`. The new umbrella exports the
-genuine quotient, completed endpoints, and proved support below. None of the missing final results is encoded as an
-axiom, field, instance, definition, or hypothesis of a named final endpoint.
+genuine quotient, completed endpoints, and proved support below. Every main endpoint is a proved theorem about the actual quotient. No main
+property is assumed in an axiom, field, instance, or hypothesis.
 
 ## Proved declarations and manuscript correspondence
 
@@ -40,7 +41,7 @@ axiom, field, instance, definition, or hypothesis of a named final endpoint.
 | Lemma 3.1, downward closure | `PolynomialLeadingDerivative.pderiv_ne_zero_and_degree` (in namespace `MonomialOrder`), `PBWInitialSubcoalgebra.pbwSymbol_letterContraction`, `leadingExponents_isLowerSet` | Characteristic-zero leading coefficients survive. `pbwSymbol` is a linear equivalence. For component-closed spaces, the weighted component containing a leading monomial provides a homogeneous witness (`component_ne_zero_and_degree`). |
 | Lemma 3.1, correlation | `ProductMeasureCorrelation`: `finite_antitone_monotone`, `summable_antitone_monotone`, `geometric_antitone_monotone` | Complete opposite-monotonicity correlation proof for product geometric weights. It specializes Mathlib's four-functions theorem and passes through finite sublattices with explicit summability. |
 | Lemma 3.1, pivots and Hilbert mass | `PolynomialInitialDimension.finite_initialExponents_and_ncard`, `WeightedPolynomialInitial.ncard_initialExponents_weight`, `componentMass_eq_tsum_initial` | Actual leading pivots are counted, degree by degree. The line spanned by `1+X` has one pivot, not two. |
-| Lemma 3.1, partition function | `PBWSubcoalgebraDensity`: `pbwDecomposition`, `pbwHilbertMass_top_eq_product`, `pbwHilbertMass_top_ne_zero_ne_top` | An actual PBW vector-space decomposition, finite positive partition function, and the empty-basis case. Identification with a given intrinsic Lie grading must still be supplied. |
+| Lemma 3.1, partition function | `PBWSubcoalgebraDensity`: `pbwDecomposition`, `pbwHilbertMass_top_eq_product`, `pbwHilbertMass_top_ne_zero_ne_top` | An actual PBW vector-space decomposition, finite positive partition function, and the empty-basis case. Identification with the intrinsic grading is proved and instantiated on the actual finite Lie truncations. |
 | Lemma 3.1, full estimate | `weighted_pbw_rightIdeal_subcoalgebra_density`, `weighted_pbw_submodule_subcoalgebra_density` | The complete estimate for arbitrary finite-rank right submodules and component-closed subcoalgebras. The denominator is `h(B)`. All pivot, closure, correlation, and coordinate-layer bounds are discharged. |
 | Finite coordinate powers | `GradedVectorMass`: `mass_power`, `mass_split`, `density_of_rank_one` | Componentwise powers have mass `r*h(C)`. Exact coordinate-layer additivity and inclusions for intersection layers give the rank induction, including rank zero. |
 | Section 5, primitive kernel | `PrimitiveKernel.primitiveKernel_isSubcoalgebra`, `WeightedPrimitiveTransfer.primitiveKernel_isHomogeneous` | The actual kernel in `C` of multiplication followed by a vector-space quotient is a homogeneous subcoalgebra. No quotient-coalgebra instance is used. |
@@ -48,18 +49,18 @@ axiom, field, instance, definition, or hypothesis of a named final endpoint.
 | Section 5, largest weighted maximizers | `GradedHilbertFiniteProfiles.finite_realMass_values`, `WeightedDensity.exists_largestWeightedMaximizer`, `weightedDensitySubspace_antitone`, `IsWeightedMaximizer.semistable` | Finite degree vectors, modularity, sum closure, and maximal ordinary dimension construct the unique largest maximizer in a finite graded ambient space. Proper homogeneous inclusions strictly increase Hilbert mass. |
 | Section 5, finite coarea | `FiniteAffineCoarea.exists_partition`, `WeightedDensityCoarea.exists_weighted_coarea`, `weighted_mass_comparison_of_density` | Constructed crossing-free partitions and midpoint selections prove exact finite sums, including a common partition for two families. Score at parameter one is zero without assuming its largest maximizer is zero. |
 | Section 5, finite ambient spaces | `GradingSubspace.subspaceDecomposition`, `componentMass_subspace_map`, `BoundedWeightedDensity.boundedDensitySubspace_spec`, `boundedDensitySubspace_largest`, `bounded_density_mass_comparison` | Homogeneous finite subspaces inherit actual decompositions. Their largest maximizers and coarea are interpreted in the surrounding infinite-dimensional graded space, with no assumption on its total Hilbert mass. |
-| Section 5, full generic transfer | `PrimitiveTransferFiltration.weighted_primitive_comparison`, `WeightedPrimitiveExpansion.primitiveHull_boundedDensity_le`, `weighted_graded_subspace_expansion_of_subcoalgebras` | The finite primitive sequence, pointwise inclusion of actual density maximizers, and finite coarea prove the generic transfer theorem. Its input is expansion on actual homogeneous subcoalgebras in the chosen finite ambient coalgebra; that input still needs proving for the constructed quotient. |
-| Section 6, homogeneous ordinary dimensions | `GradedExpansion.homogeneous_expansion_of_weighted` | The exact degree shift and direct sum `E + XE` turn weighted expansion by `7/4` into `3*dim E ≤ 2*dim(XE)`, for `E` contained in one homogeneous component. This is not yet arbitrary-subspace expansion. |
+| Section 5, full generic transfer | `PrimitiveTransferFiltration.weighted_primitive_comparison`, `WeightedPrimitiveExpansion.primitiveHull_boundedDensity_le`, `weighted_graded_subspace_expansion_of_subcoalgebras` | The finite primitive sequence, pointwise inclusion of actual density maximizers, and finite coarea prove the generic transfer theorem. Its input is expansion on actual homogeneous subcoalgebras in the chosen finite ambient coalgebra; that input is discharged by `subcoalgebra_hull_expansion` on the actual quotient. |
+| Section 6, homogeneous ordinary dimensions | `GradedExpansion.homogeneous_expansion_of_weighted` | The exact degree shift and direct sum `E + XE` turn weighted expansion by `7/4` into `3*dim E ≤ 2*dim(XE)`, for `E` contained in one homogeneous component. The lowest-degree initial-piece argument then passes this bound to arbitrary finite subspaces. |
 | Section 4, ordinary enveloping presentation | `UniversalEnvelopingPresentation.quotientEquiv`, `ker_quotientMap`, `envelopingIdeal_lieSpan`; `FreeLieEnvelopingPresentation.presentationEquiv` | The ordinary UEA of a free Lie algebra modulo its generated Lie ideal is algebra-isomorphic to the free associative algebra modulo the two-sided ideal generated by the same Lie polynomials. The exact kernel is proved. |
 | Section 4, first-letter operators | `FreeAlgebraFirstLetter.firstLetter`, `firstLetter_mul`, `firstLetter_reconstruct`, `firstLetter_mul_relator_mul` | Actual existing free-word basis; reconstruction keeps the constant term, and the product rule has the constant-term correction. |
-| Section 4, relation inclusion and finite relators | `FirstLetterRelationKernel.relationVector_mem_derivativeRightModule`, `exists_finite_derivativeRightModule_for_subspace` | A relation is computed in the original presented algebra before mapping to a further quotient. Its image belongs to the genuine right module over the opposite algebra. A finite-dimensional relation space uses a common finite relator set. This is not yet the weighted relation-kernel estimate. |
+| Section 4, relation inclusion and finite relators | `FirstLetterRelationKernel.relationVector_mem_derivativeRightModule`, `exists_finite_derivativeRightModule_for_subspace` | A relation is computed in the original presented algebra before mapping to a further quotient. Its image belongs to the genuine right module over the opposite algebra. A finite-dimensional relation space uses a common finite relator set. The weighted estimate is assembled in `NonamenableEngel.SubcoalgebraExpansion`. |
 | Intrinsic free gradings | `FreeAlgebraGrading.wordGradedAlgebra`, `firstLetter_map_wordGrading`; `FreeLieGrading.wordGradedLieAlgebra`, `wordGrading_zero`, `finiteDimensional_wordGrading` | Actual word-length grading, first-letter degree lowering, and a positive free Lie grading obtained through the proved PBW injection. Components are finite for finite alphabets. |
 | Homogeneous presentations | `HomogeneousGeneration`, `GradingQuotient`, `FreeLieQuotientGrading`, `PresentedEnvelopingGrading` | Homogeneous Lie subalgebra, Lie ideal and two-sided ideal generation; actual quotient decompositions and Lie/algebra gradings. The ordinary UEA grading is transported through its presentation equivalence, and its canonical Lie map preserves degree. Relators of degree at least two preserve independent degree-one generators. |
 | Finite Lie truncations | `GradedTruncation.finiteDimensional_quotient_of_degreeGE_le`, `GradedLieQuotient.finiteDimensional_truncation`, `truncation_injOn_piece` | High-degree pieces form an actual Lie ideal. Its quotient is finite dimensional and the quotient map is injective on each component below the cutoff. Low-degree UEA injectivity is a separate result below. |
 | Homogeneous bases and PBW degree identification | `GradingBasis.homogeneousBasis`, `homogeneousBasis_degree_pos`; `PBWIntrinsicGrading.pbwHomogeneousSubmodule_eq_intrinsic` | An actual basis assembled from finite component bases. Any genuine UEA algebra grading in which the basis letters have weights `d` equals the proved PBW vector grading. This separates intrinsic degree from PBW length. |
 | Low-degree UEA truncation | `GradedEnvelopingTruncation.truncationMap_injOn_piece` | The exact ordinary UEA quotient kernel is contained in the high-degree two-sided ideal. The induced UEA map is therefore injective below the Lie cutoff. This is proved separately from Lie component injectivity. |
 | Weighted finite relation bound | `GradingPi.mass_eq_componentMass`, `GradedRightModuleMass.finite_rightSpan_mass_le`, `WeightedRelationBound.finite_relation_mass_le` | Actual componentwise direct-sum grading on finite powers, compatible Hilbert mass, and a proved finite homogeneous right-module generation bound. The PBW density estimate gives the finite relation-space bound with its precise degree budget. |
-| First-letter weights and matrix expansion | `GradedFirstLetterRelations.exists_finite_derivative_mass_bound`, `GradedMatrixExpansion.four_generator_expansion_of_kernel_bound` | The finite relator reduction now applies to actual first-letter vectors, using the degree-lowering theorem. Shifted rank--nullity on the four-coordinate matrix converts a kernel bound of `h(C)/2` into the exact `7h(C)/4` expansion. Mapping the actual original kernel through finite truncation still needs assembly. |
+| First-letter weights and matrix expansion | `GradedFirstLetterRelations.exists_finite_derivative_mass_bound`, `GradedMatrixExpansion.four_generator_expansion_of_kernel_bound` | The finite relator reduction now applies to actual first-letter vectors, using the degree-lowering theorem. Shifted rank--nullity on the four-coordinate matrix converts a kernel bound of `h(C)/2` into the exact `7h(C)/4` expansion. The original kernel is mapped through the actual finite truncation with preservation of mass in `RelationKernel`, and the half-mass bound is proved in `SubcoalgebraExpansion`. |
 | Section 2, Engel exponents | `NonamenableEngel.RelatorBudget`: `exists_exponentBudget`, `engelExponent`, `engelExponent_spec`, `engelExponent_min` | Least exponents, using stages numbered from zero. Values at stages zero, one, two are proved to be 4, 9, 13. |
 | Section 2, coefficient count | `card_stageMultiindex`, `card_stageLabel` | Actual weak-composition label types, with stars-and-bars equivalences. The corresponding actual coefficient Lie elements are now defined in `Relators`. |
 | Section 2, finite relator budget | `finite_degree_budget`, `Relators.actual_finite_degree_budget` | Every finite set of labels has total weight at most 1/2. The actual coefficient-degree lower bound is proved and discharges the numerical theorem's hypothesis. |
@@ -71,35 +72,45 @@ axiom, field, instance, definition, or hypothesis of a named final endpoint.
 | Section 5, actual graded coalgebra envelopes | `GradingFiniteEnvelope.degreeLE_eq_span_basis`; `GradedEnvelopingEnvelope.orderedMonomialWeightFiltration_isSubcoalgebra`; `NonamenableEngel.EnvelopingEnvelopes.exists_finite_graded_subcoalgebra_envelope` | Splitting a PBW word never increases either factor's intrinsic degree. Degree cutoffs in the actual constructed UEA are finite homogeneous subcoalgebras and contain every given finite-dimensional subspace. |
 | Section 4, actual finite truncation | `GeneratedEnvelopingGrading`; `NonamenableEngel.Truncation`: `finiteDimensional_truncatedLie`, `truncatedBasisDegree_pos`, `truncated_pbwGrading_eq`, `envelopingTruncationMap_preservesComponents`, `envelopingTruncationCoalgHom`, `envelopingTruncationMap_injOn_degreeLE` | The actual finite Lie quotient has a positive finite homogeneous basis and an ordinary UEA algebra grading identified with its PBW grading. The actual UEA quotient map preserves components and coproduct and is injective on the entire degree-at-most-`m` subspace below the cutoff. |
 
+| Section 4, actual half-mass kernel bound | `NonamenableEngel.RelationKernel`, `SubcoalgebraExpansion.relationKernel_mass_le_half` | The kernel is computed before the further quotient. Its image lies in the derivative right module and the truncated subcoalgebra power. Low-degree injectivity preserves both test masses; the finite actual relator budget and PBW density prove `h(Z) ≤ h(C)/2`. |
+| Section 5, actual weighted transfer | `NonamenableEngel.HomogeneousExpansion.constructed_weighted_expansion`, `constructed_single_degree_expansion` | The proved finite coalgebra envelopes and primitive generator list instantiate weighted transfer with all structural inputs discharged. |
+| Section 6, arbitrary finite subspaces | `GradedLowestInitial.sum_finrank_lowestInitialPiece`, `GradedInitialExpansion.expansion_of_single_degree_expansion`, `NonamenableEngel.Expansion.constructed_expansion` | Lowest-degree initial pieces identify with successive quotients of the separated descending degree-tail filtration. Finite telescoping preserves dimension. Degree-one multiplication sends an initial piece into the next initial piece of the product space, so summing the single-degree bounds gives `3*dim W ≤ 2*dim(XW)` without homogeneity assumptions. |
+| Theorem 1.1, nonamenability | `NonamenableEngel.Nonamenability.constructed_uea_not_algebraicallyAmenable`, `constructed_not_algebraicallyAmenable`, `constructed_not_amenable` | Expansion contradicts the existing ordinary Følner-subspace predicate at `ε=1/4`. The existing Lie generator test gives nonamenability in `IsAmenableLieAlgebra`. |
+
 The generic modules import structural support and Mathlib only. They do not
 import the global `Amenability` module or use the old projectivity/PSZ inputs.
 
-## Remaining proof obligations
+## Public endpoints
 
-1. Map the actual original relation kernel into the finite truncation,
-   preserve its Hilbert mass and subcoalgebra power, and apply the proved
-   finite first-letter mass bound and matrix estimate. The degree shift,
-   original-presentation relation inclusion, finite relator reduction,
-   right-module generation mass bound, and PBW density estimate are proved.
-2. Instantiate the proved generic weighted transfer with the proved finite homogeneous
-   coalgebra envelopes from the actual quotient grading. Lemma 4.1, which
-   supplies its subcoalgebra-expansion input, remains open.
-3. Prove homogeneous expansion and pass to arbitrary nonhomogeneous finite
-   subspaces through dimension-preserving initial spaces. Then deduce the
-   two nonamenability conclusions using the existing predicates.
-4. Extend actual manuscript-conformance examples to expansion and
-   nonamenability and audit those final endpoints. The construction and
-   all-field-extension Engel/free-pair endpoints already have conformance
-   examples and axiom-closure audits.
+All declarations below are in `HopfAmenability.NonamenableEngel` and are
+exported by `Amenability.NonamenableEngel.Main`:
 
-The next central step is applying the presentation/truncation machinery
-to subcoalgebra expansion in the actual quotient. The full PBW density estimate and generic weighted
-primitive transfer are available, as is the conversion to ordinary dimensions
-on single homogeneous components. No final theorem
-should be added by assuming one of the remaining bridges.
+- `ConstructedLie`, `generator`, `constructedGrading`, and `ConstructedEnveloping`.
+- `generator_linearIndependent`, `generator_lieSpan`, `constructedGrading_zero`,
+  and `finiteDimensional_constructedGrading`.
+- `constructed_ad_locallyNilpotent K a b` and `constructed_no_free_pair K f`
+  for arbitrary `[Field K] [Algebra ℚ K]`.
+- `generatorSpace`: exactly the rational span of the four canonical UEA images.
+- `constructed_expansion W`: the exact ordinary inequality using `actionSubspace`
+  and `sfinrank`, for arbitrary finite-dimensional `W`.
+- `constructed_uea_not_algebraicallyAmenable` in `HasActionFolnerSubspaces`,
+  `constructed_not_algebraicallyAmenable` in `IsAlgebraicallyAmenableLieAlgebra`,
+  and `constructed_not_amenable` in `IsAmenableLieAlgebra`.
+
+The initial-space argument uses the lowest intrinsic degree rather than the
+manuscript's highest-degree variant. This is valid because multiplication by
+a homogeneous generator shifts every component by exactly one; cancellation
+can only make the resulting lowest component zero, which still gives the
+required initial-piece inclusion. The dimension-preservation and finite-sum
+inequalities are proved explicitly. No finiteness assumption is made on the
+total Hilbert mass of the constructed UEA.
+
+There are no outstanding obligations for the requested main result.
 
 ## Validation
 
+`Amenability/Tests/NonamenableEngelConformance.lean` checks all main statement
+types, including arbitrary field extensions and arbitrary test subspaces.
 `Amenability/Tests/NonamenableEngelFoundations.lean` contains fully stated
 foundation examples. `Amenability/Tests/NonamenableEngelAxiomAudit.lean`
 prints the transitive axiom closures of the proved support. See

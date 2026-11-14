@@ -7,10 +7,10 @@ Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 import Amenability.NonamenableEngel.Main
 
 /-!
-# Axiom audit of the proved foundations
+# Axiom audit of the main endpoints and their structural foundations
 
-This audit does not certify the missing main endpoints. It certifies the
-support lemmas currently exported by `NonamenableEngel.Main`.
+The audit includes every main endpoint of `NonamenableEngel.Main` and the
+structural interfaces used to discharge the construction and expansion proofs.
 -/
 
 #print axioms GradedHilbert.componentMass_mono
@@ -201,3 +201,22 @@ support lemmas currently exported by `NonamenableEngel.Main`.
 #print axioms HopfAmenability.NonamenableEngel.envelopingTruncationMap_preservesComponents
 #print axioms HopfAmenability.NonamenableEngel.envelopingTruncationCoalgHom
 #print axioms HopfAmenability.NonamenableEngel.envelopingTruncationMap_injOn_degreeLE
+#print axioms GradedHilbert.componentMass_map_of_injOn
+#print axioms GradedVector.mass_map_of_injOn
+#print axioms UniversalEnvelopingAlgebra.pbwComponentsClosed_of_intrinsic_homogeneous
+#print axioms HopfAmenability.NonamenableEngel.associative_finite_degree_budget
+#print axioms HopfAmenability.NonamenableEngel.freeAssociativeQuotientMap_ker
+#print axioms HopfAmenability.NonamenableEngel.relationKernel_isHomogeneous
+#print axioms HopfAmenability.NonamenableEngel.truncatedRelationKernel_mass
+#print axioms HopfAmenability.NonamenableEngel.relationKernel_mass_le_half
+#print axioms HopfAmenability.NonamenableEngel.subcoalgebra_product_expansion
+#print axioms HopfAmenability.NonamenableEngel.subcoalgebra_hull_expansion
+#print axioms HopfAmenability.NonamenableEngel.constructed_weighted_expansion
+#print axioms HopfAmenability.NonamenableEngel.constructed_single_degree_expansion
+#print axioms GradedHilbert.sum_finrank_lowestInitialPiece
+#print axioms HopfAmenability.expansion_of_single_degree_expansion
+#print axioms HopfAmenability.NonamenableEngel.constructed_expansion_products
+#print axioms HopfAmenability.NonamenableEngel.constructed_expansion
+#print axioms HopfAmenability.NonamenableEngel.constructed_uea_not_algebraicallyAmenable
+#print axioms HopfAmenability.NonamenableEngel.constructed_not_algebraicallyAmenable
+#print axioms HopfAmenability.NonamenableEngel.constructed_not_amenable

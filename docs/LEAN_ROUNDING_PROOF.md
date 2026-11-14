@@ -2,96 +2,61 @@
 
 ## Nonamenable Engel construction (2026-11-14)
 
-The separate manuscript `nonamenable-lie-algebra-en.pdf` is being formalized
-under `Amenability.NonamenableEngel.Main`. It is incomplete: that module
-now exports the actual `ConstructedLie`, its graded ordinary UEA, and the
-all-field-extension Engel and no-free-pair endpoints. Expansion and
-nonamenability remain open. The preliminary free-Lie-algebra
-stand-in and its four unproved declarations have been removed.
+The separate manuscript `nonamenable-lie-algebra-en.pdf` is formalized under
+`Amenability.NonamenableEngel.Main`. The preliminary free-Lie stand-in and
+its unproved endpoints were replaced by the actual rational coefficient-relator
+quotient. All main endpoints compile and their transitive axiom closures use
+only `propext`, `Classical.choice`, and `Quot.sound`; they depend on neither
+old project-local assumption nor `sorryAx`.
 
-New structural modules provide extended-nonnegative Hilbert mass, convergent
-product-geometric correlation, a PBW multiplicity basis, the exact PBW
-coalgebra contraction formula, and upward/downward closure of leading exponents.
-The pivot-count theorem and the full finite-rank weighted PBW density
-estimate now compile in `PBWSubcoalgebraDensity.lean`, with denominator
-`h(B)` for every rank, including zero. `pbwDecomposition` constructs the
-actual direct-sum vector grading; its identification with intrinsic Lie
-gradings remains part of the presentation work. `GradedHilbertShift.lean`
-proves shifted rank–nullity on arbitrary homogeneous spaces, and
-`GradedHilbertIncrement.lean` supplies finite real-valued increments.
-`PrimitiveKernel.lean` proves the subcoalgebra-kernel step using only a
-vector-space quotient. `WeightedPrimitiveTransfer.lean` proves the single
-degree-one weighted comparison step. `GradedHilbertFiniteProfiles.lean`,
-`WeightedDensity.lean`, and `WeightedDensityCoarea.lean` now construct
-largest weighted maximizers and prove finite coarea, including common
-partitions and endpoint ties. `GradingSubspace.lean` and
-`BoundedWeightedDensity.lean` connect these finite constructions to an
-infinite-dimensional ambient graded space. `PrimitiveTransferFiltration.lean`
-telescopes the primitive steps, and `WeightedPrimitiveExpansion.lean` proves
-the generic weighted transfer theorem from actual subcoalgebra expansion.
-`GradedExpansion.lean` converts its `7/4` factor to the ordinary `3/2` bound
-in one homogeneous degree. The explicit presentation/truncation argument
-still has to supply the subcoalgebra expansion and the constructed grading.
-`UniversalEnvelopingPresentation.lean` and `FreeLieEnvelopingPresentation.lean`
-now prove the ordinary UEA quotient equivalence and its exact two-sided
-kernel. `FreeAlgebraFirstLetter.lean` constructs the actual word-basis
-operators; `FirstLetterRelationKernel.lean` proves the right-module inclusion
-for relations computed before a further quotient, and extracts a common
-finite relator set for a finite-dimensional relation space.
-`FreeAlgebraGrading.lean` proves the actual word grading and first-letter
-degree lowering. `HomogeneousGeneration.lean` proves homogeneity of generated
-Lie subalgebras, Lie ideals and two-sided ideals. `FreeLieGrading.lean` gives
-the positive free Lie grading through the proved PBW injection.
-`GradingQuotient.lean`, `GradedLieQuotient.lean`, and
-`FreeLieQuotientGrading.lean` construct actual quotient gradings, preserve
-independent degree-one generators under relators of degree at least two,
-and prove finite Lie truncation with injectivity on lower Lie components.
-`PresentedEnvelopingGrading.lean` grades the ordinary UEA through its actual
-presentation and proves that its canonical Lie map preserves degree.
-`GradingBasis.lean` constructs homogeneous bases, and
-`PBWIntrinsicGrading.lean` identifies the PBW vector grading with any genuine
-UEA algebra grading having the stated homogeneous basis weights.
-`GradedEnvelopingTruncation.lean` now proves low-degree UEA truncation
-injectivity through the exact two-sided kernel. `GradingPi.lean` constructs
-the actual componentwise decomposition of finite powers and identifies its
-mass with `GradedVector.mass`. `GradedRightModuleMass.lean` proves the finite
-homogeneous right-generator mass bound; `WeightedRelationBound.lean` combines
-it with PBW density. `GradedFirstLetterRelations.lean` applies the finite
-bound to actual derivative vectors. `GradedMatrixExpansion.lean` proves the
-exact `7/4` matrix estimate from the half-mass kernel bound. The original
-kernel's mass-preserving passage through finite truncation, subcoalgebra
-envelopes, and expansion/nonamenability endpoints still need assembly.
-`GradingBasisEnumeration.lean` and `NonamenableEngel/FreeBasis.lean` now
-construct an actual homogeneous basis enumerated in nondecreasing degree.
-`NonamenableEngel/Relators.lean` defines the genuine coefficient Lie elements,
-proves their homogeneity and degree lower bounds, and defines the fixed
-rational quotient `ConstructedLie`. `Construction.lean` proves its positive
-locally finite grading, independent degree-one generation, and ordinary UEA
-grading. `EngelCoefficients.lean` proves finite coefficient specialization
-over commutative rings. `NonamenableEngel/ScalarExtension.lean` proves
-`constructed_ad_locallyNilpotent` and `constructed_no_free_pair` for every
-field extension `K/ℚ`, including arbitrary cardinalities. No uniform
-nilpotence exponent on all vectors is claimed.
-`GradingFiniteEnvelope.lean` identifies finite degree cutoffs with spans of
-homogeneous basis vectors. `GradedEnvelopingEnvelope.lean` uses the proved
-PBW coproduct word splitting formula to make these cutoffs subcoalgebras.
-`NonamenableEngel/EnvelopingEnvelopes.lean` supplies actual finite homogeneous
-subcoalgebra envelopes for every finite subspace of the constructed UEA.
-`GeneratedEnvelopingGrading.lean` transports ordinary UEA gradings through
-genuine homogeneous free presentations. `NonamenableEngel/Truncation.lean`
-constructs the actual finite Lie truncations, positive finite homogeneous
-bases, native ordinary UEA gradings, and their PBW identification. Its UEA
-quotient map preserves degree and coproduct and is injective on the whole
-degree-at-most-`m` subspace below the cutoff. The structural
-`pbwMapCoalgHom` declarations were moved unchanged from
-`UniversalEnvelopingExtension.lean` to `UniversalEnvelopingCoalgMap.lean`,
-preserving their names and avoiding amenability imports in the new structural
-code. The original matrix-kernel bound and arbitrary-subspace expansion
-still need assembly.
-Separate modules prove the numerical relator budget and generic Lie
-derivation/free-pair lemmas. No new project assumptions have been introduced.
-See `docs/NONAMENABLE_ENGEL.md` for the precise proved/missing boundary and
-the next proof obligations. The existing Theorems A–J are unchanged by this work.
+`NonamenableEngel/FreeBasis.lean` supplies an actual homogeneous free Lie basis
+enumerated in nondecreasing degree. `Relators.lean` defines coefficient elements
+by grouping ordered iterated brackets by parameter multiplicity, proves their
+homogeneity, degrees and finite budget, and defines `ConstructedLie`.
+`Construction.lean` gives its positive locally finite grading, four independent
+degree-one generators, and the ordinary graded UEA. `ScalarExtension.lean`
+proves `constructed_ad_locallyNilpotent` and `constructed_no_free_pair` for
+every field extension `K/ℚ`, with the exact vector-dependent exponent quantifiers.
+
+The structural proof uses actual homogeneous decompositions and extended
+nonnegative Hilbert mass. `PBWSubcoalgebraDensity.lean` proves the full
+finite-rank weighted right-submodule/subcoalgebra estimate with denominator
+`h(B)`. `WeightedDensity`, `WeightedDensityCoarea`, `BoundedWeightedDensity`,
+`PrimitiveTransferFiltration`, and `WeightedPrimitiveExpansion` prove the
+largest-maximizer/coarea primitive transfer, including infinite ambient spaces.
+`GradingBasis`, `GradingQuotient`, `HomogeneousGeneration`, `FreeLieGrading`,
+`PresentedEnvelopingGrading`, and `GeneratedEnvelopingGrading` supply genuine
+intrinsic gradings. `PBWIntrinsicGrading` identifies these with PBW vector
+weights when basis letters are homogeneous.
+
+`NonamenableEngel/EnvelopingEnvelopes.lean` proves that every finite subspace of
+the constructed UEA lies in a finite homogeneous subcoalgebra. `Truncation.lean`
+constructs the actual finite Lie quotients and ordinary UEA maps, their positive
+finite homogeneous bases and native/PBW grading equality. The UEA truncation
+map preserves degree and coproduct and is injective on the entire low-degree
+cutoff. The existing `pbwMapCoalgHom` declarations were moved unchanged to
+`UniversalEnvelopingCoalgMap.lean`, preserving names and keeping this structural
+interface independent of amenability imports.
+
+`NonamenableEngel/AssociativePresentation.lean` supplies the actual ordinary
+free-associative quotient map, exact kernel and finite relator budgets.
+`RelationKernel.lean` maps the kernel computed in the original algebra into
+the finite truncation with preserved Hilbert mass. `SubcoalgebraExpansion.lean`
+combines first-letter derivatives, finite right-module generation bounds and
+PBW density to prove the actual half-mass kernel estimate and `7/4` expansion.
+`HomogeneousExpansion.lean` instantiates primitive transfer with all inputs
+discharged. `GradedLowestInitial` and `GradedInitialExpansion` give a proved
+lowest-degree variant of the manuscript's initial-space step, reusing the
+existing descending-filtration dimension telescoping theorem.
+
+The final public endpoints are `constructed_expansion` for arbitrary finite
+subspaces, `constructed_uea_not_algebraicallyAmenable` in the ordinary Følner
+predicate, and `constructed_not_amenable` in the existing Lie predicate.
+`NonamenableEngelConformance.lean` checks all main statement types, and
+`NonamenableEngelAxiomAudit.lean` records their dependency closures. See
+`docs/NONAMENABLE_ENGEL.md` and `docs/NONAMENABLE_ENGEL_VALIDATION.md` for
+manuscript correspondence and retained validation logs. Existing Theorems A--J,
+the toolchain and the Mathlib manifest are unchanged by this work.
 
 ## Current public architecture
 

@@ -51,6 +51,17 @@ theorem pbwHomogeneousSubmodule_eq_intrinsic {n : ℕ} (b : Basis (Fin n) k L)
     exact MvPolynomial.isWeightedHomogeneous_monomial d a 1 rfl
   · exact exponentMonomial_mem_intrinsic G b d hb
 
+theorem pbwComponentsClosed_of_intrinsic_homogeneous {n : ℕ} (b : Basis (Fin n) k L)
+    (d : Fin n → ℕ) (hb : ∀ i, UniversalEnvelopingAlgebra.ι k (b i) ∈ G (d i))
+    (C : Submodule k (UniversalEnvelopingAlgebra k L)) (hC : C.IsHomogeneous G) :
+    PBWComponentsClosed b d C := by
+  have hG := pbwHomogeneousSubmodule_eq_intrinsic G b d hb
+  subst G
+  rw [pbwComponentsClosed_iff]
+  intro j x hx
+  rw [← componentProjection_pbw b d j]
+  exact hC j hx
+
 end
 
 end UniversalEnvelopingAlgebra

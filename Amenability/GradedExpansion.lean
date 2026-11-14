@@ -29,6 +29,22 @@ instance finiteDimensional_primitiveProducts (xs : List H) (E : Submodule k H)
         (primitiveProducts xs E ⊔ E.map (LinearMap.mulLeft k x) : Submodule k H)
       infer_instance
 
+theorem map_mulLeft_le_primitiveProducts (xs : List H) (x : H) (hx : x ∈ xs)
+    (E : Submodule k H) : E.map (LinearMap.mulLeft k x) ≤ primitiveProducts xs E := by
+  induction xs with
+  | nil => simp at hx
+  | cons y ys ih =>
+    rcases List.mem_cons.mp hx with rfl | hx
+    · exact le_sup_right
+    · exact (ih hx).trans le_sup_left
+
+theorem primitiveProducts_le (xs : List H) (E F : Submodule k H)
+    (h : ∀ x ∈ xs, E.map (LinearMap.mulLeft k x) ≤ F) : primitiveProducts xs E ≤ F := by
+  induction xs with
+  | nil => exact bot_le
+  | cons x xs ih =>
+    exact sup_le (ih (fun y hy => h y (List.mem_cons_of_mem x hy))) (h x (List.mem_cons_self ..))
+
 theorem primitiveHull_eq_sup_products (xs : List H) (E : Submodule k H) :
     primitiveHull xs E = E ⊔ primitiveProducts xs E := by
   induction xs with

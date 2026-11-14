@@ -31,6 +31,15 @@ theorem primitiveHull_mono (xs : List H) {C D : Submodule k H} (hCD : C ≤ D) :
   | nil => exact hCD
   | cons x xs ih => exact sup_le_sup ih (Submodule.map_mono hCD)
 
+theorem map_mulLeft_le_primitiveHull (xs : List H) (x : H) (hx : x ∈ xs)
+    (C : Submodule k H) : C.map (LinearMap.mulLeft k x) ≤ primitiveHull xs C := by
+  induction xs with
+  | nil => simp at hx
+  | cons y ys ih =>
+    rcases List.mem_cons.mp hx with rfl | hx
+    · exact le_sup_right
+    · exact (ih hx).trans le_sup_left
+
 instance finiteDimensional_primitiveHull (xs : List H) (C : Submodule k H)
     [FiniteDimensional k C] : FiniteDimensional k (primitiveHull xs C) := by
   induction xs with
