@@ -20,8 +20,11 @@ proves shifted rank–nullity on arbitrary homogeneous spaces, and
 `GradedHilbertIncrement.lean` supplies finite real-valued increments.
 `PrimitiveKernel.lean` proves the subcoalgebra-kernel step using only a
 vector-space quotient. `WeightedPrimitiveTransfer.lean` proves the single
-degree-one weighted comparison step; the full maximizer/coarea argument
-remains open.
+degree-one weighted comparison step. `GradedHilbertFiniteProfiles.lean`,
+`WeightedDensity.lean`, and `WeightedDensityCoarea.lean` now construct
+largest weighted maximizers and prove finite coarea, including common
+partitions and endpoint ties. Full transfer still needs the primitive
+steps telescoped and the finite ambient gradings connected to the UEA.
 Separate modules prove the numerical relator budget and generic Lie
 derivation/free-pair lemmas. No new project assumptions have been introduced.
 See `docs/NONAMENABLE_ENGEL.md` for the precise proved/missing boundary and

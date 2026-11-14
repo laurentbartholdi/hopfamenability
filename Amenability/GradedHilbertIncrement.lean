@@ -24,6 +24,11 @@ whose extended-nonnegative mass has already been proved finite. -/
 def realMass (S : Submodule k V) [FiniteDimensional k S] : ℝ :=
   (componentMass G S).toReal
 
+omit [DirectSum.Decomposition G] in
+@[simp]
+theorem realMass_bot : realMass G (⊥ : Submodule k V) = 0 := by
+  simp only [realMass, componentMass_bot, ENNReal.toReal_zero]
+
 omit [DirectSum.Decomposition G] [∀ n, FiniteDimensional k (G n)] in
 theorem realMass_nonneg (S : Submodule k V) [FiniteDimensional k S] :
     0 ≤ realMass G S := ENNReal.toReal_nonneg
@@ -33,6 +38,42 @@ theorem realMass_mono {S T : Submodule k V}
     [FiniteDimensional k S] [FiniteDimensional k T] (hST : S ≤ T) :
     realMass G S ≤ realMass G T :=
   ENNReal.toReal_mono (componentMass_ne_top G T) (componentMass_mono G hST)
+
+/-- Proper homogeneous inclusions strictly increase finite Hilbert mass. -/
+theorem realMass_strictMono {S T : Submodule k V}
+    [FiniteDimensional k S] [FiniteDimensional k T]
+    (hS : S.IsHomogeneous G) (hT : T.IsHomogeneous G) (hST : S < T) :
+    realMass G S < realMass G T := by
+  obtain ⟨n, hn⟩ : ∃ n, Module.finrank k (piece G S n) < Module.finrank k (piece G T n) := by
+    by_contra h
+    have hpieces (n : ℕ) : piece G S n = piece G T n :=
+      Submodule.eq_of_le_of_finrank_le (piece_mono G hST.le n)
+        (le_of_not_gt (fun hn => h ⟨n, hn⟩))
+    have hTS : T ≤ S := by
+      intro x hx
+      apply (hS.mem_iff G).mpr
+      intro n
+      have hn : DirectSum.decompose G x n ∈ piece G T n := hT n hx
+      rwa [← hpieces n] at hn
+    exact hST.not_ge hTS
+  apply (ENNReal.toReal_lt_toReal (componentMass_ne_top G S) (componentMass_ne_top G T)).mpr
+  refine ENNReal.tsum_lt_tsum (i := n) (componentMass_ne_top G S) ?_ ?_
+  · intro j
+    gcongr
+    exact_mod_cast Submodule.finrank_mono (piece_mono G hST.le j)
+  · change (2 : ℝ≥0∞)⁻¹ ^ n * Module.finrank k (piece G S n) <
+      (2 : ℝ≥0∞)⁻¹ ^ n * Module.finrank k (piece G T n)
+    simpa only [mul_comm] using ENNReal.mul_lt_mul_left (a := (2 : ℝ≥0∞)⁻¹ ^ n)
+      (b := (Module.finrank k (piece G S n) : ℝ≥0∞))
+      (c := (Module.finrank k (piece G T n) : ℝ≥0∞))
+      (pow_ne_zero _ (by norm_num)) (by finiteness) (by exact_mod_cast hn)
+
+theorem eq_of_le_of_realMass_eq {S T : Submodule k V}
+    [FiniteDimensional k S] [FiniteDimensional k T]
+    (hS : S.IsHomogeneous G) (hT : T.IsHomogeneous G) (hST : S ≤ T)
+    (heq : realMass G S = realMass G T) : S = T := by
+  by_contra hne
+  exact (realMass_strictMono G hS hT (lt_of_le_of_ne hST hne)).ne heq
 
 theorem realMass_sup_add_inf {S T : Submodule k V}
     [FiniteDimensional k S] [FiniteDimensional k T]

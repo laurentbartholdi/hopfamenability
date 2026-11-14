@@ -1,0 +1,6 @@
+Amenability/FiniteAffineCoarea.lean: required header; no proof shortcuts; 209 lines
+Amenability/GradedHilbertFiniteProfiles.lean: required header; no proof shortcuts; 97 lines
+Amenability/WeightedDensity.lean: required header; no proof shortcuts; 222 lines
+Amenability/WeightedDensityCoarea.lean: required header; no proof shortcuts; 165 lines
+Amenability/GradedHilbertIncrement.lean: required header; no proof shortcuts; 172 lines
+83 audited declarations: standard kernel foundations only

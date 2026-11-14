@@ -102,7 +102,9 @@ claimed to pass.
 
 Starting HEAD for this continuation was
 `1d42f2f4f70ebcb1aaa9eb1814d6acf6f31e253f`. The toolchain and Mathlib revision
-are unchanged. The full finite-rank density theorem is now proved as
+are unchanged. Its implementation commit is
+`23680e801211d55801e2c3c7d91676cd6eb16ad0`.
+The full finite-rank density theorem is now proved as
 `UniversalEnvelopingAlgebra.weighted_pbw_submodule_subcoalgebra_density`.
 Its hypotheses are an actual right submodule, actual subcoalgebra,
 positive PBW weights, and closure under the actual component projections.
@@ -140,3 +142,30 @@ PBW-density theorem removed. Relation-kernel/subcoalgebra expansion, full
 weighted transfer, the presentation, and all final constructed endpoints
 remain unavailable. Unrelated working-tree changes remain preserved and
 excluded from this continuation's commit.
+
+## Weighted maximizers and finite coarea continuation
+
+Starting HEAD was `23680e801211d55801e2c3c7d91676cd6eb16ad0`. Four further
+structural modules now prove finite weighted profiles, the unique largest
+weighted maximizer, semistability and parameter monotonicity, a constructed
+finite crossing-free partition, exact coarea, and comparison on a common
+partition. The existing unweighted density API is preserved. The new
+real-valued masses are applied only to explicitly finite-dimensional spaces.
+
+| Exact command | Exit | Evidence |
+| --- | --- | --- |
+| `lake build Amenability.Tests.NonamenableEngelFoundations Amenability.Tests.NonamenableEngelAxiomAudit` | 0 | `validation/nonamenable-engel/coarea-build.txt`; 8,801 jobs |
+| `lake build` | 0 | `validation/nonamenable-engel/coarea-full-build.txt`; 8,949 jobs |
+| `lake env lean Amenability/Tests/NonamenableEngelAxiomAudit.lean` | 0 | `validation/nonamenable-engel/coarea-axioms.txt`; all 83 closures retained |
+| `bash scripts/check_architecture.sh` | 0 | `validation/nonamenable-engel/coarea-architecture.txt`; no output |
+
+All 83 audited closures contain only the allowed standard foundations. The
+foundation regression includes the exact finite coarea statement and the
+endpoint example `E=top`: when the whole ambient space is admissible, it is
+the largest maximizer at parameter one. The coarea proof therefore uses its
+zero score at that endpoint, without asserting that its mass is zero.
+
+This continuation does not yet telescope the primitive comparison or connect
+the finite ambient gradings to the infinite-dimensional UEA. Those steps,
+the presentation/truncation argument, and all final construction endpoints
+remain outstanding.

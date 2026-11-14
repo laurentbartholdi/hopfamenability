@@ -8,6 +8,7 @@ import Amenability.GradedHilbertMass
 import Amenability.GradedHilbertShift
 import Amenability.PrimitiveKernel
 import Amenability.WeightedPrimitiveTransfer
+import Amenability.WeightedDensityCoarea
 import Amenability.ProductMeasureCorrelation
 import Amenability.PBWSubcoalgebraDensity
 import Amenability.FreeLieEngel

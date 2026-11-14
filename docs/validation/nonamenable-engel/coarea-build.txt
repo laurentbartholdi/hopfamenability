@@ -1,0 +1,104 @@
+✔ [8798/8801] Built Amenability.WeightedPrimitiveTransfer (2.8s)
+✔ [8799/8801] Built Amenability.NonamenableEngel.Main (2.4s)
+ℹ [8800/8801] Built Amenability.Tests.NonamenableEngelAxiomAudit (3.4s)
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:16:0: 'GradedHilbert.componentMass_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:17:0: 'GradedHilbert.componentMass_sup_add_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:18:0: 'GradedHilbert.componentMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:19:0: 'GradedHilbert.componentMass_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:20:0: 'GradedHilbert.componentMass_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:21:0: 'GradedHilbert.shifted_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:22:0: 'GradedHilbert.componentMass_map_add_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:23:0: 'GradedHilbert.componentMass_map_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:24:0: 'GradedHilbert.componentMass_map_shift_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:25:0: 'ProductMeasureCorrelation.finite_antitone_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:26:0: 'ProductMeasureCorrelation.summable_antitone_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:27:0: 'ProductMeasureCorrelation.geometric_antitone_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:28:0: 'ProductMeasureCorrelation.hasSum_weightedExponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:29:0: 'UniversalEnvelopingAlgebra.exponentMonomialBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:30:0: 'UniversalEnvelopingAlgebra.exponentMonomial_mul_iota_sub_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:31:0: 'UniversalEnvelopingAlgebra.letterContraction_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:32:0: 'UniversalEnvelopingAlgebra.pbwSymbol_letterContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:33:0: 'UniversalEnvelopingAlgebra.leadingExponents_isLowerSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:34:0: 'HopfAmenability.IsSubcoalgebra.rightContract_comul_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:35:0: 'MonomialOrder.pderiv_ne_zero_and_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:36:0: 'Finsupp.isLowerSet_of_sub_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:37:0: 'LieDerivation.iterate_lie_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:38:0: 'LieDerivation.locallyNilpotent_of_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:39:0: 'FreeLieAlgebra.iterate_ad_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:40:0: 'FreeLieAlgebra.not_injective_of_ad_locallyNilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:41:0: 'HopfAmenability.NonamenableEngel.exists_exponentBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:42:0: 'HopfAmenability.NonamenableEngel.engelExponent_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:43:0: 'HopfAmenability.NonamenableEngel.engelExponent_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:44:0: 'HopfAmenability.NonamenableEngel.engelExponent_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:45:0: 'HopfAmenability.NonamenableEngel.card_stageMultiindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:46:0: 'HopfAmenability.NonamenableEngel.finite_degree_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:47:0: 'MonomialOrder.finite_initialExponents_and_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:48:0: 'MonomialOrder.ncard_initialExponents_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:49:0: 'MonomialOrder.componentMass_eq_tsum_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:50:0: 'ProductMeasureCorrelation.geometricFinsupp_antitone_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:51:0: 'WeightedPolynomialDensity.mass_top_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:52:0: 'WeightedPolynomialDensity.mass_inf_mul_mass_top_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:53:0: 'WeightedPolynomialDensity.mass_inf_le_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:54:0: 'UniversalEnvelopingAlgebra.finite_leadingExponents_and_ncard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:55:0: 'UniversalEnvelopingAlgebra.pbwSymbol_mul_iota_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:56:0: 'UniversalEnvelopingAlgebra.leadingExponents_rightModule_isUpperSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:57:0: 'UniversalEnvelopingAlgebra.finiteDimensional_pbwHomogeneousSubmodule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:58:0: 'UniversalEnvelopingAlgebra.pbwHilbertMass_top_eq_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:59:0: 'UniversalEnvelopingAlgebra.weighted_pbw_rightIdeal_subcoalgebra_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:60:0: 'DirectSum.comapDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:61:0: 'GradedVector.mass_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:62:0: 'GradedVector.mass_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:63:0: 'GradedVector.density_of_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:64:0: 'UniversalEnvelopingAlgebra.pbwDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:65:0: 'UniversalEnvelopingAlgebra.pbwComponentsClosed_iff_isHomogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:66:0: 'UniversalEnvelopingAlgebra.weighted_pbw_submodule_subcoalgebra_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:67:0: 'GradedHilbert.raisesDegree_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:68:0: 'GradedHilbert.raisesDegree_map_isHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:69:0: 'GradedHilbert.raisesDegree_inf_ker_isHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:70:0: 'GradedHilbert.componentMass_map_shift_add_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:71:0: 'GradedHilbert.componentMass_map_shift_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:72:0: 'GradedHilbert.componentMass_map_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:73:0: 'HopfAmenability.primitiveQuotient_comul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:74:0: 'HopfAmenability.primitiveKernel_comul_mem_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:75:0: 'HopfAmenability.primitiveKernel_isSubcoalgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:76:0: 'GradedHilbert.realMass_sup_add_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:77:0: 'GradedHilbert.realMass_map_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:78:0: 'GradedHilbert.realMass_sup_image_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:79:0: 'GradedHilbert.realMass_sup_image_sub_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:80:0: 'HopfAmenability.primitiveKernel_isHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:81:0: 'HopfAmenability.weighted_primitive_transfer_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:82:0: 'GradedHilbert.realMass_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:83:0: 'GradedHilbert.finite_realMass_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:84:0: 'GradedHilbert.weightedScore_supermodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:85:0: 'GradedHilbert.exists_largestWeightedMaximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:86:0: 'GradedHilbert.IsWeightedMaximizer.semistable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:87:0: 'GradedHilbert.largestWeightedMaximizer_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:88:0: 'GradedHilbert.weightedDensitySubspace_isLargestMaximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:89:0: 'GradedHilbert.IsWeightedMaximizer.eq_bot_of_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:90:0: 'FiniteAffineCoarea.maximizes_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:91:0: 'FiniteAffineCoarea.coarea_on_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:92:0: 'FiniteAffineCoarea.exists_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:93:0: 'GradedHilbert.finite_weightedProfiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:94:0: 'GradedHilbert.densityProfile_score_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:95:0: 'GradedHilbert.densityProfile_score_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:96:0: 'GradedHilbert.weighted_coarea_on_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:97:0: 'GradedHilbert.exists_weighted_coarea' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Amenability/Tests/NonamenableEngelAxiomAudit.lean:98:0: 'GradedHilbert.weighted_mass_comparison_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8801/8801] Built Amenability.Tests.NonamenableEngelFoundations (3.7s)
+Build completed successfully (8801 jobs).

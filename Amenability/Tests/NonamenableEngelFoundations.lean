@@ -17,6 +17,33 @@ open scoped ENNReal
 
 namespace HopfAmenability.NonamenableEngel.Tests
 
+-- At parameter one the largest maximizer can be the whole nonzero space.
+example {k V : Type*} [Field k] [AddCommGroup V] [Module k V] [FiniteDimensional k V]
+    (G : ℕ → Submodule k V) [DirectSum.Decomposition G]
+    (𝓛 : AdmissibleFamily k V) (htop : 𝓛.admissible ⊤)
+    (hhom : ∀ C, 𝓛.admissible C → C.IsHomogeneous G)
+    (hE : (⊤ : Submodule k V).IsHomogeneous G) :
+    GradedHilbert.weightedDensitySubspace G 𝓛 hhom ⊤ hE 1 = ⊤ := by
+  apply top_unique
+  apply (GradedHilbert.weightedDensitySubspace_isLargestMaximizer G 𝓛 hhom ⊤ hE 1).2
+  refine ⟨htop, ?_⟩
+  intro D _
+  simp only [GradedHilbert.weightedScore, top_inf_eq, one_mul, sub_self, le_refl]
+
+example {k V : Type*} [Field k] [AddCommGroup V] [Module k V] [FiniteDimensional k V]
+    (G : ℕ → Submodule k V) [DirectSum.Decomposition G]
+    (𝓛 : AdmissibleFamily k V)
+    (hhom : ∀ C, 𝓛.admissible C → C.IsHomogeneous G)
+    (E : Submodule k V) (hE : E.IsHomogeneous G)
+    (hA : ∃ A : Submodule k V, 𝓛.admissible A ∧ E ≤ A) :
+    ∃ (N : ℕ) (t : ℕ → ℝ), t 0 = 0 ∧ t N = 1 ∧
+      (∀ i < N, t i < t (i + 1)) ∧
+      ∑ i ∈ Finset.range N, (t (i + 1) - t i) *
+        GradedHilbert.realMass G
+          (GradedHilbert.weightedDensitySubspace G 𝓛 hhom E hE ((t i + t (i + 1)) / 2)) =
+        GradedHilbert.realMass G E :=
+  GradedHilbert.exists_weighted_coarea G 𝓛 hhom E hE hA
+
 example {k H : Type*} [Field k] [Ring H] [Bialgebra k H] [Coalgebra.IsCocomm k H]
     (x : H) (hx : Bialgebra.IsPrimitiveElem k x) (C V : Submodule k H)
     (hCV : C ≤ V) (hC : IsSubcoalgebra C) (hV : IsSubcoalgebra V) :
