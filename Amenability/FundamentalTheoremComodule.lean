@@ -5,6 +5,7 @@ Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 import Amenability.Comodule
 import Amenability.TensorIndependentDecomposition
+import Amenability.TensorContraction
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
@@ -22,18 +23,6 @@ variable {k : Type u} {C : Type v} {M : Type w}
 variable [Field k]
 variable [AddCommGroup C] [Module k C] [Coalgebra k C]
 variable [AddCommGroup M] [Module k M] [RightComodule k C M]
-
-/-- Contract the right tensor factor against a linear functional. -/
-noncomputable def TensorProduct.rightContract (f : C →ₗ[k] k) :
-    C ⊗[k] C →ₗ[k] C :=
-  (TensorProduct.rid k C).toLinearMap ∘ₗ f.lTensor C
-
-omit [Coalgebra k C] [RightComodule k C M] in
-@[simp]
-theorem TensorProduct.rightContract_tmul
-    (f : C →ₗ[k] k) (c d : C) :
-    TensorProduct.rightContract f (c ⊗ₜ[k] d) = f d • c := by
-  rfl
 
 omit [Coalgebra k C] [RightComodule k C M] in
 @[simp]

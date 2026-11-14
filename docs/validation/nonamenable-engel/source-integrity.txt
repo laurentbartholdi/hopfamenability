@@ -1,0 +1,13 @@
+Amenability/GradedHilbertMass.lean: header OK; no proof placeholders, local axioms, unsafe declarations, or native_decide
+Amenability/ProductMeasureCorrelation.lean: header OK; no proof placeholders, local axioms, unsafe declarations, or native_decide
+Amenability/PBWLeadingExponents.lean: header OK; no proof placeholders, local axioms, unsafe declarations, or native_decide
+Amenability/PBWCoalgebraContraction.lean: header OK; no proof placeholders, local axioms, unsafe declarations, or native_decide
+Amenability/PBWInitialSubcoalgebra.lean: header OK; no proof placeholders, local axioms, unsafe declarations, or native_decide
+Amenability/PolynomialLeadingDerivative.lean: header OK; no proof placeholders, local axioms, unsafe declarations, or native_decide
+Amenability/FreeLieEngel.lean: header OK; no proof placeholders, local axioms, unsafe declarations, or native_decide
+Amenability/LieDerivationLocalNilpotence.lean: header OK; no proof placeholders, local axioms, unsafe declarations, or native_decide
+Amenability/NonamenableEngel.lean: header OK; no proof placeholders, local axioms, unsafe declarations, or native_decide
+Amenability/NonamenableEngel/Main.lean: header OK; no proof placeholders, local axioms, unsafe declarations, or native_decide
+Amenability/NonamenableEngel/RelatorBudget.lean: header OK; no proof placeholders, local axioms, unsafe declarations, or native_decide
+Amenability/Tests/NonamenableEngelFoundations.lean: header OK; no proof placeholders, local axioms, unsafe declarations, or native_decide
+Amenability/Tests/NonamenableEngelAxiomAudit.lean: header OK; no proof placeholders, local axioms, unsafe declarations, or native_decide

@@ -1,5 +1,21 @@
 # Coalgebraic rounding theorem — Lean handoff
 
+## Nonamenable Engel construction (2026-11-14)
+
+The separate manuscript `nonamenable-lie-algebra-en.pdf` is being formalized
+under `Amenability.NonamenableEngel.Main`. It is incomplete: that module
+currently exports verified foundations, not a `ConstructedLie` or the final
+Engel/expansion/nonamenability endpoints. The preliminary free-Lie-algebra
+stand-in and its four unproved declarations have been removed.
+
+New structural modules provide extended-nonnegative Hilbert mass, convergent
+product-geometric correlation, a PBW multiplicity basis, the exact PBW
+coalgebra contraction formula, and downward closure of leading exponents.
+Separate modules prove the numerical relator budget and generic Lie
+derivation/free-pair lemmas. No new project assumptions have been introduced.
+See `docs/NONAMENABLE_ENGEL.md` for the precise proved/missing boundary and
+the next proof obligations. The existing Theorems A–J are unchanged by this work.
+
 ## Current public architecture
 
 `HopfAmenability.lean` is now the common specialization layer for amenable

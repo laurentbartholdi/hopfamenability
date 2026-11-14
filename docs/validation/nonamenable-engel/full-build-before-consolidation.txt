@@ -1,0 +1,20 @@
+✖ [8874/8934] Building Amenability.CoefficientCoalgebra (889ms)
+trace: .> LEAN_PATH=/Users/laurent/src/lean/hopfamenability/.lake/packages/Cli/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/batteries/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/Qq/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/aesop/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/importGraph/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/plausible/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/mathlib/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/build/lib/lean /Users/laurent/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean /Users/laurent/src/lean/hopfamenability/Amenability/CoefficientCoalgebra.lean -o /Users/laurent/src/lean/hopfamenability/.lake/build/lib/lean/Amenability/CoefficientCoalgebra.olean -i /Users/laurent/src/lean/hopfamenability/.lake/build/lib/lean/Amenability/CoefficientCoalgebra.ilean -c /Users/laurent/src/lean/hopfamenability/.lake/build/ir/Amenability/CoefficientCoalgebra.c --setup /Users/laurent/src/lean/hopfamenability/.lake/build/ir/Amenability/CoefficientCoalgebra.setup.json --json
+error: Amenability/CoefficientCoalgebra.lean:6:0: import Amenability.TensorContraction failed, environment already contains 'TensorProduct.rightContract' from Amenability.FundamentalTheoremComodule
+✔ [8876/8934] Built Amenability.NonamenableEngel (1.4s)
+✔ [8877/8934] Built Amenability.TensorRightComodule (2.9s)
+✔ [8878/8934] Built Amenability.SymmetricDifferential (6.1s)
+✔ [8879/8934] Built Amenability.CodimOneCoalgebraStep (7.4s)
+✔ [8880/8934] Built Amenability.TensorSemistability (4.8s)
+✔ [8881/8934] Built Amenability.CoalgebraBaseChange (5.9s)
+✔ [8882/8934] Built Amenability.HopfCodimOneActionTransfer (7.6s)
+✖ [8883/8934] Building Amenability.CocommutativeSplittingFlag (2.5s)
+trace: .> LEAN_PATH=/Users/laurent/src/lean/hopfamenability/.lake/packages/Cli/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/batteries/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/Qq/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/aesop/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/importGraph/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/plausible/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/packages/mathlib/.lake/build/lib/lean:/Users/laurent/src/lean/hopfamenability/.lake/build/lib/lean /Users/laurent/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean /Users/laurent/src/lean/hopfamenability/Amenability/CocommutativeSplittingFlag.lean -o /Users/laurent/src/lean/hopfamenability/.lake/build/lib/lean/Amenability/CocommutativeSplittingFlag.olean -i /Users/laurent/src/lean/hopfamenability/.lake/build/lib/lean/Amenability/CocommutativeSplittingFlag.ilean -c /Users/laurent/src/lean/hopfamenability/.lake/build/ir/Amenability/CocommutativeSplittingFlag.c --setup /Users/laurent/src/lean/hopfamenability/.lake/build/ir/Amenability/CocommutativeSplittingFlag.setup.json --json
+error: Amenability/CocommutativeSplittingFlag.lean:6:0: import Amenability.FundamentalTheoremComodule failed, environment already contains 'TensorProduct.rightContract' from Amenability.TensorContraction
+✔ [8884/8934] Built Amenability.FiniteSubcoalgebraBaseChange (4.7s)
+✔ [8885/8934] Built Amenability.HopfFlagActionTransfer (3.9s)
+✔ [8886/8934] Built Amenability.HopfModuleCoalgebraBaseChange (7.0s)
+Some required targets logged failures:
+- Amenability.CoefficientCoalgebra
+- Amenability.CocommutativeSplittingFlag
+error: build failed

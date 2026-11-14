@@ -46,6 +46,28 @@ theorem leftContract_mapIncl
   | add z w hz hw => simp [hz, hw]
   | tmul m x => rfl
 
+/-- Contract the right tensor factor against a linear functional. -/
+noncomputable def rightContract (f : X →ₗ[k] k) :
+    M ⊗[k] X →ₗ[k] M :=
+  (TensorProduct.rid k M).toLinearMap ∘ₗ f.lTensor M
+
+@[simp]
+theorem rightContract_tmul
+    (f : X →ₗ[k] k) (m : M) (x : X) :
+    TensorProduct.rightContract f (m ⊗ₜ[k] x) = f x • m := by
+  simp [rightContract]
+
+/-- Right contraction commutes with including a tensor square. -/
+theorem rightContract_mapIncl
+    (f : X →ₗ[k] k) (P : Submodule k M) (Q : Submodule k X)
+    (z : P ⊗[k] Q) :
+    rightContract f (TensorProduct.mapIncl P Q z) =
+      P.subtype (rightContract (f.comp Q.subtype) z) := by
+  induction z using TensorProduct.induction_on with
+  | zero => simp
+  | add z w hz hw => simp [hz, hw]
+  | tmul m x => simp
+
 end
 
 end TensorProduct
