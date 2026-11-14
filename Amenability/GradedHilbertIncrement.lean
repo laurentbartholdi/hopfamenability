@@ -29,6 +29,33 @@ omit [DirectSum.Decomposition G] in
 theorem realMass_bot : realMass G (⊥ : Submodule k V) = 0 := by
   simp only [realMass, componentMass_bot, ENNReal.toReal_zero]
 
+omit [∀ n, FiniteDimensional k (G n)] in
+theorem homogeneous_of_le {S : Submodule k V} {m : ℕ} (hS : S ≤ G m) :
+    S.IsHomogeneous G := by
+  intro n x hx
+  by_cases hnm : n = m
+  · subst n
+    rw [DirectSum.decompose_of_mem_same G (hS hx)]
+    exact hx
+  · rw [DirectSum.decompose_of_mem_ne G (hS hx) (Ne.symm hnm)]
+    exact S.zero_mem
+
+omit [∀ n, FiniteDimensional k (G n)] in
+theorem disjoint_of_le_components {S T : Submodule k V} {m n : ℕ}
+    (hS : S ≤ G m) (hT : T ≤ G n) (hmn : m ≠ n) : Disjoint S T := by
+  rw [disjoint_iff_inf_le]
+  intro x hx
+  exact (DirectSum.decompose_of_mem_same G (hT hx.2)).symm.trans
+    (DirectSum.decompose_of_mem_ne G (hS hx.1) hmn)
+
+omit [∀ n, FiniteDimensional k (G n)] in
+theorem realMass_of_le {S : Submodule k V} [FiniteDimensional k S] {m : ℕ}
+    (hS : S ≤ G m) : realMass G S = (1 / 2 : ℝ) ^ m * Module.finrank k S := by
+  unfold realMass
+  rw [componentMass_of_le G hS]
+  simp only [ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_inv,
+    ENNReal.toReal_ofNat, ENNReal.toReal_natCast, one_div]
+
 omit [DirectSum.Decomposition G] [∀ n, FiniteDimensional k (G n)] in
 theorem realMass_nonneg (S : Submodule k V) [FiniteDimensional k S] :
     0 ≤ realMass G S := ENNReal.toReal_nonneg
@@ -83,6 +110,29 @@ theorem realMass_sup_add_inf {S T : Submodule k V}
   simpa only [realMass, ENNReal.toReal_add (componentMass_ne_top G (S ⊔ T))
       (componentMass_ne_top G (S ⊓ T)),
     ENNReal.toReal_add (componentMass_ne_top G S) (componentMass_ne_top G T)] using h
+
+/-- The image of `Y` modulo `T` embeds in the increase of intersections
+with `F`, provided `Y ≤ F` and both `T,Y` lie in the upper space. -/
+theorem realMass_sup_sub_le_intersection_increment
+    (T Y F B : Submodule k V) [FiniteDimensional k T] [FiniteDimensional k Y]
+    [FiniteDimensional k F] [FiniteDimensional k B]
+    (hT : T.IsHomogeneous G) (hY : Y.IsHomogeneous G) (hF : F.IsHomogeneous G)
+    (hTB : T ≤ B) (hYB : Y ≤ B) (hYF : Y ≤ F) :
+    realMass G (T ⊔ Y) - realMass G T ≤
+      realMass G (F ⊓ B) - realMass G (F ⊓ T) := by
+  have hFT : (F ⊓ T).IsHomogeneous G := fun n _ hx => ⟨hF n hx.1, hT n hx.2⟩
+  have hmT := realMass_sup_add_inf G hT hY
+  have hmF := realMass_sup_add_inf G hFT hY
+  have hle : (F ⊓ T) ⊔ Y ≤ F ⊓ B :=
+    sup_le (le_inf inf_le_left (inf_le_right.trans hTB)) (le_inf hYF hYB)
+  have hmono := realMass_mono G hle
+  have heq : (F ⊓ T) ⊓ Y = T ⊓ Y := by
+    ext y
+    simp only [Submodule.mem_inf]
+    exact ⟨fun h => ⟨h.1.2, h.2⟩, fun h => ⟨⟨hYF h.2, h.1⟩, h.2⟩⟩
+  unfold realMass at hmT hmF hmono ⊢
+  rw [heq] at hmF
+  linarith
 
 variable (H : ℕ → Submodule k W) [DirectSum.Decomposition H]
 variable [∀ n, FiniteDimensional k (H n)]

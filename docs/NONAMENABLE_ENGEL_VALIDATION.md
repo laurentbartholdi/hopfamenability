@@ -145,7 +145,8 @@ excluded from this continuation's commit.
 
 ## Weighted maximizers and finite coarea continuation
 
-Starting HEAD was `23680e801211d55801e2c3c7d91676cd6eb16ad0`. Four further
+Starting HEAD was `23680e801211d55801e2c3c7d91676cd6eb16ad0`; the implementation
+commit is `73ee6f4d552467b9570d17b23b2c6ac6bc01c910`. Four further
 structural modules now prove finite weighted profiles, the unique largest
 weighted maximizer, semistability and parameter monotonicity, a constructed
 finite crossing-free partition, exact coarea, and comparison on a common
@@ -169,3 +170,31 @@ This continuation does not yet telescope the primitive comparison or connect
 the finite ambient gradings to the infinite-dimensional UEA. Those steps,
 the presentation/truncation argument, and all final construction endpoints
 remain outstanding.
+
+## Full generic weighted transfer continuation
+
+Starting HEAD was `73ee6f4d552467b9570d17b23b2c6ac6bc01c910`. The inherited
+grading and bounded-maximizer interfaces now allow the surrounding graded
+space to be infinite dimensional. The finite primitive comparison is
+telescoped, the density-filtration inclusion is proved using the constructed
+largest maximizer, and coarea proves
+`weighted_graded_subspace_expansion_of_subcoalgebras`. This theorem assumes
+expansion on actual finite homogeneous subcoalgebras in the source ambient
+space. It proves the full transfer of that expansion; the manuscript's
+presentation argument still has to discharge the subcoalgebra-expansion input.
+
+`homogeneous_expansion_of_weighted` also proves the precise `7/4` to `3/2`
+conversion on one homogeneous component. The foundation regressions state
+both theorem types fully. They do not assert the missing constructed algebra.
+
+The dedicated audit now contains 99 declarations, including all these new
+interfaces and the generic transfer theorem. Its raw output is in
+`validation/nonamenable-engel/transfer-axioms.txt`. All closures use only
+`propext`, `Classical.choice`, and `Quot.sound`.
+
+| Exact command | Exit | Evidence |
+| --- | --- | --- |
+| `lake build Amenability.Tests.NonamenableEngelFoundations Amenability.Tests.NonamenableEngelAxiomAudit` | 0 | `validation/nonamenable-engel/transfer-build.txt`; 8,806 jobs |
+| `lake build` | 0 | `validation/nonamenable-engel/transfer-full-build.txt`; 8,954 jobs |
+| `lake env lean Amenability/Tests/NonamenableEngelAxiomAudit.lean` | 0 | `validation/nonamenable-engel/transfer-axioms.txt`; all 99 closures |
+| `bash scripts/check_architecture.sh` | 0 | `validation/nonamenable-engel/transfer-architecture.txt`; no output |

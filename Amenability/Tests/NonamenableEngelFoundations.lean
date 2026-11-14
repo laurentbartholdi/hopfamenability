@@ -17,6 +17,34 @@ open scoped ENNReal
 
 namespace HopfAmenability.NonamenableEngel.Tests
 
+example {k H : Type*} [Field k] [Ring H] [Bialgebra k H]
+    (G : ℕ → Submodule k H) [DirectSum.Decomposition G]
+    [∀ j, FiniteDimensional k (G j)]
+    (xs : List H)
+    (hxs : ∀ x ∈ xs, GradedHilbert.RaisesDegree G G 1 (LinearMap.mulLeft k x))
+    (E : Submodule k H) [FiniteDimensional k E] (m : ℕ) (hE : E ≤ G m)
+    (hexpand : (7 / 4 : ℝ) * GradedHilbert.realMass G E ≤
+      GradedHilbert.realMass G (primitiveHull xs E)) :
+    3 * Module.finrank k E ≤ 2 * Module.finrank k (primitiveProducts xs E) :=
+  homogeneous_expansion_of_weighted G xs hxs E hE hexpand
+
+-- The weighted transfer theorem discharges all primitive kernels and coarea.
+example {k H : Type*} [Field k] [Ring H] [Bialgebra k H] [Coalgebra.IsCocomm k H]
+    (G : ℕ → Submodule k H) [DirectSum.Decomposition G]
+    [∀ j, FiniteDimensional k (G j)] (xs : List H)
+    (hxs : ∀ x ∈ xs, Bialgebra.IsPrimitiveElem k x)
+    (hxsdeg : ∀ x ∈ xs, GradedHilbert.RaisesDegree G G 1 (LinearMap.mulLeft k x))
+    (A B : Submodule k H) [FiniteDimensional k A] [FiniteDimensional k B]
+    (hA : A.IsHomogeneous G) (hB : B.IsHomogeneous G)
+    (hAB : primitiveHull xs A ≤ B) (hAcoal : IsSubcoalgebra A) (hBcoal : IsSubcoalgebra B)
+    (E : Submodule k H) [FiniteDimensional k E] (hEA : E ≤ A) (hE : E.IsHomogeneous G)
+    (hexpand : ∀ (C : Submodule k H) [FiniteDimensional k C],
+      C ≤ A → IsSubcoalgebra C → C.IsHomogeneous G →
+      (7 / 4 : ℝ) * GradedHilbert.realMass G C ≤ GradedHilbert.realMass G (primitiveHull xs C)) :
+    (7 / 4 : ℝ) * GradedHilbert.realMass G E ≤ GradedHilbert.realMass G (primitiveHull xs E) :=
+  weighted_graded_subspace_expansion_of_subcoalgebras G xs hxs hxsdeg A B hA hB hAB
+    E hEA hE hAcoal hBcoal (7 / 4) hexpand
+
 -- At parameter one the largest maximizer can be the whole nonzero space.
 example {k V : Type*} [Field k] [AddCommGroup V] [Module k V] [FiniteDimensional k V]
     (G : ℕ → Submodule k V) [DirectSum.Decomposition G]

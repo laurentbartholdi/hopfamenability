@@ -1,0 +1,203 @@
+⚠ [8902/8954] Replayed Amenability.TheoremH
+warning: Amenability/TheoremH.lean:307:8: declaration uses `sorry`
+✔ [8952/8954] Built Amenability.NonamenableEngel (2.7s)
+ℹ [8953/8954] Built Amenability (2.5s)
+info: Amenability.lean:36:0: HopfAmenability.exists_finiteSubcoalgebra_expansion_ratio_le.{u, v, w} {k : Type u} {H : Type v} {M : Type w} [Field k]
+  [Ring H] [HopfAlgebra k H] [AddCommGroup M] [Module k M] [Module H M] [IsScalarTower k H M] [Coalgebra.IsCocomm k H]
+  [Coalgebra k M] [HopfAmenability.IsHopfModuleCoalgebra k H M] (F : HopfAmenability.FiniteSubcoalgebra k H)
+  (E : Submodule k M) [FiniteDimensional k ↥E] (hE : E ≠ ⊥) :
+  ∃ C,
+    C.carrier ≠ ⊥ ∧
+      ↑(HopfAmenability.sfinrank k (HopfAmenability.actionExpansion F.carrier C.carrier)) /
+          ↑(Module.finrank k ↥C.carrier) ≤
+        ↑(HopfAmenability.sfinrank k (HopfAmenability.actionExpansion F.carrier E)) / ↑(Module.finrank k ↥E)
+info: Amenability.lean:37:0: HopfAmenability.isAmenableHopfModuleCoalgebra_iff_hasActionFolnerSubspaces.{u, v, w} {k : Type u} {H : Type v}
+  {M : Type w} [Field k] [Ring H] [HopfAlgebra k H] [AddCommGroup M] [Module k M] [Module H M] [IsScalarTower k H M]
+  [Coalgebra.IsCocomm k H] [Coalgebra k M] [HopfAmenability.IsHopfModuleCoalgebra k H M] :
+  HopfAmenability.IsAmenableHopfModuleCoalgebra ↔ HopfAmenability.HasActionFolnerSubspaces
+info: Amenability.lean:41:0: HopfAmenability.IsAmenableHopfModuleCoalgebra.of_surjective_coalgHom.{u, v, w, x} {k : Type u} {H : Type v} {M : Type w}
+  {Q : Type x} [Field k] [Ring H] [HopfAlgebra k H] [AddCommGroup M] [Module k M] [Module H M] [IsScalarTower k H M]
+  [AddCommGroup Q] [Module k Q] [Module H Q] [IsScalarTower k H Q] [Coalgebra k M] [Coalgebra k Q]
+  [HopfAmenability.IsHopfModuleCoalgebra k H M] [Coalgebra.IsCocomm k H] [HopfAmenability.IsHopfModuleCoalgebra k H Q]
+  (q : M →ₗc[k] Q) (hq : HopfAmenability.IsHopfModuleMap q.toLinearMap) (_hqsurj : Function.Surjective ⇑q)
+  (hM : HopfAmenability.IsAmenableHopfModuleCoalgebra) : HopfAmenability.IsAmenableHopfModuleCoalgebra
+info: Amenability.lean:45:0: HopfAmenability.isAmenableHopfAlgebra_iff_all_nonzero_moduleCoalgebras.{u, v} {k : Type u} {H : Type v} [Field k]
+  [Ring H] [HopfAlgebra k H] [Coalgebra.IsCocomm k H] :
+  HopfAmenability.IsAmenableHopfAlgebra ↔
+    ∀ (N : Type v) [inst : AddCommGroup N] [inst_1 : Module k N] [inst_2 : Module H N] [inst_3 : IsScalarTower k H N]
+      [inst_4 : Coalgebra k N] [HopfAmenability.IsHopfModuleCoalgebra k H N] [Nontrivial N],
+      HopfAmenability.IsAmenableHopfModuleCoalgebra
+info: Amenability.lean:50:0: HopfAmenability.IsAlgebraicallyAmenableModule.tensorFactor.{u, v, w, x, u_1} {k : Type u} {H : Type v} {M : Type w}
+  {Q : Type x} [Field k] [Ring H] [HopfAlgebra k H] [AddCommGroup M] [Module k M] [Module H M] [IsScalarTower k H M]
+  [AddCommGroup Q] [Module k Q] [Module H Q] [IsScalarTower k H Q] [Coalgebra.IsCocomm k H] {N : Type u_1}
+  [AddCommGroup N] [Module k N] [Module H N] [IsScalarTower k H N] (hN : HopfAmenability.IsAlgebraicallyAmenableModule)
+  (ρ : N →ₗ[k] TensorProduct k M Q) (hρinj : Function.Injective ⇑ρ)
+  (hρ : ∀ (a : H) (n : N), ρ (a • n) = (HopfAmenability.diagonalHopfActionBy a) (ρ n)) :
+  HopfAmenability.IsAlgebraicallyAmenableModule
+info: Amenability.lean:51:0: HopfAmenability.isAlgebraicallyAmenableModule_of_isAmenableHopfAlgebra.{u, v, w} {k : Type u} {H : Type v} {M : Type w}
+  [Field k] [Ring H] [HopfAlgebra k H] [Coalgebra.IsCocomm k H] [AddCommGroup M] [Module k M] [Module H M]
+  [IsScalarTower k H M] [Nontrivial M] (hH : HopfAmenability.IsAmenableHopfAlgebra) :
+  HopfAmenability.IsAlgebraicallyAmenableModule
+info: Amenability.lean:52:0: HopfAmenability.isAmenableHopfAlgebra_iff_all_nonzero_modules.{u, v} {k : Type u} {H : Type v} [Field k] [Ring H]
+  [HopfAlgebra k H] [Coalgebra.IsCocomm k H] :
+  HopfAmenability.IsAmenableHopfAlgebra ↔
+    ∀ (N : Type v) [inst : AddCommGroup N] [inst_1 : Module k N] [inst_2 : Module H N] [inst_3 : IsScalarTower k H N]
+      [Nontrivial N], HopfAmenability.IsAlgebraicallyAmenableModule
+info: Amenability.lean:57:0: HopfAmenability.IsExtensivelyAmenableModule.{u, v, w} {k : Type u} {A : Type v} {M : Type w} [Field k] [Ring A]
+  [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M] : Prop
+info: Amenability.lean:58:0: HopfAmenability.isExtensivelyAmenable_of_locallyFinite.{u, v, w} {k : Type u} {A : Type v} {M : Type w} [Field k]
+  [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
+  (hM : HopfAmenability.IsLocallyFiniteModule) : HopfAmenability.IsExtensivelyAmenableModule
+info: Amenability.lean:59:0: HopfAmenability.isExtensivelyAmenable_of_finiteDimensional.{u, v, w} {k : Type u} {A : Type v} {M : Type w} [Field k]
+  [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
+  [FiniteDimensional k M] : HopfAmenability.IsExtensivelyAmenableModule
+info: Amenability.lean:60:0: HopfAmenability.isExtensivelyAmenableModule_of_subsingleton.{u, v, w} {k : Type u} {A : Type v} {M : Type w} [Field k]
+  [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
+  [Subsingleton M] : HopfAmenability.IsExtensivelyAmenableModule
+info: Amenability.lean:64:0: HopfAmenability.IsExtensivelyAmenableModule.isAmenable.{u, v, w} {k : Type u} {A : Type v} {M : Type w} [Field k]
+  [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
+  [Nontrivial M] (hM : HopfAmenability.IsExtensivelyAmenableModule) : HopfAmenability.IsAlgebraicallyAmenableModule
+info: Amenability.lean:68:0: HopfAmenability.isExtensivelyAmenable_of_amenableHopfAlgebra.{u, v, w} {k : Type u} {A : Type v} {M : Type w} [Field k]
+  [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
+  (hA : HopfAmenability.IsAmenableHopfAlgebra) : HopfAmenability.IsExtensivelyAmenableModule
+info: Amenability.lean:69:0: HopfAmenability.isExtensivelyAmenable_regular_of_amenableHopfAlgebra.{u, v} {k : Type u} {A : Type v} [Field k] [Ring A]
+  [HopfAlgebra k A] [Coalgebra.IsCocomm k A] (hA : HopfAmenability.IsAmenableHopfAlgebra) :
+  HopfAmenability.IsExtensivelyAmenableModule
+info: Amenability.lean:73:0: HopfAmenability.IsExtensivelyAmenableModule.of_surjective.{u, v, w, x} {k : Type u} {A : Type v} {M : Type w}
+  {N : Type x} [Field k] [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [AddCommGroup M] [Module k M] [Module A M]
+  [IsScalarTower k A M] [AddCommGroup N] [Module k N] [Module A N] [IsScalarTower k A N]
+  (hM : HopfAmenability.IsExtensivelyAmenableModule) (f : M →ₗ[k] N) (hf : ∀ (a : A) (m : M), f (a • m) = a • f m)
+  (hsurj : Function.Surjective ⇑f) : HopfAmenability.IsExtensivelyAmenableModule
+info: Amenability.lean:74:0: HopfAmenability.IsExtensivelyAmenableModule.quotient.{u, v, w} {k : Type u} {A : Type v} {M : Type w} [Field k] [Ring A]
+  [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
+  (hM : HopfAmenability.IsExtensivelyAmenableModule) (V : Submodule A M) : HopfAmenability.IsExtensivelyAmenableModule
+info: Amenability.lean:75:0: HopfAmenability.isExtensivelyAmenableModule_iff_of_equiv.{u, v, w, x} {k : Type u} {A : Type v} {M : Type w}
+  {N : Type x} [Field k] [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [AddCommGroup M] [Module k M] [Module A M]
+  [IsScalarTower k A M] [AddCommGroup N] [Module k N] [Module A N] [IsScalarTower k A N] (e : M ≃ₗ[k] N)
+  (he : ∀ (a : A) (m : M), e (a • m) = a • e m) :
+  HopfAmenability.IsExtensivelyAmenableModule ↔ HopfAmenability.IsExtensivelyAmenableModule
+info: Amenability.lean:80:0: HopfAmenability.NormalBasisModule.isAlgebraicallyAmenableModule.{u_1, u_2, u_3, u_4, u_5, u_6} {k : Type u_1}
+  {K : Type u_2} {B : Type u_3} {Q : Type u_4} {V : Type u_5} {U : Type u_6} [Field k] [Ring K] [HopfAlgebra k K]
+  [Ring B] [HopfAlgebra k B] [AddCommGroup Q] [Module k Q] [Coalgebra k Q] [Module B Q] [IsScalarTower k B Q]
+  [AddCommGroup V] [Module k V] [Module K V] [IsScalarTower k K V] [AddCommGroup U] [Module k U] [Module B U]
+  [IsScalarTower k B U] [Coalgebra.IsCocomm k B] [HopfAmenability.IsHopfModuleCoalgebra k B Q]
+  {e : HopfAmenability.CoalgebraNormalBasis k K B Q} (d : HopfAmenability.NormalBasisModule e V U)
+  (hQ : HopfAmenability.IsAlgebraicallyAmenableModule) (hV : HopfAmenability.IsAlgebraicallyAmenableModule) :
+  HopfAmenability.IsAlgebraicallyAmenableModule
+info: Amenability.lean:81:0: HopfAmenability.isExtensivelyAmenable_of_shortExact.{u_1, u_2, u_3, u_4, u_5} {k : Type u_1} {A : Type u_2}
+  {M : Type u_3} {N : Type u_4} {P : Type u_5} [Field k] [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A]
+  [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M] [AddCommGroup N] [Module k N] [Module A N]
+  [IsScalarTower k A N] [AddCommGroup P] [Module k P] [Module A P] [IsScalarTower k A P] (i : M →ₗ[k] N) (p : N →ₗ[k] P)
+  (hiA : ∀ (a : A) (m : M), i (a • m) = a • i m) (hpA : ∀ (a : A) (n : N), p (a • n) = a • p n)
+  (hi : Function.Injective ⇑i) (hp : Function.Surjective ⇑p) (hexact : i.range = p.ker)
+  (hM : HopfAmenability.IsExtensivelyAmenableModule) (hP : HopfAmenability.IsExtensivelyAmenableModule) :
+  HopfAmenability.IsExtensivelyAmenableModule
+info: Amenability.lean:86:0: HopfAmenability.isExtensivelyAmenable_exact_iff.{u_1, u_2, u_3, u_4, u_5} {k : Type u_1} {A : Type u_2} {M : Type u_3}
+  {N : Type u_4} {P : Type u_5} [Field k] [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [AddCommGroup M]
+  [Module k M] [Module A M] [IsScalarTower k A M] [AddCommGroup N] [Module k N] [Module A N] [IsScalarTower k A N]
+  [AddCommGroup P] [Module k P] [Module A P] [IsScalarTower k A P] (i : M →ₗ[k] N) (p : N →ₗ[k] P)
+  (hiA : ∀ (a : A) (m : M), i (a • m) = a • i m) (hpA : ∀ (a : A) (n : N), p (a • n) = a • p n)
+  (hi : Function.Injective ⇑i) (hp : Function.Surjective ⇑p) (hexact : i.range = p.ker) :
+  HopfAmenability.IsExtensivelyAmenableModule ↔
+    HopfAmenability.IsExtensivelyAmenableModule ∧ HopfAmenability.IsExtensivelyAmenableModule
+info: Amenability.lean:87:0: HopfAmenability.IsExtensivelyAmenableModule.submodule.{u_1, u_2, u_3} {k : Type u_1} {A : Type u_2} {M : Type u_3}
+  [Field k] [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [AddCommGroup M] [Module k M] [Module A M]
+  [IsScalarTower k A M] (hM : HopfAmenability.IsExtensivelyAmenableModule) (V : Submodule A M) :
+  HopfAmenability.IsExtensivelyAmenableModule
+info: Amenability.lean:88:0: HopfAmenability.IsExtensivelyAmenableModule.of_injective.{u_1, u_2, u_3, u_4} {k : Type u_1} {A : Type u_2}
+  {M : Type u_3} {N : Type u_4} [Field k] [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [AddCommGroup M]
+  [Module k M] [Module A M] [IsScalarTower k A M] [AddCommGroup N] [Module k N] [Module A N] [IsScalarTower k A N]
+  (hN : HopfAmenability.IsExtensivelyAmenableModule) (f : M →ₗ[k] N) (hf : ∀ (a : A) (m : M), f (a • m) = a • f m)
+  (hinj : Function.Injective ⇑f) : HopfAmenability.IsExtensivelyAmenableModule
+info: Amenability.lean:89:0: HopfAmenability.isExtensivelyAmenable_prod_iff.{u_1, u_2, u_3, u_4} {k : Type u_1} {A : Type u_2} {M : Type u_3}
+  {N : Type u_4} [Field k] [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [AddCommGroup M] [Module k M]
+  [Module A M] [IsScalarTower k A M] [AddCommGroup N] [Module k N] [Module A N] [IsScalarTower k A N] :
+  HopfAmenability.IsExtensivelyAmenableModule ↔
+    HopfAmenability.IsExtensivelyAmenableModule ∧ HopfAmenability.IsExtensivelyAmenableModule
+info: Amenability.lean:93:0: HopfAmenability.isAmenableHopfAlgebra_of_hopfSubalgebra.{u, x, y} {k : Type u} [Field k] {H : Type x} {K : Type y}
+  [Ring H] [HopfAlgebra k H] [Coalgebra.IsCocomm k H] [Ring K] [HopfAlgebra k K] [Coalgebra.IsCocomm k K]
+  (i : HopfAmenability.HopfSubalgebraEmbedding K) (hH : HopfAmenability.IsAmenableHopfAlgebra) :
+  HopfAmenability.IsAmenableHopfAlgebra
+info: Amenability.lean:97:0: HopfAmenability.isAmenableHopfAlgebra_cleftExtension_of_components.{u, v, w, x} {k : Type u} {A : Type v} {B : Type w}
+  {C : Type x} [Field k] [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [Ring B] [HopfAlgebra k B]
+  [Coalgebra.IsCocomm k B] [Ring C] [HopfAlgebra k C] [Coalgebra.IsCocomm k C]
+  (e : HopfAmenability.CleftExactSequence A B C) (hA : HopfAmenability.IsAmenableHopfAlgebra)
+  (hC : HopfAmenability.IsAmenableHopfAlgebra) : HopfAmenability.IsAmenableHopfAlgebra
+info: Amenability.lean:98:0: HopfAmenability.isAmenableHopfAlgebra_cleftExtension_iff.{u, v, w, x} {k : Type u} {A : Type v} {B : Type w}
+  {C : Type x} [Field k] [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A] [Ring B] [HopfAlgebra k B]
+  [Coalgebra.IsCocomm k B] [Ring C] [HopfAlgebra k C] [Coalgebra.IsCocomm k C]
+  (e : HopfAmenability.CleftExactSequence A B C) :
+  HopfAmenability.IsAmenableHopfAlgebra ↔ HopfAmenability.IsAmenableHopfAlgebra ∧ HopfAmenability.IsAmenableHopfAlgebra
+info: Amenability.lean:103:0: HopfAmenability.hasActionFolnerSubspaces_of_quotient_permutationModule.{u, v, w, u_1} {k : Type u} {G : Type v}
+  {V : Type w} [Field k] [Group G] {X : Type u_1} [MulAction G X] [AddCommGroup V] [Module k V]
+  [Module (MonoidAlgebra k G) V] [IsScalarTower k (MonoidAlgebra k G) V] (q : MonoidAlgebra k X →ₗ[k] V)
+  (_hqsurj : Function.Surjective ⇑q)
+  (hq :
+    ∀ (g : G) (x : X),
+      q (HopfAmenability.pointBasis (g • x)) = MonoidAlgebra.single g 1 • q (HopfAmenability.pointBasis x))
+  (x : X) (hqx : q (HopfAmenability.pointBasis x) ≠ 0) (hx : HopfAmenability.IsAmenableOrbit x) :
+  HopfAmenability.HasActionFolnerSubspaces
+info: Amenability.lean:104:0: HopfAmenability.hasActionFolnerSubspaces_of_isAmenableGroup.{u, v, w} {k : Type u} {G : Type v} {V : Type w} [Field k]
+  [Group G] [AddCommGroup V] [Module k V] [Module (MonoidAlgebra k G) V] [IsScalarTower k (MonoidAlgebra k G) V]
+  (hG : HopfAmenability.IsAmenableGroup) (hV : Nontrivial V) : HopfAmenability.HasActionFolnerSubspaces
+info: Amenability.lean:109:0: HopfAmenability.isAmenableLieAlgebra_iff_algebraicallyAmenable.{u, v} {k : Type u} {L : Type v} [Field k] [LieRing L]
+  [LieAlgebra k L] : HopfAmenability.IsAmenableLieAlgebra ↔ HopfAmenability.IsAlgebraicallyAmenableLieAlgebra
+info: Amenability.lean:110:0: HopfAmenability.isAmenableLieAlgebra_iff_isAmenableHopfAlgebra.{u, v} {k : Type u} {L : Type v} [Field k] [LieRing L]
+  [LieAlgebra k L] : HopfAmenability.IsAmenableLieAlgebra ↔ HopfAmenability.IsAmenableHopfAlgebra
+info: Amenability.lean:111:0: HopfAmenability.isAmenableLieAlgebra_of_locallySubexponentialGrowth.{u, v} {k : Type u} [Field k] {L : Type v}
+  [LieRing L] [LieAlgebra k L] (hL : HopfAmenability.HasLocallySubexponentialGrowth k L) :
+  HopfAmenability.IsAmenableLieAlgebra
+info: Amenability.lean:112:0: HopfAmenability.isAmenableLieAlgebra_of_isLieAbelian.{u, v} {k : Type u} [Field k] {L : Type v} [LieRing L]
+  [LieAlgebra k L] (hL : IsLieAbelian L) : HopfAmenability.IsAmenableLieAlgebra
+info: Amenability.lean:113:0: HopfAmenability.isAmenableLieAlgebra_of_injective.{u, v, w} {k : Type u} {L : Type v} [Field k] [LieRing L]
+  [LieAlgebra k L] {Q : Type w} [LieRing Q] [LieAlgebra k Q] (f : L →ₗ⁅k⁆ Q) (hf : Function.Injective ⇑f)
+  (hQ : HopfAmenability.IsAmenableLieAlgebra) : HopfAmenability.IsAmenableLieAlgebra
+info: Amenability.lean:114:0: HopfAmenability.isAmenableLieAlgebra_quotient.{u, v, w} {k : Type u} {L : Type v} [Field k] [LieRing L] [LieAlgebra k L]
+  {Q : Type w} [LieRing Q] [LieAlgebra k Q] (f : L →ₗ⁅k⁆ Q) (hf : Function.Surjective ⇑f)
+  (hL : HopfAmenability.IsAmenableLieAlgebra) : HopfAmenability.IsAmenableLieAlgebra
+info: Amenability.lean:115:0: HopfAmenability.isAmenableLieAlgebra_extension_iff.{u, v} {k : Type u} {L : Type v} [Field k] [LieRing L]
+  [LieAlgebra k L] (I : LieIdeal k L) :
+  HopfAmenability.IsAmenableLieAlgebra ↔ HopfAmenability.IsAmenableLieAlgebra ∧ HopfAmenability.IsAmenableLieAlgebra
+info: Amenability.lean:116:0: HopfAmenability.isAmenableLieAlgebra_directedUnion.{u, v, w} {k : Type u} {L : Type v} [Field k] [LieRing L]
+  [LieAlgebra k L] {ι : Type w} [Nonempty ι] (S : ι → LieSubalgebra k L) (hdir : Directed (fun x1 x2 ↦ x1 ≤ x2) S)
+  (hsup : iSup S = ⊤) (hS : ∀ (i : ι), HopfAmenability.IsAmenableLieAlgebra) : HopfAmenability.IsAmenableLieAlgebra
+info: Amenability.lean:120:0: HopfAmenability.isSubexponential_lieGrowth_iff_ueaGrowth.{u, v} (k : Type u) [Field k] {L : Type v} [LieRing L]
+  [LieAlgebra k L] (F : Submodule k L) [FiniteDimensional k ↥F] (hspan : LieSubalgebra.lieSpan k L ↑F = ⊤) :
+  (HopfAmenability.IsSubexponentialSequence fun n ↦ HopfAmenability.sfinrank k (HopfAmenability.lieGrowthBall k F n)) ↔
+    HopfAmenability.IsSubexponentialAlgebraGrowthWith k (HopfAmenability.ueaGeneratorSubspace F)
+info: Amenability.lean:121:0: HopfAmenability.hasSubexponentialLieGrowth_iff_uea.{u, v} (k : Type u) [Field k] {L : Type v} [LieRing L]
+  [LieAlgebra k L] (hfg : HopfAmenability.IsFinitelyGeneratedLieAlgebra L) :
+  HopfAmenability.HasSubexponentialLieGrowth k L ↔ HopfAmenability.HasLocallySubexponentialAlgebraGrowth k
+info: Amenability.lean:125:0: HopfAmenability.IsElementaryLieObject.isSubexponentiallyAmenable.{u} (k : Type u) [Field k]
+  {A : HopfAmenability.LieAlgebraObject k} (hA : HopfAmenability.IsElementaryLieObject A) :
+  HopfAmenability.IsSubexponentiallyAmenableLieObject k A
+info: Amenability.lean:126:0: HopfAmenability.IsSubexponentiallyAmenableLieObject.isAmenable.{u, u_1} (k : Type u) [Field k]
+  {A : HopfAmenability.LieAlgebraObject k} (hA : HopfAmenability.IsSubexponentiallyAmenableLieObject k A) :
+  HopfAmenability.IsAmenableLieAlgebra
+info: Amenability.lean:127:0: HopfAmenability.elementaryLieAlgebras_ne_subexponentiallyAmenableLieAlgebras_general.{u} (k : Type u) [Field k] :
+  ∃ L, HopfAmenability.IsSubexponentiallyAmenableLieObject k L ∧ ¬HopfAmenability.IsElementaryLieObject L
+info: Amenability.lean:132:0: HopfAmenability.exists_amenable_exponentialGrowth_locallyFiniteByOne.{u} (k : Type u) [Field k] :
+  Nonempty (HopfAmenability.ExponentialLocallyFiniteByOneExample k)
+info: Amenability.lean:136:0: HopfAmenability.isAmenable_associatedGraded.{u, v} {k : Type u} {H M : Type v} [Field k] [Ring H] [HopfAlgebra k H]
+  [Coalgebra.IsCocomm k H] [AddCommGroup M] [Module k M] [Module H M] [IsScalarTower k H M] [Coalgebra k M]
+  [HopfAmenability.IsHopfModuleCoalgebra k H M] (hM : HopfAmenability.IsAmenableHopfModuleCoalgebra) :
+  HopfAmenability.IsAmenableHopfModuleCoalgebra
+info: Amenability.lean:137:0: HopfAmenability.IsAmenableHopfModuleCoalgebra.associatedGraded.{u, v} {k : Type u} {H M : Type v} [Field k] [Ring H]
+  [HopfAlgebra k H] [Coalgebra.IsCocomm k H] [AddCommGroup M] [Module k M] [Module H M] [IsScalarTower k H M]
+  [Coalgebra k M] [HopfAmenability.IsHopfModuleCoalgebra k H M] (hM : HopfAmenability.IsAmenableHopfModuleCoalgebra) :
+  HopfAmenability.IsAmenableHopfModuleCoalgebra
+info: Amenability.lean:143:0: HopfAmenability.isAmenableGroup_iff_groupAlgebra.{u, v} {k : Type u} {G : Type v} [Field k] [Group G] :
+  HopfAmenability.IsAmenableGroup ↔ HopfAmenability.IsAmenableHopfAlgebra
+info: Amenability.lean:144:0: HopfAmenability.isAmenableGroup_subgroup.{u, v} {G : Type v} [Group G] (k : Type u) [Field k] (K : Subgroup G)
+  (hG : HopfAmenability.IsAmenableGroup) : HopfAmenability.IsAmenableGroup
+info: Amenability.lean:145:0: HopfAmenability.isAmenableGroup_normalExtension_iff.{u, v} {G : Type v} [Group G] (N : Subgroup G) [N.Normal]
+  (k : Type u) [Field k] :
+  HopfAmenability.IsAmenableGroup ↔ HopfAmenability.IsAmenableGroup ∧ HopfAmenability.IsAmenableGroup
+info: Amenability.lean:146:0: HopfAmenability.groupAlgebra_projection_ker.{u, v} {k : Type u} {G : Type v} [Field k] [Group G] (N : Subgroup G)
+  [N.Normal] :
+  RingHom.ker (MonoidAlgebra.mapDomainRingHom k (QuotientGroup.mk' N)) =
+    HopfAmenability.normalSubgroupAugmentationIdeal N
+info: Amenability.lean:147:0: HopfAmenability.groupAlgebraQuotientEquiv.{u, v} {k : Type u} {G : Type v} [Field k] [Group G] (N : Subgroup G)
+  [N.Normal] :
+  MonoidAlgebra k G ⧸ RingHom.ker (MonoidAlgebra.mapDomainRingHom k (QuotientGroup.mk' N)) ≃+* MonoidAlgebra k (G ⧸ N)
+Build completed successfully (8954 jobs).

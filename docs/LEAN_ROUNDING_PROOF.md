@@ -23,8 +23,14 @@ vector-space quotient. `WeightedPrimitiveTransfer.lean` proves the single
 degree-one weighted comparison step. `GradedHilbertFiniteProfiles.lean`,
 `WeightedDensity.lean`, and `WeightedDensityCoarea.lean` now construct
 largest weighted maximizers and prove finite coarea, including common
-partitions and endpoint ties. Full transfer still needs the primitive
-steps telescoped and the finite ambient gradings connected to the UEA.
+partitions and endpoint ties. `GradingSubspace.lean` and
+`BoundedWeightedDensity.lean` connect these finite constructions to an
+infinite-dimensional ambient graded space. `PrimitiveTransferFiltration.lean`
+telescopes the primitive steps, and `WeightedPrimitiveExpansion.lean` proves
+the generic weighted transfer theorem from actual subcoalgebra expansion.
+`GradedExpansion.lean` converts its `7/4` factor to the ordinary `3/2` bound
+in one homogeneous degree. The explicit presentation/truncation argument
+still has to supply the subcoalgebra expansion and the constructed grading.
 Separate modules prove the numerical relator budget and generic Lie
 derivation/free-pair lemmas. No new project assumptions have been introduced.
 See `docs/NONAMENABLE_ENGEL.md` for the precise proved/missing boundary and

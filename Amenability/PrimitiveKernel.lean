@@ -118,6 +118,43 @@ theorem primitiveKernel_isSubcoalgebra [Coalgebra.IsCocomm k H]
       | tmul u v => rfl
     _ = _ := by rw [hz, Coalgebra.comm_comul]
 
+/-- Adjoining `xC` to a subcoalgebra containing `C` again gives a
+subcoalgebra when `x` is primitive. No cocommutativity is needed here. -/
+theorem IsSubcoalgebra.sup_mulLeft_of_primitive
+    (x : H) (hx : Bialgebra.IsPrimitiveElem k x) (C V : Submodule k H)
+    (hC : IsSubcoalgebra C) (hV : IsSubcoalgebra V) (hCV : C ≤ V) :
+    IsSubcoalgebra (V ⊔ C.map (LinearMap.mulLeft k x)) := by
+  let S := V ⊔ C.map (LinearMap.mulLeft k x)
+  let i : C →ₗ[k] S := C.subtype.codRestrict S (fun c => Submodule.mem_sup_left (hCV c.2))
+  let a : C →ₗ[k] S := ((LinearMap.mulLeft k x).comp C.subtype).codRestrict S
+    (fun c => Submodule.mem_sup_right ⟨c, c.2, rfl⟩)
+  have hformula (z : C ⊗[k] C) :
+      TensorProduct.mapIncl S S (TensorProduct.map i a z + TensorProduct.map a i z) =
+        (1 ⊗ₜ[k] x + x ⊗ₜ[k] 1) * TensorProduct.mapIncl C C z := by
+    induction z using TensorProduct.induction_on with
+    | zero => simp
+    | add u v hu hv =>
+        simp only [map_add, mul_add]
+        rw [← hu, ← hv]
+        simp only [map_add]
+        abel
+    | tmul u v =>
+        simp only [TensorProduct.map_tmul, TensorProduct.mapIncl, map_add,
+          add_mul, Algebra.TensorProduct.tmul_mul_tmul, one_mul]
+        rfl
+  let Q : Submodule k H := (LinearMap.range (TensorProduct.mapIncl S S)).comap
+    (Coalgebra.comul (R := k))
+  have hVQ : V ≤ Q := by
+    intro v hv
+    exact TensorProduct.range_mapIncl_mono le_sup_left le_sup_left (hV hv)
+  have hCQ : C.map (LinearMap.mulLeft k x) ≤ Q := by
+    rintro _ ⟨c, hc, rfl⟩
+    obtain ⟨z, hz⟩ := hC hc
+    refine ⟨TensorProduct.map i a z + TensorProduct.map a i z, ?_⟩
+    change TensorProduct.mapIncl S S _ = Coalgebra.comul (R := k) (x * c)
+    rw [hformula, Bialgebra.comul_mul, hx.comul_eq_tmul_add_tmul, hz]
+  exact fun _ hy => (sup_le hVQ hCQ) hy
+
 end
 
 end HopfAmenability

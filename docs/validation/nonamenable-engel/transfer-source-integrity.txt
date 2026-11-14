@@ -1,0 +1,8 @@
+Amenability/GradingSubspace.lean: required header; no proof shortcuts; 117 lines
+Amenability/BoundedWeightedDensity.lean: required header; no proof shortcuts; 237 lines
+Amenability/PrimitiveTransferFiltration.lean: required header; no proof shortcuts; 129 lines
+Amenability/WeightedPrimitiveExpansion.lean: required header; no proof shortcuts; 115 lines
+Amenability/GradedExpansion.lean: required header; no proof shortcuts; 82 lines
+Amenability/GradedHilbertIncrement.lean: required header; no proof shortcuts; 222 lines
+Amenability/PrimitiveKernel.lean: required header; no proof shortcuts; 160 lines
+99 audited declarations: standard kernel foundations only

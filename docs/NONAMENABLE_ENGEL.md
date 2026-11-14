@@ -40,9 +40,12 @@ axiom, field, instance, definition, or hypothesis of a named final endpoint.
 | Lemma 3.1, full estimate | `weighted_pbw_rightIdeal_subcoalgebra_density`, `weighted_pbw_submodule_subcoalgebra_density` | The complete estimate for arbitrary finite-rank right submodules and component-closed subcoalgebras. The denominator is `h(B)`. All pivot, closure, correlation, and coordinate-layer bounds are discharged. |
 | Finite coordinate powers | `GradedVectorMass`: `mass_power`, `mass_split`, `density_of_rank_one` | Componentwise powers have mass `r*h(C)`. Exact coordinate-layer additivity and inclusions for intersection layers give the rank induction, including rank zero. |
 | Section 5, primitive kernel | `PrimitiveKernel.primitiveKernel_isSubcoalgebra`, `WeightedPrimitiveTransfer.primitiveKernel_isHomogeneous` | The actual kernel in `C` of multiplication followed by a vector-space quotient is a homogeneous subcoalgebra. No quotient-coalgebra instance is used. |
-| Section 5, weighted increments | `GradedHilbertIncrement.realMass_sup_image_sub`, `realMass_sup_image_sub_ge`, `WeightedPrimitiveTransfer.weighted_primitive_transfer_step` | Exact full-space increment and test-space inequality, both with factor `1/2`, imply a single primitive comparison step under genuine semistability. The finite sequence still needs telescoping. |
+| Section 5, weighted increments | `GradedHilbertIncrement.realMass_sup_image_sub`, `realMass_sup_image_sub_ge`, `WeightedPrimitiveTransfer.weighted_primitive_transfer_step` | Exact full-space increment and test-space inequality, both with factor `1/2`, imply a single primitive comparison step under genuine semistability. |
 | Section 5, largest weighted maximizers | `GradedHilbertFiniteProfiles.finite_realMass_values`, `WeightedDensity.exists_largestWeightedMaximizer`, `weightedDensitySubspace_antitone`, `IsWeightedMaximizer.semistable` | Finite degree vectors, modularity, sum closure, and maximal ordinary dimension construct the unique largest maximizer in a finite graded ambient space. Proper homogeneous inclusions strictly increase Hilbert mass. |
 | Section 5, finite coarea | `FiniteAffineCoarea.exists_partition`, `WeightedDensityCoarea.exists_weighted_coarea`, `weighted_mass_comparison_of_density` | Constructed crossing-free partitions and midpoint selections prove exact finite sums, including a common partition for two families. Score at parameter one is zero without assuming its largest maximizer is zero. |
+| Section 5, finite ambient spaces | `GradingSubspace.subspaceDecomposition`, `componentMass_subspace_map`, `BoundedWeightedDensity.boundedDensitySubspace_spec`, `boundedDensitySubspace_largest`, `bounded_density_mass_comparison` | Homogeneous finite subspaces inherit actual decompositions. Their largest maximizers and coarea are interpreted in the surrounding infinite-dimensional graded space, with no assumption on its total Hilbert mass. |
+| Section 5, full generic transfer | `PrimitiveTransferFiltration.weighted_primitive_comparison`, `WeightedPrimitiveExpansion.primitiveHull_boundedDensity_le`, `weighted_graded_subspace_expansion_of_subcoalgebras` | The finite primitive sequence, pointwise inclusion of actual density maximizers, and finite coarea prove the generic transfer theorem. Its input is expansion on actual homogeneous subcoalgebras in the chosen finite ambient coalgebra; that input still needs proving for the constructed quotient. |
+| Section 6, homogeneous ordinary dimensions | `GradedExpansion.homogeneous_expansion_of_weighted` | The exact degree shift and direct sum `E + XE` turn weighted expansion by `7/4` into `3*dim E ≤ 2*dim(XE)`, for `E` contained in one homogeneous component. This is not yet arbitrary-subspace expansion. |
 | Section 2, Engel exponents | `NonamenableEngel.RelatorBudget`: `exists_exponentBudget`, `engelExponent`, `engelExponent_spec`, `engelExponent_min` | Least exponents, using stages numbered from zero. Values at stages zero, one, two are proved to be 4, 9, 13. |
 | Section 2, coefficient count | `card_stageMultiindex`, `card_stageLabel` | Actual weak-composition label types, with stars-and-bars equivalences. Coefficient Lie elements have not yet been defined. |
 | Section 2, finite relator budget | `finite_degree_budget` | Every finite set of labels has total weight at most 1/2, provided the coefficient-degree lower bound is supplied. That degree bound must still be proved for actual relators. |
@@ -62,9 +65,9 @@ import the global `Amenability` module or use the old projectivity/PSZ inputs.
 4. Prove the ordinary enveloping presentation equivalence, finite Lie
    truncation and injectivity in low degrees, first-letter operators, and
    the relation-kernel bound.
-5. Telescope the proved primitive comparison step and connect finite ambient
-   homogeneous subcoalgebras to the constructed weighted maximizers/coarea.
-   Neither Lemma 4.1 nor Lemma 5.1 is yet proved in full.
+5. Instantiate the proved generic weighted transfer with finite homogeneous
+   coalgebra envelopes from the actual quotient grading. Lemma 4.1, which
+   supplies its subcoalgebra-expansion input, remains open.
 6. Define the formal-coefficient Engel relators and their actual Lie quotient;
    prove homogeneity, the coefficient-degree lower bounds, generation, and
    all-field-extension specialization identities.
@@ -75,10 +78,10 @@ import the global `Amenability` module or use the old projectivity/PSZ inputs.
    and audit all final endpoints. The existing foundation regression tests
    are not a substitute for these examples.
 
-The next central steps are full primitive transfer and the
-presentation/truncation machinery. The full PBW density estimate,
-single primitive comparison step, and finite weighted maximizer/coarea
-construction are available to them. No final theorem
+The next central steps are the presentation/truncation machinery and the
+actual Engel quotient. The full PBW density estimate and generic weighted
+primitive transfer are available, as is the conversion to ordinary dimensions
+on single homogeneous components. No final theorem
 should be added by assuming one of the remaining bridges.
 
 ## Validation
