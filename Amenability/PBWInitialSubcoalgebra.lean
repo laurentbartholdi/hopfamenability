@@ -6,6 +6,7 @@ Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 
 import Amenability.PBWCoalgebraContraction
 import Amenability.PolynomialLeadingDerivative
+import Amenability.PolynomialInitialDimension
 import Mathlib.RingTheory.MvPolynomial.Basic
 
 /-!
@@ -34,6 +35,27 @@ theorem pbwSymbol_basis (b : Basis ι k L) (a : ι →₀ ℕ) :
   rw [pbwSymbol, Basis.equiv_apply]
   rfl
 
+@[simp]
+theorem pbwSymbol_ordered (b : Basis ι k L) (w : PBWWord ι) :
+    pbwSymbol b (orderedMonomial b w) =
+      MvPolynomial.monomial (pbwWordEquivExponent w) 1 := by
+  have h : exponentMonomialBasis b (pbwWordEquivExponent w) = orderedMonomial b w := by
+    rw [exponentMonomialBasis_apply, Equiv.symm_apply_apply]
+  rw [← h, pbwSymbol_basis]
+
+@[simp]
+theorem coeff_pbwSymbol (b : Basis ι k L) (a : ι →₀ ℕ)
+    (x : UniversalEnvelopingAlgebra k L) :
+    (pbwSymbol b x).coeff a = (exponentMonomialBasis b).repr x a := by
+  have h : (MvPolynomial.lcoeff k a).comp (pbwSymbol b).toLinearMap =
+      (exponentMonomialBasis b).coord a := by
+    apply (exponentMonomialBasis b).ext
+    intro c
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, MvPolynomial.lcoeff_apply,
+      pbwSymbol_basis, MvPolynomial.coeff_monomial, Basis.coord_apply, Basis.repr_self,
+      Finsupp.single_apply]
+  exact LinearMap.congr_fun h x
+
 /-- PBW contraction corresponds linearly to formal polynomial differentiation. -/
 theorem pbwSymbol_letterContraction (b : Basis ι k L) (i : ι)
     (x : UniversalEnvelopingAlgebra k L) :
@@ -60,6 +82,24 @@ theorem leadingExponents_inf_subset (b : Basis ι k L) (m : MonomialOrder ι)
     leadingExponents b m (S ⊓ T) ⊆ leadingExponents b m S ∩ leadingExponents b m T := by
   rintro a ⟨x, hx, hne, ha⟩
   exact ⟨⟨x, hx.1, hne, ha⟩, ⟨x, hx.2, hne, ha⟩⟩
+
+theorem initialExponents_pbwSymbol (b : Basis ι k L) (m : MonomialOrder ι)
+    (S : Submodule k (UniversalEnvelopingAlgebra k L)) :
+    m.initialExponents (S.map (pbwSymbol b).toLinearMap) = leadingExponents b m S := by
+  ext a
+  constructor
+  · rintro ⟨p, ⟨x, hx, rfl⟩, hne, hdeg⟩
+    exact ⟨x, hx, (pbwSymbol b).map_ne_zero_iff.mp hne, hdeg⟩
+  · rintro ⟨x, hx, hne, hdeg⟩
+    exact ⟨pbwSymbol b x, ⟨x, hx, rfl⟩, (pbwSymbol b).map_ne_zero_iff.mpr hne, hdeg⟩
+
+/-- Pivot counting for an actual finite-dimensional enveloping subspace. -/
+theorem finite_leadingExponents_and_ncard (b : Basis ι k L) (m : MonomialOrder ι)
+    (S : Submodule k (UniversalEnvelopingAlgebra k L)) [FiniteDimensional k S] :
+    (leadingExponents b m S).Finite ∧
+      (leadingExponents b m S).ncard = Module.finrank k S := by
+  have h := m.finite_initialExponents_and_ncard (S.map (pbwSymbol b).toLinearMap)
+  rwa [initialExponents_pbwSymbol, (pbwSymbol b).finrank_map_eq] at h
 
 /-- A surviving coordinate subtraction is realized by an actual vector of
 the same subcoalgebra, using its coproduct. -/

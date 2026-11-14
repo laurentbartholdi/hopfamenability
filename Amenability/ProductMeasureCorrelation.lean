@@ -10,6 +10,7 @@ import Mathlib.Order.Filter.AtTopBot.Finset
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Pi.Interval
+import Mathlib.Data.Finsupp.Interval
 
 /-!
 # Opposite-monotonicity correlation
@@ -193,6 +194,38 @@ theorem geometric_antitone_monotone {n : ℕ} (r : Fin n → ℝ)
     (productWeight_nonneg _ (fun i j =>
       mul_nonneg (sub_nonneg.mpr (h1 i).le) (pow_nonneg (h0 i) j)))
     hs.summable hs.tsum_eq (productWeight_modular _) U D hU hD
+
+/-- The same probability weight on finitely supported exponent vectors. -/
+noncomputable def geometricFinsuppWeight {n : ℕ} (r : Fin n → ℝ) (a : Fin n →₀ ℕ) : ℝ :=
+  geometricWeight r (Finsupp.equivFunOnFinite a)
+
+theorem hasSum_geometricFinsuppWeight {n : ℕ} (r : Fin n → ℝ)
+    (h0 : ∀ i, 0 ≤ r i) (h1 : ∀ i, r i < 1) :
+    HasSum (geometricFinsuppWeight r) 1 :=
+  Finsupp.equivFunOnFinite.hasSum_iff.mpr (hasSum_geometricWeight r h0 h1)
+
+theorem geometricFinsupp_antitone_monotone {n : ℕ} (r : Fin n → ℝ)
+    (h0 : ∀ i, 0 ≤ r i) (h1 : ∀ i, r i < 1)
+    (U D : Set (Fin n →₀ ℕ)) (hU : IsUpperSet U) (hD : IsLowerSet D) :
+    (∑' a, (U ∩ D).indicator (geometricFinsuppWeight r) a) ≤
+      (∑' a, U.indicator (geometricFinsuppWeight r) a) *
+        (∑' a, D.indicator (geometricFinsuppWeight r) a) := by
+  let : DistribLattice (Fin n →₀ ℕ) :=
+    { Finsupp.lattice with
+      le_sup_inf := fun a b c i => by
+        change (a i ⊔ b i) ⊓ (a i ⊔ c i) ≤ a i ⊔ b i ⊓ c i
+        exact le_sup_inf }
+  have hs := hasSum_geometricFinsuppWeight r h0 h1
+  apply probability_antitone_monotone (geometricFinsuppWeight r) ?_
+    hs.summable hs.tsum_eq ?_ U D hU hD
+  · intro a
+    exact productWeight_nonneg _ (fun i j =>
+      mul_nonneg (sub_nonneg.mpr (h1 i).le) (pow_nonneg (h0 i) j)) (fun i => a i)
+  · intro a b
+    simpa only [geometricFinsuppWeight, geometricWeight, productWeight,
+      Finsupp.equivFunOnFinite_apply, Finsupp.inf_apply, Finsupp.sup_apply,
+      Pi.inf_apply, Pi.sup_apply] using
+      productWeight_modular (fun i j => (1 - r i) * r i ^ j) (fun i => a i) (fun i => b i)
 
 end Products
 

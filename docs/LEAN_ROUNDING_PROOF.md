@@ -10,7 +10,18 @@ stand-in and its four unproved declarations have been removed.
 
 New structural modules provide extended-nonnegative Hilbert mass, convergent
 product-geometric correlation, a PBW multiplicity basis, the exact PBW
-coalgebra contraction formula, and downward closure of leading exponents.
+coalgebra contraction formula, and upward/downward closure of leading exponents.
+The pivot-count theorem and the full finite-rank weighted PBW density
+estimate now compile in `PBWSubcoalgebraDensity.lean`, with denominator
+`h(B)` for every rank, including zero. `pbwDecomposition` constructs the
+actual direct-sum vector grading; its identification with intrinsic Lie
+gradings remains part of the presentation work. `GradedHilbertShift.lean`
+proves shifted rank–nullity on arbitrary homogeneous spaces, and
+`GradedHilbertIncrement.lean` supplies finite real-valued increments.
+`PrimitiveKernel.lean` proves the subcoalgebra-kernel step using only a
+vector-space quotient. `WeightedPrimitiveTransfer.lean` proves the single
+degree-one weighted comparison step; the full maximizer/coarea argument
+remains open.
 Separate modules prove the numerical relator budget and generic Lie
 derivation/free-pair lemmas. No new project assumptions have been introduced.
 See `docs/NONAMENABLE_ENGEL.md` for the precise proved/missing boundary and

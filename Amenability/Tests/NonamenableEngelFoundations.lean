@@ -17,6 +17,97 @@ open scoped ENNReal
 
 namespace HopfAmenability.NonamenableEngel.Tests
 
+example {k H : Type*} [Field k] [Ring H] [Bialgebra k H] [Coalgebra.IsCocomm k H]
+    (x : H) (hx : Bialgebra.IsPrimitiveElem k x) (C V : Submodule k H)
+    (hCV : C ≤ V) (hC : IsSubcoalgebra C) (hV : IsSubcoalgebra V) :
+    IsSubcoalgebra (C ⊓ V.comap (LinearMap.mulLeft k x)) := by
+  have heq : primitiveKernel x C V = C ⊓ V.comap (LinearMap.mulLeft k x) := by
+    ext c
+    simp only [mem_primitiveKernel, Submodule.mem_inf, Submodule.mem_comap,
+      LinearMap.mulLeft_apply]
+  rw [← heq]
+  exact primitiveKernel_isSubcoalgebra x hx C V hCV hC hV
+
+-- One pivot for the line spanned by `1 + X`, although its support has two terms.
+example :
+    (MonomialOrder.degLex.initialExponents
+      (ℚ ∙ (1 + MvPolynomial.X (0 : Fin 1) : MvPolynomial (Fin 1) ℚ))).ncard = 1 := by
+  rw [(MonomialOrder.degLex.finite_initialExponents_and_ncard _).2]
+  apply finrank_span_singleton
+  intro h
+  have := congrArg (MvPolynomial.constantCoeff) h
+  norm_num at this
+
+example {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
+    (G : ℕ → Submodule k V) [∀ j, FiniteDimensional k (G j)]
+    (C : Submodule k V) (r : ℕ) :
+    GradedVector.mass G (GradedVector.power C r) =
+      r * GradedHilbert.componentMass G C :=
+  GradedVector.mass_power G C r
+
+example {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
+    (G : ℕ → Submodule k V) (D : Submodule k (Fin 0 → V)) :
+    GradedVector.mass G D = 0 := GradedVector.mass_zero G D
+
+-- A degree-one map halves the mass after subtracting its actual kernel.
+example {k V W : Type*} [Field k] [AddCommGroup V] [Module k V]
+    [AddCommGroup W] [Module k W]
+    (G : ℕ → Submodule k V) [DirectSum.Decomposition G]
+    [∀ j, FiniteDimensional k (G j)]
+    (H : ℕ → Submodule k W) [DirectSum.Decomposition H]
+    (f : V →ₗ[k] W) (hf : GradedHilbert.RaisesDegree G H 1 f)
+    (S : Submodule k V) [FiniteDimensional k S] (hS : S.IsHomogeneous G) :
+    GradedHilbert.componentMass H (S.map f) = (2 : ℝ≥0∞)⁻¹ *
+      (GradedHilbert.componentMass G S -
+        GradedHilbert.componentMass G (S ⊓ LinearMap.ker f)) := by
+  simpa only [pow_one] using GradedHilbert.componentMass_map_shift G H f hf hS
+
+example {k L : Type*} [Field k] [CharZero k] [LieRing L] [LieAlgebra k L]
+    {n r : ℕ} (b : Module.Basis (Fin n) k L) (d : Fin n → ℕ) (hd : ∀ i, 0 < d i)
+    (D : Submodule (UniversalEnvelopingAlgebra k L)ᵐᵒᵖ
+      (Fin r → UniversalEnvelopingAlgebra k L))
+    (C : Submodule k (UniversalEnvelopingAlgebra k L)) (hC : IsSubcoalgebra C)
+    (hD : GradedVector.ComponentsClosed
+      (UniversalEnvelopingAlgebra.pbwComponent b d) (D.restrictScalars k))
+    (hChom : UniversalEnvelopingAlgebra.PBWComponentsClosed b d C) :
+    GradedVector.mass (UniversalEnvelopingAlgebra.pbwHomogeneousSubmodule b d)
+        (D.restrictScalars k ⊓ GradedVector.power C r) ≤
+      (GradedVector.mass (UniversalEnvelopingAlgebra.pbwHomogeneousSubmodule b d)
+          (D.restrictScalars k) / UniversalEnvelopingAlgebra.pbwHilbertMass b d ⊤) *
+        UniversalEnvelopingAlgebra.pbwHilbertMass b d C :=
+  UniversalEnvelopingAlgebra.weighted_pbw_submodule_subcoalgebra_density b d hd D C hC hD hChom
+
+-- The zero-dimensional Lie algebra has partition function one.
+example {k L : Type*} [Field k] [LieRing L] [LieAlgebra k L]
+    (b : Module.Basis (Fin 0) k L) (d : Fin 0 → ℕ) :
+    UniversalEnvelopingAlgebra.pbwHilbertMass b d ⊤ = 1 := by
+  rw [UniversalEnvelopingAlgebra.pbwHilbertMass_top_eq_product b d (fun i => Fin.elim0 i)]
+  simp
+
+example {k ι : Type*} [Field k] (m : MonomialOrder ι)
+    (S : Submodule k (MvPolynomial ι k)) [FiniteDimensional k S] :
+    (m.initialExponents S).Finite ∧ (m.initialExponents S).ncard = Module.finrank k S :=
+  m.finite_initialExponents_and_ncard S
+
+example {k : Type*} [Field k] {n : ℕ} (m : MonomialOrder (Fin n))
+    (d : Fin n → ℕ) (hd : ∀ i, d i ≠ 0) (S : Submodule k (MvPolynomial (Fin n) k))
+    (hS : MonomialOrder.WeightedComponentsClosed d S) :
+    GradedHilbert.componentMass (MvPolynomial.weightedHomogeneousSubmodule k d) S =
+      ∑' a : m.initialExponents S, (2 : ℝ≥0∞)⁻¹ ^ Finsupp.weight d a.1 :=
+  m.componentMass_eq_tsum_initial d hd S hS
+
+example {k L : Type*} [Field k] [CharZero k] [LieRing L] [LieAlgebra k L] {n : ℕ}
+    (b : Module.Basis (Fin n) k L) (d : Fin n → ℕ) (hd : ∀ i, 0 < d i)
+    (J : Submodule (UniversalEnvelopingAlgebra k L)ᵐᵒᵖ (UniversalEnvelopingAlgebra k L))
+    (C : Submodule k (UniversalEnvelopingAlgebra k L)) (hC : IsSubcoalgebra C)
+    (hJhom : UniversalEnvelopingAlgebra.PBWComponentsClosed b d (J.restrictScalars k))
+    (hChom : UniversalEnvelopingAlgebra.PBWComponentsClosed b d C) :
+    UniversalEnvelopingAlgebra.pbwHilbertMass b d (J.restrictScalars k ⊓ C) ≤
+      (UniversalEnvelopingAlgebra.pbwHilbertMass b d (J.restrictScalars k) /
+        UniversalEnvelopingAlgebra.pbwHilbertMass b d ⊤) *
+          UniversalEnvelopingAlgebra.pbwHilbertMass b d C :=
+  UniversalEnvelopingAlgebra.weighted_pbw_rightIdeal_subcoalgebra_density b d hd J C hC hJhom hChom
+
 example : engelExponent 0 = 4 := engelExponent_zero
 example : engelExponent 1 = 9 := engelExponent_one
 example : engelExponent 2 = 13 := engelExponent_two

@@ -1,0 +1,12 @@
+Amenability/GradedVectorMass.lean: required header; no proof shortcuts; 283 lines
+Amenability/GradingTransport.lean: required header; no proof shortcuts; 65 lines
+Amenability/PolynomialInitialDimension.lean: required header; no proof shortcuts; 167 lines
+Amenability/WeightedPolynomialInitial.lean: required header; no proof shortcuts; 133 lines
+Amenability/WeightedPolynomialDensity.lean: required header; no proof shortcuts; 191 lines
+Amenability/PBWInitialRightIdeal.lean: required header; no proof shortcuts; 156 lines
+Amenability/PBWSubcoalgebraDensity.lean: required header; no proof shortcuts; 241 lines
+Amenability/GradedHilbertShift.lean: required header; no proof shortcuts; 181 lines
+Amenability/PrimitiveKernel.lean: required header; no proof shortcuts; 123 lines
+Amenability/GradedHilbertIncrement.lean: required header; no proof shortcuts; 131 lines
+Amenability/WeightedPrimitiveTransfer.lean: required header; no proof shortcuts; 84 lines
+66 audited declarations: standard kernel foundations only

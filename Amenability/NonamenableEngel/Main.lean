@@ -5,8 +5,11 @@ Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 -/
 
 import Amenability.GradedHilbertMass
+import Amenability.GradedHilbertShift
+import Amenability.PrimitiveKernel
+import Amenability.WeightedPrimitiveTransfer
 import Amenability.ProductMeasureCorrelation
-import Amenability.PBWInitialSubcoalgebra
+import Amenability.PBWSubcoalgebraDensity
 import Amenability.FreeLieEngel
 import Amenability.LieDerivationLocalNilpotence
 import Amenability.NonamenableEngel.RelatorBudget

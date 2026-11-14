@@ -1,0 +1,82 @@
+'GradedHilbert.componentMass_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.componentMass_sup_add_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.componentMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.componentMass_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.componentMass_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.shifted_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.componentMass_map_add_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.componentMass_map_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.componentMass_map_shift_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductMeasureCorrelation.finite_antitone_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductMeasureCorrelation.summable_antitone_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductMeasureCorrelation.geometric_antitone_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductMeasureCorrelation.hasSum_weightedExponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalEnvelopingAlgebra.exponentMonomialBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalEnvelopingAlgebra.exponentMonomial_mul_iota_sub_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalEnvelopingAlgebra.letterContraction_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalEnvelopingAlgebra.pbwSymbol_letterContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalEnvelopingAlgebra.leadingExponents_isLowerSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HopfAmenability.IsSubcoalgebra.rightContract_comul_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonomialOrder.pderiv_ne_zero_and_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finsupp.isLowerSet_of_sub_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LieDerivation.iterate_lie_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LieDerivation.locallyNilpotent_of_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeLieAlgebra.iterate_ad_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeLieAlgebra.not_injective_of_ad_locallyNilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HopfAmenability.NonamenableEngel.exists_exponentBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HopfAmenability.NonamenableEngel.engelExponent_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HopfAmenability.NonamenableEngel.engelExponent_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HopfAmenability.NonamenableEngel.engelExponent_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HopfAmenability.NonamenableEngel.card_stageMultiindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HopfAmenability.NonamenableEngel.finite_degree_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonomialOrder.finite_initialExponents_and_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonomialOrder.ncard_initialExponents_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonomialOrder.componentMass_eq_tsum_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductMeasureCorrelation.geometricFinsupp_antitone_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeightedPolynomialDensity.mass_top_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedPolynomialDensity.mass_inf_mul_mass_top_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedPolynomialDensity.mass_inf_le_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalEnvelopingAlgebra.finite_leadingExponents_and_ncard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalEnvelopingAlgebra.pbwSymbol_mul_iota_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalEnvelopingAlgebra.leadingExponents_rightModule_isUpperSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalEnvelopingAlgebra.finiteDimensional_pbwHomogeneousSubmodule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalEnvelopingAlgebra.pbwHilbertMass_top_eq_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalEnvelopingAlgebra.weighted_pbw_rightIdeal_subcoalgebra_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DirectSum.comapDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedVector.mass_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedVector.mass_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedVector.density_of_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalEnvelopingAlgebra.pbwDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalEnvelopingAlgebra.pbwComponentsClosed_iff_isHomogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalEnvelopingAlgebra.weighted_pbw_submodule_subcoalgebra_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GradedHilbert.raisesDegree_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.raisesDegree_map_isHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.raisesDegree_inf_ker_isHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.componentMass_map_shift_add_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.componentMass_map_shift_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.componentMass_map_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HopfAmenability.primitiveQuotient_comul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HopfAmenability.primitiveKernel_comul_mem_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HopfAmenability.primitiveKernel_isSubcoalgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.realMass_sup_add_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.realMass_map_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.realMass_sup_image_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedHilbert.realMass_sup_image_sub_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HopfAmenability.primitiveKernel_isHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HopfAmenability.weighted_primitive_transfer_step' depends on axioms: [propext, Classical.choice, Quot.sound]

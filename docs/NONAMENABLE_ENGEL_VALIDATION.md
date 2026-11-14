@@ -7,11 +7,12 @@ obligations and source correspondence are in `NONAMENABLE_ENGEL.md`.
 ## Revisions and environment
 
 - Starting HEAD: `e2d0d1c37b78196f5473e074625263c77107de37`.
-- Final implementation commit: `9bf893e5d6a518e5829756d6b16171869a037ef1`.
+- First foundation implementation commit: `9bf893e5d6a518e5829756d6b16171869a037ef1`.
 - Branch: `palomar`.
 - Lean toolchain: `leanprover/lean4:v4.34.0-rc2`.
 - Mathlib revision: `85e3a25e006c35636f0e53b0e9296caca2685bc0`.
-- This report is a documentation-only follow-up to the implementation commit.
+- The original report followed that implementation commit; the continuation
+  below records the subsequent PBW-density and primitive-step work.
 
 The workspace already contained numerous unrelated edits and untracked sources.
 They were preserved and excluded from the implementation commit. Only the
@@ -96,3 +97,46 @@ unavailable, rather than being replaced by assumed versions:
 
 The complete theorem and its final endpoint axiom audit are therefore not
 claimed to pass.
+
+## PBW density and primitive-step continuation
+
+Starting HEAD for this continuation was
+`1d42f2f4f70ebcb1aaa9eb1814d6acf6f31e253f`. The toolchain and Mathlib revision
+are unchanged. The full finite-rank density theorem is now proved as
+`UniversalEnvelopingAlgebra.weighted_pbw_submodule_subcoalgebra_density`.
+Its hypotheses are an actual right submodule, actual subcoalgebra,
+positive PBW weights, and closure under the actual component projections.
+The pivot-count, upper/lower-set, probability-correlation, and coordinate-layer
+arguments are proved, rather than assumed. The rank-one ambient denominator
+is finite and nonzero, including for an empty Lie basis.
+
+The new `GradedHilbertShift` proves general homogeneous rank–nullity with
+degree shift. `PrimitiveKernel` proves the subcoalgebra kernel step using a
+vector-space quotient. `GradedHilbertIncrement` and `WeightedPrimitiveTransfer`
+prove the exact increment, the test-subspace inequality, and one weighted
+primitive comparison step. The complete maximizer/coarea transfer is still
+missing; this is not yet Lemma 5.1 in full.
+
+| Exact command | Exit | Evidence |
+| --- | --- | --- |
+| `lake build Amenability.Tests.NonamenableEngelFoundations Amenability.Tests.NonamenableEngelAxiomAudit` | 0 | `validation/nonamenable-engel/density-build.txt`; 8,797 jobs |
+| `lake build` | 0 | `validation/nonamenable-engel/density-full-build.txt`; 8,945 jobs |
+| `lake env lean Amenability/Tests/NonamenableEngelFoundations.lean` | 0 | Includes the additional empty-basis regression; no output |
+| `lake env lean Amenability/Tests/NonamenableEngelAxiomAudit.lean` | 0 | `validation/nonamenable-engel/density-axioms.txt`; all 66 closures retained |
+| `bash scripts/check_architecture.sh` | 0 | `validation/nonamenable-engel/density-architecture.txt`; no output |
+
+The new audit includes the full finite-rank density theorem, transported PBW
+decomposition, mass of coordinate powers, shifted exact sequences, primitive
+kernel, and weighted primitive comparison step. All 66 closures contain only
+`propext`, `Classical.choice`, and `Quot.sound`. The eleven new source files
+also passed the required-header and proof-shortcut scans; see
+`density-source-integrity.txt` in the validation directory. The regression
+file now also checks the pivot count for `span{1+X}`, arbitrary finite rank,
+rank zero, coordinate-power normalization, and a general degree-one map with
+its actual kernel.
+
+The earlier list of unavailable checks should now be read with the full
+PBW-density theorem removed. Relation-kernel/subcoalgebra expansion, full
+weighted transfer, the presentation, and all final constructed endpoints
+remain unavailable. Unrelated working-tree changes remain preserved and
+excluded from this continuation's commit.

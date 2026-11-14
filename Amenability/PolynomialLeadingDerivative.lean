@@ -90,4 +90,15 @@ theorem isLowerSet_of_sub_single {ι : Type*} (S : Set (ι →₀ ℕ))
         exact ih (b - single i 1).degree (by omega) _ rfl hle (hS b hb i hbi)
   exact H b.degree b rfl hab hb
 
+/-- Unit upward steps suffice for upward closure in exponent space. -/
+theorem isUpperSet_of_add_single {ι : Type*} (S : Set (ι →₀ ℕ))
+    (hS : ∀ a ∈ S, ∀ i, a + single i 1 ∈ S) : IsUpperSet S := by
+  classical
+  have hc : IsLowerSet Sᶜ := isLowerSet_of_sub_single Sᶜ (by
+    intro a ha i hi hsub
+    have hmem := hS (a - single i 1) hsub i
+    rw [Finsupp.sub_add_single_one_cancel hi] at hmem
+    exact ha hmem)
+  simpa only [compl_compl] using hc.compl
+
 end Finsupp
