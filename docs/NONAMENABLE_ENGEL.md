@@ -68,28 +68,26 @@ axiom, field, instance, definition, or hypothesis of a named final endpoint.
 | Section 2, ordered homogeneous basis | `GradingBasisEnumeration.naturalHomogeneousBasis`, `FreeBasis.freeBasis`, `freeBasisDegree_monotone` | A genuine basis indexed by natural numbers in nondecreasing intrinsic degree. Free iterated adjoints prove that every positive degree is nonzero, making the basis index infinite. |
 | Section 2, actual presentation | `NonamenableEngel.Relators`: `engelRelator`, `engelRelator_mem`, `relatorDegree_lower_bound`, `ConstructedLie`, `generator_linearIndependent`; `Construction`: `constructedGradedLieAlgebra`, `generator_lieSpan`, `envelopingGradedAlgebra` | Coefficients are finite sums of ordered iterated brackets grouped by parameter multiplicity. They generate the actual Lie ideal. The resulting fixed rational quotient has positive finite-dimensional homogeneous pieces, four independent generating elements in degree one, and the ordinary UEA with an actual algebra grading. |
 | Section 2, arbitrary field extensions | `EngelCoefficients.iterate_ad_sum_eq_coefficients`; `NonamenableEngel.ScalarExtension`: `scalar_exists_stage`, `stage_ad_kills_generators`, `constructed_ad_locallyNilpotent`, `constructed_no_free_pair` | The finite word expansion specializes over any commutative ring. Every element of `K ⊗[ℚ] ConstructedLie` lies in a finite basis stage; its adjoint kills the four generators at that stage and is locally nilpotent on every vector by Lie-derivation propagation. `K` is an arbitrary field extension, with no dimension or cardinality restriction. |
+| Section 5, actual graded coalgebra envelopes | `GradingFiniteEnvelope.degreeLE_eq_span_basis`; `GradedEnvelopingEnvelope.orderedMonomialWeightFiltration_isSubcoalgebra`; `NonamenableEngel.EnvelopingEnvelopes.exists_finite_graded_subcoalgebra_envelope` | Splitting a PBW word never increases either factor's intrinsic degree. Degree cutoffs in the actual constructed UEA are finite homogeneous subcoalgebras and contain every given finite-dimensional subspace. |
+| Section 4, actual finite truncation | `GeneratedEnvelopingGrading`; `NonamenableEngel.Truncation`: `finiteDimensional_truncatedLie`, `truncatedBasisDegree_pos`, `truncated_pbwGrading_eq`, `envelopingTruncationMap_preservesComponents`, `envelopingTruncationCoalgHom`, `envelopingTruncationMap_injOn_degreeLE` | The actual finite Lie quotient has a positive finite homogeneous basis and an ordinary UEA algebra grading identified with its PBW grading. The actual UEA quotient map preserves components and coproduct and is injective on the entire degree-at-most-`m` subspace below the cutoff. |
 
 The generic modules import structural support and Mathlib only. They do not
 import the global `Amenability` module or use the old projectivity/PSZ inputs.
 
 ## Remaining proof obligations
 
-1. Assemble the actual construction's finite Lie truncation and ordinary
-   UEA maps, using the proved low-degree injectivity theorem.
-2. Choose the finite truncation's homogeneous basis and instantiate the proved
-   PBW/intrinsic grading identification and partition formula there.
-3. Map the actual original relation kernel into the finite truncation,
+1. Map the actual original relation kernel into the finite truncation,
    preserve its Hilbert mass and subcoalgebra power, and apply the proved
    finite first-letter mass bound and matrix estimate. The degree shift,
    original-presentation relation inclusion, finite relator reduction,
    right-module generation mass bound, and PBW density estimate are proved.
-4. Instantiate the proved generic weighted transfer with finite homogeneous
+2. Instantiate the proved generic weighted transfer with the proved finite homogeneous
    coalgebra envelopes from the actual quotient grading. Lemma 4.1, which
    supplies its subcoalgebra-expansion input, remains open.
-5. Prove homogeneous expansion and pass to arbitrary nonhomogeneous finite
+3. Prove homogeneous expansion and pass to arbitrary nonhomogeneous finite
    subspaces through dimension-preserving initial spaces. Then deduce the
    two nonamenability conclusions using the existing predicates.
-6. Extend actual manuscript-conformance examples to expansion and
+4. Extend actual manuscript-conformance examples to expansion and
    nonamenability and audit those final endpoints. The construction and
    all-field-extension Engel/free-pair endpoints already have conformance
    examples and axiom-closure audits.

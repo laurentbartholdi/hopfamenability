@@ -24,6 +24,8 @@ import Amenability.FreeLieEngel
 import Amenability.LieDerivationLocalNilpotence
 import Amenability.NonamenableEngel.RelatorBudget
 import Amenability.NonamenableEngel.ScalarExtension
+import Amenability.NonamenableEngel.EnvelopingEnvelopes
+import Amenability.NonamenableEngel.Truncation
 
 /-!
 # The Engel construction and proved expansion foundations

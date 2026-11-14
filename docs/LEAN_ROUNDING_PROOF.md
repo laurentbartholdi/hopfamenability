@@ -72,6 +72,22 @@ over commutative rings. `NonamenableEngel/ScalarExtension.lean` proves
 `constructed_ad_locallyNilpotent` and `constructed_no_free_pair` for every
 field extension `K/ℚ`, including arbitrary cardinalities. No uniform
 nilpotence exponent on all vectors is claimed.
+`GradingFiniteEnvelope.lean` identifies finite degree cutoffs with spans of
+homogeneous basis vectors. `GradedEnvelopingEnvelope.lean` uses the proved
+PBW coproduct word splitting formula to make these cutoffs subcoalgebras.
+`NonamenableEngel/EnvelopingEnvelopes.lean` supplies actual finite homogeneous
+subcoalgebra envelopes for every finite subspace of the constructed UEA.
+`GeneratedEnvelopingGrading.lean` transports ordinary UEA gradings through
+genuine homogeneous free presentations. `NonamenableEngel/Truncation.lean`
+constructs the actual finite Lie truncations, positive finite homogeneous
+bases, native ordinary UEA gradings, and their PBW identification. Its UEA
+quotient map preserves degree and coproduct and is injective on the whole
+degree-at-most-`m` subspace below the cutoff. The structural
+`pbwMapCoalgHom` declarations were moved unchanged from
+`UniversalEnvelopingExtension.lean` to `UniversalEnvelopingCoalgMap.lean`,
+preserving their names and avoiding amenability imports in the new structural
+code. The original matrix-kernel bound and arbitrary-subspace expansion
+still need assembly.
 Separate modules prove the numerical relator budget and generic Lie
 derivation/free-pair lemmas. No new project assumptions have been introduced.
 See `docs/NONAMENABLE_ENGEL.md` for the precise proved/missing boundary and

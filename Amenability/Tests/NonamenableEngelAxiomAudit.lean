@@ -187,3 +187,17 @@ support lemmas currently exported by `NonamenableEngel.Main`.
 #print axioms HopfAmenability.NonamenableEngel.scalar_generator_lieSpan
 #print axioms HopfAmenability.NonamenableEngel.constructed_ad_locallyNilpotent
 #print axioms HopfAmenability.NonamenableEngel.constructed_no_free_pair
+#print axioms GradedHilbert.finiteHomogeneousBasis
+#print axioms GradedHilbert.preservesComponents_of_basis
+#print axioms GradedHilbert.injOn_degreeLE_of_ker_le_degreeGE
+#print axioms UniversalEnvelopingAlgebra.orderedMonomialWeightFiltration_isSubcoalgebra
+#print axioms FreeLieAlgebra.generatedEnvelopingGradedAlgebra
+#print axioms LieHom.quotKerEquivOfSurjective
+#print axioms HopfAmenability.UniversalEnvelopingAlgebra.pbwMapCoalgHom
+#print axioms HopfAmenability.NonamenableEngel.exists_finite_graded_subcoalgebra_envelope
+#print axioms HopfAmenability.NonamenableEngel.finiteDimensional_truncatedLie
+#print axioms HopfAmenability.NonamenableEngel.truncatedBasisDegree_pos
+#print axioms HopfAmenability.NonamenableEngel.truncated_pbwGrading_eq
+#print axioms HopfAmenability.NonamenableEngel.envelopingTruncationMap_preservesComponents
+#print axioms HopfAmenability.NonamenableEngel.envelopingTruncationCoalgHom
+#print axioms HopfAmenability.NonamenableEngel.envelopingTruncationMap_injOn_degreeLE

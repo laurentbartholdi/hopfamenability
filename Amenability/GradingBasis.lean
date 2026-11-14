@@ -51,6 +51,24 @@ theorem grading_eq_of_basis {ι : Type*} (b : Module.Basis ι k V) (d : ι → �
     rw [← h]
     exact (DirectSum.decompose G x n).2
 
+theorem preservesComponents_of_basis {ι W : Type*} [AddCommGroup W] [Module k W]
+    (H : ℕ → Submodule k W) [DirectSum.Decomposition H]
+    (b : Module.Basis ι k V) (d : ι → ℕ) (f : V →ₗ[k] W)
+    (hb : ∀ i, b i ∈ G (d i)) (hf : ∀ i, f (b i) ∈ H (d i)) :
+    PreservesComponents G H f := by
+  classical
+  intro n x
+  have hmap : f.comp (componentProjection G n) = (componentProjection H n).comp f := by
+    apply b.ext
+    intro i
+    simp only [LinearMap.comp_apply, componentProjection_apply]
+    by_cases hi : d i = n
+    · subst n
+      rw [DirectSum.decompose_of_mem_same G (hb i), DirectSum.decompose_of_mem_same H (hf i)]
+    · rw [DirectSum.decompose_of_mem_ne G (hb i) hi,
+        DirectSum.decompose_of_mem_ne H (hf i) hi, map_zero]
+  exact LinearMap.congr_fun hmap x
+
 variable [∀ n, FiniteDimensional k (G n)]
 
 def homogeneousBasisIndex := Σ n, Fin (Module.finrank k (G n))
@@ -73,6 +91,27 @@ theorem homogeneousBasis_degree_pos (hG : G 0 = ⊥) (i : homogeneousBasisIndex 
 theorem homogeneousBasis_repr_eq_zero {x : V} {n : ℕ} (hx : x ∈ G n)
     (i : homogeneousBasisIndex G) (hi : n ≠ i.1) : (homogeneousBasis G).repr x i = 0 :=
   (DirectSum.Decomposition.isInternal G).collectedBasis_repr_of_mem_ne _ hi hx
+
+variable [FiniteDimensional k V]
+
+def finiteHomogeneousBasisEquiv : homogeneousBasisIndex G ≃ Fin (Module.finrank k V) := by
+  let _ := FiniteDimensional.fintypeBasisIndex (homogeneousBasis G)
+  exact Fintype.equivFinOfCardEq (Module.finrank_eq_card_basis (homogeneousBasis G)).symm
+
+def finiteHomogeneousBasis : Module.Basis (Fin (Module.finrank k V)) k V :=
+  (homogeneousBasis G).reindex (finiteHomogeneousBasisEquiv G)
+
+def finiteHomogeneousBasisDegree (i : Fin (Module.finrank k V)) : ℕ :=
+  ((finiteHomogeneousBasisEquiv G).symm i).1
+
+theorem finiteHomogeneousBasis_mem (i : Fin (Module.finrank k V)) :
+    finiteHomogeneousBasis G i ∈ G (finiteHomogeneousBasisDegree G i) := by
+  simpa only [finiteHomogeneousBasis, Module.Basis.reindex_apply,
+    finiteHomogeneousBasisDegree] using
+    homogeneousBasis_mem G ((finiteHomogeneousBasisEquiv G).symm i)
+
+theorem finiteHomogeneousBasisDegree_pos (hG : G 0 = ⊥) (i : Fin (Module.finrank k V)) :
+    0 < finiteHomogeneousBasisDegree G i := homogeneousBasis_degree_pos G hG _
 
 end
 

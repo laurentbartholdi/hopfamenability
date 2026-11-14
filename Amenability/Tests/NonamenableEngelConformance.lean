@@ -41,4 +41,21 @@ example (K : Type*) [Field K] [Algebra ℚ K]
     (f : FreeLieAlgebra K (Fin 2) →ₗ⁅K⁆ K ⊗[ℚ] ConstructedLie) : ¬ Function.Injective f :=
   constructed_no_free_pair K f
 
+example (E : Submodule ℚ ConstructedEnveloping) [FiniteDimensional ℚ E] :
+    ∃ A : Submodule ℚ ConstructedEnveloping,
+      FiniteDimensional ℚ A ∧ IsSubcoalgebra A ∧ A.IsHomogeneous envelopingGrading ∧ E ≤ A :=
+  exists_finite_graded_subcoalgebra_envelope E
+
+example (N : ℕ) : FiniteDimensional ℚ (TruncatedLie N) := inferInstance
+
+noncomputable example (N : ℕ) : GradedAlgebra (truncatedEnvelopingGrading N) := inferInstance
+
+example (N : ℕ) :
+    UniversalEnvelopingAlgebra.pbwHomogeneousSubmodule (truncatedBasis N) (truncatedBasisDegree N) =
+      truncatedEnvelopingGrading N := truncated_pbwGrading_eq N
+
+example (m : ℕ) : Set.InjOn (envelopingTruncationMap (m + 1))
+    (GradedHilbert.degreeLE envelopingGrading m) :=
+  envelopingTruncationMap_injOn_degreeLE (by omega)
+
 end HopfAmenability.NonamenableEngel.Tests

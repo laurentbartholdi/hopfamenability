@@ -308,3 +308,34 @@ the six new implementation modules and the new conformance module.
 positivity, finite components, ordinary UEA, and the exact all-field-extension
 quantifiers `∀ a b, ∃ n`. Expansion and nonamenability remain open and are
 not represented by theorem placeholders or extra hypotheses.
+
+## Actual finite coalgebra envelopes and truncation gradings
+
+Starting HEAD was `177d4c0838fb947a04dd9a1372ed7eaafda5f060`.
+Finite degree cutoffs in the actual constructed UEA are now proved finite
+homogeneous subcoalgebras, using the existing PBW coproduct word splitting
+formula and the intrinsic homogeneous basis. Every finite subspace lies in
+one such cutoff. Actual finite Lie truncations now carry their ordinary UEA
+algebra gradings, with positive finite homogeneous bases and a proved equality
+between the native and PBW gradings. The actual UEA truncation map preserves
+degree and coproduct and is injective on the entire low-degree cutoff space.
+
+The existing `pbwMapCoalgHom` declarations were moved unchanged from the
+amenability-dependent `UniversalEnvelopingExtension` to the structural
+`UniversalEnvelopingCoalgMap` module, with their names preserved. Both the
+new structural source and the existing dependent source compiled.
+
+| Exact command | Exit | Evidence |
+| --- | --- | --- |
+| `lake build Amenability.Tests.NonamenableEngelFoundations Amenability.Tests.NonamenableEngelConformance Amenability.Tests.NonamenableEngelAxiomAudit` | 0 | `validation/nonamenable-engel/envelopes-build.txt`; 8,843 jobs |
+| `lake build` | 0 | `validation/nonamenable-engel/envelopes-full-build.txt`; 8,989 jobs |
+| `lake env lean Amenability/Tests/NonamenableEngelAxiomAudit.lean` | 0 | `validation/nonamenable-engel/envelopes-axioms.txt`; all 188 closures |
+| `bash scripts/check_architecture.sh` | 0 | `validation/nonamenable-engel/envelopes-architecture.txt`; no output |
+
+All 188 audited closures contain only standard foundations. Header and
+proof-shortcut scans passed for the seven new sources. Actual conformance
+examples check finite graded coalgebra envelopes, finite Lie truncation,
+native ordinary UEA grading and its PBW equality, and injectivity below the
+cutoff on a sum of homogeneous pieces. The original matrix-kernel bound,
+its transfer and passage to arbitrary subspaces, and nonamenability remain
+open.
