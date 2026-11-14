@@ -11,6 +11,8 @@ import Amenability.WeightedPrimitiveTransfer
 import Amenability.WeightedDensityCoarea
 import Amenability.WeightedPrimitiveExpansion
 import Amenability.GradedExpansion
+import Amenability.FreeLieEnvelopingPresentation
+import Amenability.FirstLetterRelationKernel
 import Amenability.ProductMeasureCorrelation
 import Amenability.PBWSubcoalgebraDensity
 import Amenability.FreeLieEngel

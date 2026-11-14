@@ -17,6 +17,31 @@ open scoped ENNReal
 
 namespace HopfAmenability.NonamenableEngel.Tests
 
+-- The ordinary UEA, with a two-sided associative relator ideal.
+noncomputable example (R : Set (FreeLieAlgebra ℚ (Fin 4))) :
+    UniversalEnvelopingAlgebra ℚ
+      (FreeLieAlgebra ℚ (Fin 4) ⧸ FreeLieAlgebra.relatorIdeal R) ≃ₐ[ℚ]
+        FreeLieAlgebra.PresentedAssociative R := FreeLieAlgebra.presentationEquiv R
+
+example (f : FreeAlgebra ℚ (Fin 4)) :
+    algebraMap ℚ (FreeAlgebra ℚ (Fin 4)) (FreeAlgebra.constantTerm f) +
+      ∑ i : Fin 4, FreeAlgebra.ι ℚ i * FreeAlgebra.firstLetter i f = f :=
+  FreeAlgebra.firstLetter_reconstruct f
+
+example (a r b : FreeAlgebra ℚ (Fin 4)) (i : Fin 4) (hr : FreeAlgebra.constantTerm r = 0) :
+    FreeAlgebra.firstLetter i (a * r * b) = FreeAlgebra.firstLetter i a * r * b +
+      FreeAlgebra.constantTerm a • (FreeAlgebra.firstLetter i r * b) :=
+  FreeAlgebra.firstLetter_mul_relator_mul i a r b hr
+
+-- Relations hold before the map to a further quotient `B`.
+example {H B : Type*} [Ring H] [Algebra ℚ H] [Ring B] [Algebra ℚ B]
+    (q : FreeAlgebra ℚ (Fin 4) →ₐ[ℚ] H) (hq : Function.Surjective q) (π : H →ₐ[ℚ] B)
+    (R : Set (FreeAlgebra ℚ (Fin 4))) (hR : ∀ r ∈ R, FreeAlgebra.constantTerm r = 0)
+    (hker : TwoSidedIdeal.ker q = TwoSidedIdeal.span R) (c : Fin 4 → H)
+    (hc : ∑ i, q (FreeAlgebra.ι ℚ i) * c i = 0) :
+    (fun i => π (c i)) ∈ FreeAlgebra.derivativeRightModule (π.comp q) R :=
+  FreeAlgebra.relationVector_mem_derivativeRightModule q hq π R hR hker c hc
+
 example {k H : Type*} [Field k] [Ring H] [Bialgebra k H]
     (G : ℕ → Submodule k H) [DirectSum.Decomposition G]
     [∀ j, FiniteDimensional k (G j)]

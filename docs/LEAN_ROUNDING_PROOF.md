@@ -31,6 +31,13 @@ the generic weighted transfer theorem from actual subcoalgebra expansion.
 `GradedExpansion.lean` converts its `7/4` factor to the ordinary `3/2` bound
 in one homogeneous degree. The explicit presentation/truncation argument
 still has to supply the subcoalgebra expansion and the constructed grading.
+`UniversalEnvelopingPresentation.lean` and `FreeLieEnvelopingPresentation.lean`
+now prove the ordinary UEA quotient equivalence and its exact two-sided
+kernel. `FreeAlgebraFirstLetter.lean` constructs the actual word-basis
+operators; `FirstLetterRelationKernel.lean` proves the right-module inclusion
+for relations computed before a further quotient, and extracts a common
+finite relator set for a finite-dimensional relation space. Their intrinsic
+degree estimates and the finite Lie truncation remain to be assembled.
 Separate modules prove the numerical relator budget and generic Lie
 derivation/free-pair lemmas. No new project assumptions have been introduced.
 See `docs/NONAMENABLE_ENGEL.md` for the precise proved/missing boundary and

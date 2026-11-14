@@ -1,0 +1,7 @@
+Amenability/LieQuotientLift.lean: required header; no proof shortcuts; 47 lines
+Amenability/UniversalEnvelopingPresentation.lean: required header; no proof shortcuts; 143 lines
+Amenability/TwoSidedIdealQuotient.lean: required header; no proof shortcuts; 48 lines
+Amenability/FreeLieEnvelopingPresentation.lean: required header; no proof shortcuts; 57 lines
+Amenability/FreeAlgebraFirstLetter.lean: required header; no proof shortcuts; 168 lines
+Amenability/FirstLetterRelationKernel.lean: required header; no proof shortcuts; 164 lines
+114 audited declarations: standard kernel foundations only

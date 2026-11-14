@@ -1,0 +1,2 @@
+Amenability/TheoremH.lean:312:  sorry
+Amenability/HopfSubalgebraProjectivity.lean:30:axiom takeuchiWigner_projective_left

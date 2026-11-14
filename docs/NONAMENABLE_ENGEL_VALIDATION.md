@@ -173,7 +173,8 @@ remain outstanding.
 
 ## Full generic weighted transfer continuation
 
-Starting HEAD was `73ee6f4d552467b9570d17b23b2c6ac6bc01c910`. The inherited
+Starting HEAD was `73ee6f4d552467b9570d17b23b2c6ac6bc01c910`; the implementation
+commit is `85968e0d1d5b31dce3703b10593b71a2d0f12e02`. The inherited
 grading and bounded-maximizer interfaces now allow the surrounding graded
 space to be infinite dimensional. The finite primitive comparison is
 telescoped, the density-filtration inclusion is proved using the constructed
@@ -198,3 +199,26 @@ interfaces and the generic transfer theorem. Its raw output is in
 | `lake build` | 0 | `validation/nonamenable-engel/transfer-full-build.txt`; 8,954 jobs |
 | `lake env lean Amenability/Tests/NonamenableEngelAxiomAudit.lean` | 0 | `validation/nonamenable-engel/transfer-axioms.txt`; all 99 closures |
 | `bash scripts/check_architecture.sh` | 0 | `validation/nonamenable-engel/transfer-architecture.txt`; no output |
+
+## Ordinary presentations and first-letter relation inclusion
+
+Starting HEAD was `85968e0d1d5b31dce3703b10593b71a2d0f12e02`.
+`UniversalEnvelopingAlgebra.quotientEquiv` proves the ordinary UEA quotient
+equivalence, and `ker_quotientMap` identifies the exact two-sided kernel.
+`FreeLieAlgebra.presentationEquiv` specializes this to any set of free Lie
+relators, using the existing Mathlib equivalence with the free associative
+algebra. `FirstLetterRelationKernel` proves the original-algebra relation
+inclusion and the finite-relator reduction. These are structural results;
+intrinsic gradings, truncation, and the weighted kernel estimate remain open.
+
+| Exact command | Exit | Evidence |
+| --- | --- | --- |
+| `lake build Amenability.Tests.NonamenableEngelFoundations Amenability.Tests.NonamenableEngelAxiomAudit` | 0 | `validation/nonamenable-engel/presentation-build.txt`; 8,813 jobs |
+| `lake build` | 0 | `validation/nonamenable-engel/presentation-full-build.txt`; 8,960 jobs |
+| `lake env lean Amenability/Tests/NonamenableEngelAxiomAudit.lean` | 0 | `validation/nonamenable-engel/presentation-axioms.txt`; all 114 closures |
+| `bash scripts/check_architecture.sh` | 0 | `validation/nonamenable-engel/presentation-architecture.txt`; no output |
+
+All 114 closures use only standard foundations. Regressions include the
+ordinary presentation type over four generators, first-letter reconstruction,
+the relator product rule, and a relation computed in `H` before a map to `B`.
+The final construction and manuscript-conformance endpoints are still absent.
