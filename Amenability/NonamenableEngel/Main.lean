@@ -27,9 +27,14 @@ import Amenability.NonamenableEngel.ScalarExtension
 import Amenability.NonamenableEngel.EnvelopingEnvelopes
 import Amenability.NonamenableEngel.Truncation
 import Amenability.NonamenableEngel.Nonamenability
+import Amenability.NonamenableEngel.Theorem
 
 /-!
 # A nonamenable Lie algebra with no free pair after any field extension
+
+For a readable entry point with the quotient definition and a single main
+statement, open `Amenability/NonamenableEngel/Theorem.lean`: its declarations
+are `L`, `main_theorem`, and `scalar_extension_theorem`.
 
 The explicit rational quotient has a positive locally finite grading and four
 independent degree-one generators. Its Engel property and absence of a free

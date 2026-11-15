@@ -10,6 +10,18 @@ property and exclusion of free pairs hold after every field extension.
 Both ordinary UEA and Lie nonamenability use the project's existing predicates.
 All audited dependency closures use only standard Lean foundations.
 
+## Start here
+
+Open [Amenability/NonamenableEngel/Theorem.lean](../Amenability/NonamenableEngel/Theorem.lean).
+It displays the construction `L := FreeLieAlgebra ℚ (Fin 4) ⧸ engelIdeal`
+and contains `HopfAmenability.NonamenableEngel.main_theorem`, which states
+together that the four generators are independent and generate `L`, that
+`L` is Engel, and that `L` is nonamenable. `scalar_extension_theorem` gives
+the Engel and no-free-pair statements after any field extension.
+
+Import it directly with `import Amenability.NonamenableEngel.Theorem`.
+`Main.lean` remains the broader umbrella and also exports these declarations.
+
 The starting checkout was branch `palomar` at
 `e2d0d1c37b78196f5473e074625263c77107de37`, with substantial unrelated
 working-tree changes. Those changes have been preserved. In particular, this
@@ -86,6 +98,8 @@ All declarations below are in `HopfAmenability.NonamenableEngel` and are
 exported by `Amenability.NonamenableEngel.Main`:
 
 - `ConstructedLie`, `generator`, `constructedGrading`, and `ConstructedEnveloping`.
+- `L` and `main_theorem`: the readable construction and combined main statement
+  in `Theorem.lean`; `scalar_extension_theorem` combines the extension results.
 - `generator_linearIndependent`, `generator_lieSpan`, `constructedGrading_zero`,
   and `finiteDimensional_constructedGrading`.
 - `constructed_ad_locallyNilpotent K a b` and `constructed_no_free_pair K f`

@@ -220,3 +220,5 @@ structural interfaces used to discharge the construction and expansion proofs.
 #print axioms HopfAmenability.NonamenableEngel.constructed_uea_not_algebraicallyAmenable
 #print axioms HopfAmenability.NonamenableEngel.constructed_not_algebraicallyAmenable
 #print axioms HopfAmenability.NonamenableEngel.constructed_not_amenable
+#print axioms HopfAmenability.NonamenableEngel.main_theorem
+#print axioms HopfAmenability.NonamenableEngel.scalar_extension_theorem

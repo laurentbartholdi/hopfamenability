@@ -9,6 +9,12 @@ quotient. All main endpoints compile and their transitive axiom closures use
 only `propext`, `Classical.choice`, and `Quot.sound`; they depend on neither
 old project-local assumption nor `sorryAx`.
 
+The readable entry point is now `Amenability/NonamenableEngel/Theorem.lean`:
+it displays the quotient as `L` and proves `main_theorem` (four independent
+generators, generation, rational Engel property and Lie nonamenability) and
+`scalar_extension_theorem` (Engel and no free pair over arbitrary extensions).
+It imports the existing proof endpoints; the umbrella `Main.lean` exports it.
+
 `NonamenableEngel/FreeBasis.lean` supplies an actual homogeneous free Lie basis
 enumerated in nondecreasing degree. `Relators.lean` defines coefficient elements
 by grouping ordered iterated brackets by parameter multiplicity, proves their

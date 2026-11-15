@@ -378,3 +378,17 @@ arbitrary finite-dimensional `W`. A line spanned by `1+x₀` is also checked.
 Both ordinary and Lie nonamenability use the existing project predicates.
 The toolchain, Mathlib manifest and existing Theorems A--J were preserved;
 unrelated working-tree changes remain unstaged.
+
+## Readable main-theorem entry point — 2026-11-15
+
+`Amenability/NonamenableEngel/Theorem.lean` now displays the concrete quotient
+as `L` and contains a combined `main_theorem`: independent four-generator
+generation, the Engel property on `L` itself, and Lie nonamenability.
+`scalar_extension_theorem` combines the arbitrary-field-extension Engel and
+no-free-pair results. The existing umbrella exports this file.
+
+`lake build Amenability.NonamenableEngel.Main Amenability.Tests.NonamenableEngelConformance Amenability.Tests.NonamenableEngelAxiomAudit`
+passed (8,909 jobs); see `validation/nonamenable-engel/entry-point-build.txt`.
+The direct audit output is retained in `entry-point-axioms.txt`: all 209
+closures, including both new theorems, use only `propext`, `Classical.choice`
+and `Quot.sound`. The architecture and whitespace checks also passed.
