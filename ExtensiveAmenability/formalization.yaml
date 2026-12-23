@@ -110,7 +110,7 @@ fidelity:
     Shestakov and Zelmanov.
 review:
   status: self-assessed
-  notes: Local structural comparison and axiom audits passed for eight claims. The full
+  notes: Local structural comparison and axiom audits passed for ten claims. The full
     thirteen-claim check is incomplete. Hosted preflight has not run.
 related_formalizations:
 - id: https://github.com/laurentbartholdi/hopfamenability/blob/6399798/formalization.yaml
@@ -135,8 +135,8 @@ alignment:
     status: proved
   - source: Theorem D (4)
     lean: ExtensiveAmenability.theoremD_adjoint
-    module: ExtensiveAmenability.Challenge
-    status: statement only
+    module: ExtensiveAmenability.Solution
+    status: proved
   - source: Theorem E
     lean: ExtensiveAmenability.theoremE
     module: ExtensiveAmenability.Solution

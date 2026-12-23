@@ -9,7 +9,7 @@ module
 public import ExtensiveAmenability.Bridge
 public import ExtensiveAmenability.Hierarchy
 public import ExtensiveAmenability.TheoremF
-public import ExtensiveAmenability.TheoremG
+public import ExtensiveAmenability.Adjoint
 
 /-! # Extensive amenability of algebras -/
 
@@ -93,6 +93,11 @@ theorem theoremG {M : Type w} [AddCommGroup M] [Module k M]
     (K : LieSubalgebra k L) (hK : ∀ x : L, x ∈ K ↔ b x = 0)
     (hKa : LieAmenable k K) : LieAmenable k L :=
   Orbit.cocycle hM b hb K hK hKa
+
+/-- **Theorem D (4).** A Lie algebra is amenable if and only if its adjoint module
+is extensively amenable. -/
+theorem theoremD_adjoint : LieAmenable k L ↔ LieExtAmenable k L L :=
+  adjoint_iff
 
 end Lie
 
