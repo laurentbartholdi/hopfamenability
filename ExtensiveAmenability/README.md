@@ -14,7 +14,7 @@ out of the proof imports. [PROOFS.md](PROOFS.md) describes the proof plan.
 | D without universe restriction | `theoremD_module` | Bridge, recovered |
 | D (4) | `theoremD_adjoint` | Forward implication in LieModules |
 | E | `theoremE` | Bridge, recovered |
-| F | `theoremF` | Level sets in PermutationModules |
+| F | `theoremF` | (3) ⇒ (2) in PermutationModules |
 | G | `theoremG` | Twisted action in Cocycles |
 | H | `theoremH` | Open |
 | I | `corollaryI_EL_le_SL` | Hierarchy, proved |
@@ -51,7 +51,8 @@ A full hosted preflight and the revised arXiv identifier remain outstanding.
 
 ## Remaining proofs
 
-* F needs the polynomial and affine comparisons of §§4.2–4.4.
+* F needs the polynomial comparisons of §§4.2 and 4.4. Section 4.3 tests all
+  required powers of each translation at once and chooses a small fiber.
   The level-set lemma accepts a bound on total loss. `GeneratorTest` proves
   §§1.3–1.4 by controlling the extra dimensions under sums and products of
   operators and applying the subexponential growth estimate at a fixed stride.
