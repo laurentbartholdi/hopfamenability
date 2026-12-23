@@ -6,6 +6,8 @@ Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 
 import Amenability.TheoremA
 import Amenability.HopfModuleMap
+import Amenability.HopfTensorModule
+import Amenability.FiniteTensorEnvelope
 import Amenability.TensorRightComodule
 import Amenability.HopfCodimOneActionTransfer
 import Amenability.HopfModuleCoalgebraBaseChange
@@ -101,34 +103,6 @@ theorem map_actionExpansion
 
 end IsHopfModuleMap
 
-/-- The diagonal action of `H` on a tensor product of two `H`-modules. -/
-def diagonalHopfAction : H ⊗[k] (M ⊗[k] Q) →ₗ[k] M ⊗[k] Q :=
-  TensorProduct.map
-      (hopfModuleAction (k := k) (H := H) (M := M))
-      (hopfModuleAction (k := k) (H := H) (M := Q)) ∘ₗ
-    (TensorProduct.tensorTensorTensorComm k H H M Q).toLinearMap ∘ₗ
-    (Coalgebra.comul (R := k) (A := H)).rTensor (M ⊗[k] Q)
-
-/-- The diagonal action by a fixed element of `H`. -/
-def diagonalHopfActionBy (h : H) : M ⊗[k] Q →ₗ[k] M ⊗[k] Q :=
-  diagonalHopfAction ∘ₗ TensorProduct.mk k H (M ⊗[k] Q) h
-
-theorem diagonalHopfActionBy_apply (h : H) (z : M ⊗[k] Q) :
-    diagonalHopfActionBy (k := k) (H := H) h z =
-      TensorProduct.map
-          (hopfModuleAction (k := k) (H := H) (M := M))
-          (hopfModuleAction (k := k) (H := H) (M := Q))
-        (TensorProduct.tensorTensorTensorComm k H H M Q
-          (Coalgebra.comul (R := k) (A := H) h ⊗ₜ[k] z)) := by
-  rfl
-
-@[simp]
-theorem diagonalHopfActionBy_tmul_of_groupLike
-    {g : H} (hg : IsGroupLikeElem k g) (m : M) (q : Q) :
-    diagonalHopfActionBy (k := k) (H := H) g (m ⊗ₜ[k] q) =
-      (g • m) ⊗ₜ[k] (g • q) := by
-  rw [diagonalHopfActionBy_apply, hg.comul_eq_tmul_self]
-  rfl
 
 /-- Action by a fixed Hopf-algebra element, restricted to a subspace of the
 module. -/
@@ -802,34 +776,6 @@ theorem coefficientDensitySubspace_largest
   have hleTensor := hmax.2 (tensorSubspace (k := k) P D) hDmax
   rw [← hCeq] at hleTensor
   exact (tensorSubspace_le_iff (k := k) hP).1 hleTensor
-
-/-- A finite-dimensional tensor subspace is supported on finite-dimensional
-subspaces of both tensor factors. -/
-theorem exists_finite_tensor_envelope
-    (X : Submodule k (M ⊗[k] Q)) [FiniteDimensional k X] :
-    ∃ (P : Submodule k M) (R : Submodule k Q),
-      FiniteDimensional k P ∧ FiniteDimensional k R ∧
-        X ≤ LinearMap.range (TensorProduct.mapIncl P R) := by
-  let e := Module.finBasis k X
-  let s : Set (M ⊗[k] Q) :=
-    Set.range fun i : Fin (finrank k X) => (e i : M ⊗[k] Q)
-  have hs : s.Finite := Set.finite_range _
-  obtain ⟨P, R, hP, hR, hsupp⟩ :=
-    TensorProduct.exists_finite_submodule_of_setFinite s hs
-  let : Module.Finite k P := hP
-  let : Module.Finite k R := hR
-  let : FiniteDimensional k P := by infer_instance
-  let : FiniteDimensional k R := by infer_instance
-  refine ⟨P, R, inferInstance, inferInstance, ?_⟩
-  intro x hx
-  let x' : X := ⟨x, hx⟩
-  have hxsum : x = ∑ i, (e.repr x') i • (e i : M ⊗[k] Q) := by
-    simpa only [Submodule.coe_sum, Submodule.coe_smul] using
-      (congrArg Subtype.val (e.sum_repr x')).symm
-  rw [hxsum]
-  exact Submodule.sum_mem _ fun i _ =>
-    Submodule.smul_mem _ _ (hsupp
-      (show (e i : M ⊗[k] Q) ∈ s from ⟨i, rfl⟩))
 
 /-- The ambient image of a tensor subspace supported on two ambient
 submodules. -/
@@ -1912,6 +1858,189 @@ theorem exists_action_ratio_le_of_finite_extension
     mul_div_mul_left _ _ hd] at hratio
   exact hratio
 
+set_option maxHeartbeats 800000 in
+-- The coefficient-density filtration involves several finite tensor envelopes.
+/-- Split-field tensor-factor extraction from an injective diagonal-equivariant map.
+The source and tensor factors are ordinary modules, not module coalgebras. -/
+theorem exists_action_ratio_le_of_injective_diagonalMap_of_completeFlag
+    [Coalgebra.IsCocomm k H]
+    (A : FiniteSubcoalgebra k H)
+    (hflag : PrimalTransfer.HasCompleteSubcoalgebraFlag A)
+    {N : Type*} [AddCommGroup N] [Module k N] [Module H N]
+    [IsScalarTower k H N]
+    (ρ : N →ₗ[k] M ⊗[k] Q) (hρinj : Function.Injective ρ)
+    (hρ : ∀ (a : H) (n : N), ρ (a • n) =
+      diagonalHopfActionBy (k := k) (H := H) a (ρ n))
+    (E : Submodule k N) [FiniteDimensional k E]
+    (hE : E ≠ ⊥) :
+    ∃ V : Submodule k Q,
+      V ≠ ⊥ ∧ FiniteDimensional k V ∧
+        (sfinrank k (actionSubspace A.carrier V) : ℚ) /
+            sfinrank k V ≤
+          (sfinrank k (actionSubspace A.carrier E) : ℚ) /
+            sfinrank k E := by
+  let AE : Submodule k N := actionSubspace A.carrier E
+  let X₀ : Submodule k (M ⊗[k] Q) := E.map ρ
+  let Y₀ : Submodule k (M ⊗[k] Q) := AE.map ρ
+  let Z : Submodule k (M ⊗[k] Q) := X₀ ⊔ Y₀
+  let : FiniteDimensional k AE :=
+    finiteDimensional_actionSubspace A.carrier E
+  let : FiniteDimensional k X₀ := by
+    dsimp [X₀]
+    infer_instance
+  let : FiniteDimensional k Y₀ := by
+    dsimp [Y₀]
+    infer_instance
+  let : FiniteDimensional k Z := by
+    dsimp [Z]
+    infer_instance
+  obtain ⟨P, R, hPfd, hRfd, hZsupport⟩ := exists_finite_tensor_envelope Z
+  let : FiniteDimensional k P := hPfd
+  let : FiniteDimensional k R := hRfd
+  let S : Submodule k Q := R ⊔ actionSubspace A.carrier R
+  let : FiniteDimensional k S := by
+    dsimp [S]
+    infer_instance
+  have hXsupport : X₀ ≤ LinearMap.range (TensorProduct.mapIncl P R) :=
+    le_trans le_sup_left hZsupport
+  have hYsupportR : Y₀ ≤ LinearMap.range (TensorProduct.mapIncl P R) :=
+    le_trans le_sup_right hZsupport
+  have hYsupport : Y₀ ≤ LinearMap.range (TensorProduct.mapIncl P S) :=
+    hYsupportR.trans (range_mapIncl_mono le_rfl le_sup_left)
+  let X : Submodule k (P ⊗[k] R) := internalTensorSubspace P R X₀
+  let Y : Submodule k (P ⊗[k] S) := internalTensorSubspace P S Y₀
+  have hXimage : ambientTensorImage P R X = X₀ :=
+    ambientTensorImage_internalTensorSubspace P R X₀ hXsupport
+  have hYimage : ambientTensorImage P S Y = Y₀ :=
+    ambientTensorImage_internalTensorSubspace P S Y₀ hYsupport
+  have hX₀ne : X₀ ≠ ⊥ := by
+    intro hbot
+    have hmapzero : ∀ e : E, ρ e = 0 := by
+      intro e
+      have : ρ e ∈ X₀ := ⟨(e : N), e.2, rfl⟩
+      rw [hbot] at this
+      simpa using this
+    let : Nontrivial E := Submodule.nontrivial_iff_ne_bot.mpr hE
+    obtain ⟨e, he⟩ := exists_ne (0 : E)
+    exact he (Subtype.ext (hρinj ((hmapzero e).trans (map_zero ρ).symm)))
+  have hXne : X ≠ ⊥ := by
+    intro hbot
+    apply hX₀ne
+    rw [← hXimage, hbot]
+    exact Submodule.map_bot _
+  have hPne : P ≠ ⊥ := by
+    intro hPbot
+    apply hX₀ne
+    rw [← hXimage]
+    apply le_antisymm
+    · rintro _ ⟨z, hz, rfl⟩
+      clear hz
+      induction z using TensorProduct.induction_on with
+      | zero => simp
+      | add z z' hz hz' => simpa only [map_add] using add_mem hz hz'
+      | tmul p r =>
+          have hp : (p : M) = 0 := by
+            have hpbot : (p : M) ∈ (⊥ : Submodule k M) := by
+              rw [← hPbot]
+              exact p.2
+            simpa using hpbot
+          rw [show TensorProduct.mapIncl P R (p ⊗ₜ[k] r) =
+              (p : M) ⊗ₜ[k] (r : Q) from rfl, hp, zero_tmul]
+          exact zero_mem _
+    · exact bot_le
+  let : Nontrivial P := Submodule.nontrivial_iff_ne_bot.mpr hPne
+  have hPpos : 0 < finrank k P := Module.finrank_pos
+  have hdiag : ∀ (a : A.carrier) (x : X),
+      diagonalHopfActionBy (k := k) (H := H) (a : H)
+          (TensorProduct.mapIncl P R x) ∈ ambientTensorImage P S Y := by
+    intro a x
+    rw [hYimage]
+    have hx₀ : TensorProduct.mapIncl P R x ∈ X₀ := by
+      rw [← hXimage]
+      exact ⟨x, x.2, rfl⟩
+    rcases hx₀ with ⟨e, he, hρe⟩
+    rw [← hρe, ← hρ]
+    exact ⟨(a : H) • e,
+      product_mem_actionSubspace a.2 he, rfl⟩
+  have hact : ∀ (a : A.carrier) (r : R),
+      (a : H) • (r : Q) ∈ S := by
+    intro a r
+    exact Submodule.mem_sup_right (product_mem_actionSubspace a.2 r.2)
+  have htransfer : ∀ t : ℚ,
+      actionSubspace A.carrier
+          (ambientImage R (coefficientDensitySubspace X t)) ≤
+        ambientImage S (coefficientDensitySubspace Y t) :=
+    fun t => coefficientDensity_transfer_of_completeFlag
+      A hflag P R S hPpos X Y hdiag hact t
+  obtain ⟨t, hCt, hratio⟩ :=
+    exists_coefficient_ratio_le_of_pointwise_transfer
+      A.carrier P hPpos R S X Y hXne htransfer
+  let V : Submodule k Q := ambientImage R (coefficientDensitySubspace X t)
+  let : FiniteDimensional k V :=
+    FiniteDimensional.of_surjective
+      (ambientImageEquiv R (coefficientDensitySubspace X t)).toLinearMap
+      (ambientImageEquiv R (coefficientDensitySubspace X t)).surjective
+  have hVne : V ≠ ⊥ := by
+    intro hbot
+    apply hCt
+    rw [eq_bot_iff]
+    intro c hc
+    have : ((c : R) : Q) ∈ V := ⟨c, hc, rfl⟩
+    rw [hbot] at this
+    exact Subtype.ext (by simpa using this)
+  have hdimX₀ : sfinrank k X₀ = finrank k E := by
+    let ρE : E →ₗ[k] M ⊗[k] Q := ρ.domRestrict E
+    have hrangeρE : LinearMap.range ρE = X₀ := by
+      ext x
+      constructor
+      · rintro ⟨e, rfl⟩
+        exact ⟨(e : N), e.2, rfl⟩
+      · rintro ⟨m, hm, rfl⟩
+        exact ⟨(⟨m, hm⟩ : E), rfl⟩
+    have hkerρE : LinearMap.ker ρE = ⊥ := LinearMap.ker_eq_bot.2
+      (hρinj.comp E.injective_subtype)
+    have hrank := LinearMap.finrank_range_add_finrank_ker ρE
+    rw [← hrangeρE]
+    simp only [sfinrank]
+    rw [hkerρE, finrank_bot, add_zero] at hrank
+    exact hrank
+  have hdimY₀ : sfinrank k Y₀ = finrank k AE := by
+    let ρAE : AE →ₗ[k] M ⊗[k] Q := ρ.domRestrict AE
+    have hrangeρAE : LinearMap.range ρAE = Y₀ := by
+      ext x
+      constructor
+      · rintro ⟨e, rfl⟩
+        exact ⟨(e : N), e.2, rfl⟩
+      · rintro ⟨m, hm, rfl⟩
+        exact ⟨(⟨m, hm⟩ : AE), rfl⟩
+    have hkerρAE : LinearMap.ker ρAE = ⊥ := LinearMap.ker_eq_bot.2
+      (hρinj.comp AE.injective_subtype)
+    have hrank := LinearMap.finrank_range_add_finrank_ker ρAE
+    rw [← hrangeρAE]
+    simp only [sfinrank]
+    rw [hkerρAE, finrank_bot, add_zero] at hrank
+    exact hrank
+  have hdimX : finrank k X = finrank k E := by
+    calc
+      finrank k X = finrank k (ambientTensorImage P R X) :=
+        (ambientTensorImageEquiv P R X).finrank_eq
+      _ = finrank k X₀ := by rw [hXimage]
+      _ = finrank k E := hdimX₀
+  have hdimY : finrank k Y = finrank k AE := by
+    calc
+      finrank k Y = finrank k (ambientTensorImage P S Y) :=
+        (ambientTensorImageEquiv P S Y).finrank_eq
+      _ = finrank k Y₀ := by rw [hYimage]
+      _ = finrank k AE := hdimY₀
+  refine ⟨V, hVne, inferInstance, ?_⟩
+  rw [show sfinrank k V =
+      sfinrank k (coefficientDensitySubspace X t) by
+        exact finrank_ambientImage R (coefficientDensitySubspace X t),
+    show sfinrank k E = finrank k E from rfl,
+    show sfinrank k (actionSubspace A.carrier E) = finrank k AE from rfl,
+    ← hdimX, ← hdimY]
+  exact hratio
+
 end TensorSubspaceLattice
 
 section Coalgebra
@@ -1996,10 +2125,7 @@ theorem coactionAlong_smul (q : M →ₗc[k] Q)
             LinearMap.lTensor_tmul]
           rw [hq h₂ m₂]
 
-set_option maxHeartbeats 800000 in
--- Constructing both coefficient envelopes requires extra elaboration time.
-/-- The split-field quotient estimate obtained by coefficient-density
-averaging. -/
+/-- The split-field quotient estimate obtained by coefficient-density averaging. -/
 theorem exists_action_ratio_le_of_completeFlag
     [Coalgebra.IsCocomm k H]
     (A : FiniteSubcoalgebra k H)
@@ -2013,170 +2139,9 @@ theorem exists_action_ratio_le_of_completeFlag
         (sfinrank k (actionSubspace A.carrier V) : ℚ) /
             sfinrank k V ≤
           (sfinrank k (actionSubspace A.carrier E) : ℚ) /
-            sfinrank k E := by
-  let ρ : M →ₗ[k] M ⊗[k] Q := coactionAlong q
-  let AE : Submodule k M := actionSubspace A.carrier E
-  let X₀ : Submodule k (M ⊗[k] Q) := E.map ρ
-  let Y₀ : Submodule k (M ⊗[k] Q) := AE.map ρ
-  let Z : Submodule k (M ⊗[k] Q) := X₀ ⊔ Y₀
-  let : FiniteDimensional k AE :=
-    finiteDimensional_actionSubspace A.carrier E
-  let : FiniteDimensional k X₀ := by
-    dsimp [X₀]
-    infer_instance
-  let : FiniteDimensional k Y₀ := by
-    dsimp [Y₀]
-    infer_instance
-  let : FiniteDimensional k Z := by
-    dsimp [Z]
-    infer_instance
-  obtain ⟨P, R, hPfd, hRfd, hZsupport⟩ := exists_finite_tensor_envelope Z
-  let : FiniteDimensional k P := hPfd
-  let : FiniteDimensional k R := hRfd
-  let S : Submodule k Q := R ⊔ actionSubspace A.carrier R
-  let : FiniteDimensional k S := by
-    dsimp [S]
-    infer_instance
-  have hXsupport : X₀ ≤ LinearMap.range (TensorProduct.mapIncl P R) :=
-    le_trans le_sup_left hZsupport
-  have hYsupportR : Y₀ ≤ LinearMap.range (TensorProduct.mapIncl P R) :=
-    le_trans le_sup_right hZsupport
-  have hYsupport : Y₀ ≤ LinearMap.range (TensorProduct.mapIncl P S) :=
-    hYsupportR.trans (range_mapIncl_mono le_rfl le_sup_left)
-  let X : Submodule k (P ⊗[k] R) := internalTensorSubspace P R X₀
-  let Y : Submodule k (P ⊗[k] S) := internalTensorSubspace P S Y₀
-  have hXimage : ambientTensorImage P R X = X₀ :=
-    ambientTensorImage_internalTensorSubspace P R X₀ hXsupport
-  have hYimage : ambientTensorImage P S Y = Y₀ :=
-    ambientTensorImage_internalTensorSubspace P S Y₀ hYsupport
-  have hρinj : Function.Injective ρ := coactionAlong_injective q
-  have hX₀ne : X₀ ≠ ⊥ := by
-    intro hbot
-    have hmapzero : ∀ e : E, ρ e = 0 := by
-      intro e
-      have : ρ e ∈ X₀ := ⟨(e : M), e.2, rfl⟩
-      rw [hbot] at this
-      simpa using this
-    let : Nontrivial E := Submodule.nontrivial_iff_ne_bot.mpr hE
-    obtain ⟨e, he⟩ := exists_ne (0 : E)
-    exact he (Subtype.ext (hρinj ((hmapzero e).trans (map_zero ρ).symm)))
-  have hXne : X ≠ ⊥ := by
-    intro hbot
-    apply hX₀ne
-    rw [← hXimage, hbot]
-    exact Submodule.map_bot _
-  have hPne : P ≠ ⊥ := by
-    intro hPbot
-    apply hX₀ne
-    rw [← hXimage]
-    apply le_antisymm
-    · rintro _ ⟨z, hz, rfl⟩
-      clear hz
-      induction z using TensorProduct.induction_on with
-      | zero => simp
-      | add z z' hz hz' => simpa only [map_add] using add_mem hz hz'
-      | tmul p r =>
-          have hp : (p : M) = 0 := by
-            have hpbot : (p : M) ∈ (⊥ : Submodule k M) := by
-              rw [← hPbot]
-              exact p.2
-            simpa using hpbot
-          rw [show TensorProduct.mapIncl P R (p ⊗ₜ[k] r) =
-              (p : M) ⊗ₜ[k] (r : Q) from rfl, hp, zero_tmul]
-          exact zero_mem _
-    · exact bot_le
-  let : Nontrivial P := Submodule.nontrivial_iff_ne_bot.mpr hPne
-  have hPpos : 0 < finrank k P := Module.finrank_pos
-  have hdiag : ∀ (a : A.carrier) (x : X),
-      diagonalHopfActionBy (k := k) (H := H) (a : H)
-          (TensorProduct.mapIncl P R x) ∈ ambientTensorImage P S Y := by
-    intro a x
-    rw [hYimage]
-    have hx₀ : TensorProduct.mapIncl P R x ∈ X₀ := by
-      rw [← hXimage]
-      exact ⟨x, x.2, rfl⟩
-    rcases hx₀ with ⟨e, he, hρe⟩
-    rw [← hρe, ← coactionAlong_smul q hq]
-    exact ⟨(a : H) • e,
-      product_mem_actionSubspace a.2 he, rfl⟩
-  have hact : ∀ (a : A.carrier) (r : R),
-      (a : H) • (r : Q) ∈ S := by
-    intro a r
-    exact Submodule.mem_sup_right (product_mem_actionSubspace a.2 r.2)
-  have htransfer : ∀ t : ℚ,
-      actionSubspace A.carrier
-          (ambientImage R (coefficientDensitySubspace X t)) ≤
-        ambientImage S (coefficientDensitySubspace Y t) :=
-    fun t => coefficientDensity_transfer_of_completeFlag
-      A hflag P R S hPpos X Y hdiag hact t
-  obtain ⟨t, hCt, hratio⟩ :=
-    exists_coefficient_ratio_le_of_pointwise_transfer
-      A.carrier P hPpos R S X Y hXne htransfer
-  let V : Submodule k Q := ambientImage R (coefficientDensitySubspace X t)
-  let : FiniteDimensional k V :=
-    FiniteDimensional.of_surjective
-      (ambientImageEquiv R (coefficientDensitySubspace X t)).toLinearMap
-      (ambientImageEquiv R (coefficientDensitySubspace X t)).surjective
-  have hVne : V ≠ ⊥ := by
-    intro hbot
-    apply hCt
-    rw [eq_bot_iff]
-    intro c hc
-    have : ((c : R) : Q) ∈ V := ⟨c, hc, rfl⟩
-    rw [hbot] at this
-    exact Subtype.ext (by simpa using this)
-  have hdimX₀ : sfinrank k X₀ = finrank k E := by
-    let ρE : E →ₗ[k] M ⊗[k] Q := ρ.domRestrict E
-    have hrangeρE : LinearMap.range ρE = X₀ := by
-      ext x
-      constructor
-      · rintro ⟨e, rfl⟩
-        exact ⟨(e : M), e.2, rfl⟩
-      · rintro ⟨m, hm, rfl⟩
-        exact ⟨(⟨m, hm⟩ : E), rfl⟩
-    have hkerρE : LinearMap.ker ρE = ⊥ := LinearMap.ker_eq_bot.2
-      (hρinj.comp E.injective_subtype)
-    have hrank := LinearMap.finrank_range_add_finrank_ker ρE
-    rw [← hrangeρE]
-    simp only [sfinrank]
-    rw [hkerρE, finrank_bot, add_zero] at hrank
-    exact hrank
-  have hdimY₀ : sfinrank k Y₀ = finrank k AE := by
-    let ρAE : AE →ₗ[k] M ⊗[k] Q := ρ.domRestrict AE
-    have hrangeρAE : LinearMap.range ρAE = Y₀ := by
-      ext x
-      constructor
-      · rintro ⟨e, rfl⟩
-        exact ⟨(e : M), e.2, rfl⟩
-      · rintro ⟨m, hm, rfl⟩
-        exact ⟨(⟨m, hm⟩ : AE), rfl⟩
-    have hkerρAE : LinearMap.ker ρAE = ⊥ := LinearMap.ker_eq_bot.2
-      (hρinj.comp AE.injective_subtype)
-    have hrank := LinearMap.finrank_range_add_finrank_ker ρAE
-    rw [← hrangeρAE]
-    simp only [sfinrank]
-    rw [hkerρAE, finrank_bot, add_zero] at hrank
-    exact hrank
-  have hdimX : finrank k X = finrank k E := by
-    calc
-      finrank k X = finrank k (ambientTensorImage P R X) :=
-        (ambientTensorImageEquiv P R X).finrank_eq
-      _ = finrank k X₀ := by rw [hXimage]
-      _ = finrank k E := hdimX₀
-  have hdimY : finrank k Y = finrank k AE := by
-    calc
-      finrank k Y = finrank k (ambientTensorImage P S Y) :=
-        (ambientTensorImageEquiv P S Y).finrank_eq
-      _ = finrank k Y₀ := by rw [hYimage]
-      _ = finrank k AE := hdimY₀
-  refine ⟨V, hVne, inferInstance, ?_⟩
-  rw [show sfinrank k V =
-      sfinrank k (coefficientDensitySubspace X t) by
-        exact finrank_ambientImage R (coefficientDensitySubspace X t),
-    show sfinrank k E = finrank k E from rfl,
-    show sfinrank k (actionSubspace A.carrier E) = finrank k AE from rfl,
-    ← hdimX, ← hdimY]
-  exact hratio
+            sfinrank k E :=
+  exists_action_ratio_le_of_injective_diagonalMap_of_completeFlag A hflag
+    (coactionAlong q) (coactionAlong_injective q) (coactionAlong_smul q hq) E hE
 
 set_option maxHeartbeats 800000 in
 -- Scalar extension and the two ratio translations require extra elaboration time.

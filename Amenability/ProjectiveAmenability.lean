@@ -6,6 +6,7 @@ Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 
 import Amenability.UniversalEnvelopingExtension
 import Amenability.HopfSubalgebraProjectivity
+import Amenability.AlgebraicModuleAmenability
 
 /-! # Amenability descent along projective modules -/
 
@@ -21,30 +22,6 @@ variable {k : Type u} {L : Type v}
 variable [Field k] [LieRing L] [LieAlgebra k L]
 
 local notation "U" => UniversalEnvelopingAlgebra k L
-
-section AlgebraicAmenability
-
-variable {A : Type*} {Q : Type*}
-variable [Ring A] [Algebra k A]
-variable [AddCommGroup Q] [Module k Q] [Module A Q]
-variable [IsScalarTower k A Q]
-
-/-- The algebraic expansion `E + F E`, stated without any coalgebraic
-assumptions on the acting algebra. -/
-def algebraModuleExpansion (F : Submodule k A) (E : Submodule k Q) :
-    Submodule k Q :=
-  E ⊔ Submodule.map₂ (Algebra.lsmul k k Q).toLinearMap F E
-
-/-- Elek amenability for a module over an arbitrary associative algebra. -/
-def IsAlgebraicallyAmenableModule : Prop :=
-  ∀ (F : Submodule k A), FiniteDimensional k F →
-    ∀ ε : ℚ, 0 < ε →
-      ∃ E : Submodule k Q,
-        E ≠ ⊥ ∧ FiniteDimensional k E ∧
-          (sfinrank k (algebraModuleExpansion F E) : ℚ) ≤
-            (1 + ε) * sfinrank k E
-
-end AlgebraicAmenability
 
 section FreeModuleSupport
 
@@ -637,4 +614,3 @@ end ProjectiveModuleDescent
 
 end
 end HopfAmenability
-

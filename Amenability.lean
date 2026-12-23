@@ -16,6 +16,13 @@ import Amenability.TheoremI
 import Amenability.TheoremJ
 import Amenability.GroupPermanence
 import Amenability.GroupCleftExactSequence
+import Amenability.OrdinaryHopfModuleAmenability
+import Amenability.SymmetricLocalFiniteness
+import Amenability.ExtensiveImpliesAmenable
+import Amenability.ExtensiveAmenableHopfAlgebra
+import Amenability.ExtensiveQuotient
+import Amenability.ExtensiveExtension
+import Amenability.ExtensivePermanence
 import Amenability.NonamenableEngel
 
 /-!
@@ -36,6 +43,50 @@ coalgebra quotients. -/
 /- Theorem C: a cocommutative Hopf algebra is amenable exactly when all its
 nonzero module coalgebras are amenable. -/
 #check HopfAmenability.isAmenableHopfAlgebra_iff_all_nonzero_moduleCoalgebras
+
+/- Extensive-amenability article, Lemma 1.1 and Corollary 1.2: tensor-factor
+extraction holds for ordinary modules, and a cocommutative Hopf algebra is
+amenable exactly when every nonzero ordinary module is amenable. -/
+#check HopfAmenability.IsAlgebraicallyAmenableModule.tensorFactor
+#check HopfAmenability.isAlgebraicallyAmenableModule_of_isAmenableHopfAlgebra
+#check HopfAmenability.isAmenableHopfAlgebra_iff_all_nonzero_modules
+
+/- Extensive-amenability article, Definition A and Proposition B: use the
+concrete symmetric smash product; every locally finite module is extensively
+amenable, including finite-dimensional modules and the zero module. -/
+#check HopfAmenability.IsExtensivelyAmenableModule
+#check HopfAmenability.isExtensivelyAmenable_of_locallyFinite
+#check HopfAmenability.isExtensivelyAmenable_of_finiteDimensional
+#check HopfAmenability.isExtensivelyAmenableModule_of_subsingleton
+
+/- Extensive-amenability article, Theorem C: every nonzero extensively
+amenable module is ordinarily amenable, in every characteristic. -/
+#check HopfAmenability.IsExtensivelyAmenableModule.isAmenable
+
+/- Extensive-amenability article, Theorem D: every module over an amenable
+cocommutative Hopf algebra is extensively amenable, including its regular module. -/
+#check HopfAmenability.isExtensivelyAmenable_of_amenableHopfAlgebra
+#check HopfAmenability.isExtensivelyAmenable_regular_of_amenableHopfAlgebra
+
+/- Extensive-amenability article, quotient part of Corollary 3.2:
+extensive amenability descends through every equivariant surjection. -/
+#check HopfAmenability.IsExtensivelyAmenableModule.of_surjective
+#check HopfAmenability.IsExtensivelyAmenableModule.quotient
+#check HopfAmenability.isExtensivelyAmenableModule_iff_of_equiv
+
+/- Extensive-amenability article, Lemma 1.3 and the extension direction of
+Theorem E: coalgebra normal-basis induction applies to ordinary modules,
+and extensive amenability is preserved by arbitrary nonsplit extensions. -/
+#check HopfAmenability.NormalBasisModule.isAlgebraicallyAmenableModule
+#check HopfAmenability.isExtensivelyAmenable_of_shortExact
+
+/- Extensive-amenability article, Theorem E and Corollary 3.2: an arbitrary
+short exact sequence has extensively amenable middle term iff both ends do;
+in particular, submodules and finite direct sums preserve extensive amenability. -/
+#check HopfAmenability.isExtensivelyAmenable_exact_iff
+#check HopfAmenability.IsExtensivelyAmenableModule.submodule
+#check HopfAmenability.IsExtensivelyAmenableModule.of_injective
+#check HopfAmenability.isExtensivelyAmenable_prod_iff
 
 /- Theorem D: Hopf subalgebras of amenable cocommutative Hopf algebras are
 amenable. -/
