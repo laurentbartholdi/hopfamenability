@@ -7,6 +7,7 @@ Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 module
 
 public import ExtensiveAmenability.Bridge
+public import ExtensiveAmenability.Hierarchy
 
 /-! # Extensive amenability of algebras -/
 
@@ -67,4 +68,21 @@ theorem theoremE {M : Type w} {N : Type w} {P : Type w}
   Bridge.theoremE i p hi hip hp
 
 end Hopf
+
+section Growth
+
+variable (k : Type u) [Field k]
+
+/-- **Corollary I**, the inclusion `EL ⊆ SL`. -/
+theorem corollaryI_EL_le_SL (L : Type u) [LieRing L] [LieAlgebra k L]
+    (hL : EL k L) : SL k L :=
+  Hierarchy.EL_le_SL k L hL
+
+/-- **Corollary I**, the inclusion `SL ⊆ AL` in the class of amenable algebras. -/
+theorem corollaryI_SL_le_AL (L : Type u) [LieRing L] [LieAlgebra k L]
+    (hL : SL k L) : LieAmenable k L :=
+  Hierarchy.SL_le_AL k L hL
+
+end Growth
+
 end ExtensiveAmenability
