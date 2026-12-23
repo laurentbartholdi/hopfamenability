@@ -11,6 +11,7 @@ public import ExtensiveAmenability.Hierarchy
 public import ExtensiveAmenability.TheoremF
 public import ExtensiveAmenability.Adjoint
 public import ExtensiveAmenability.Involvement
+public import ExtensiveAmenability.TheoremH
 
 /-! # Extensive amenability of algebras -/
 
@@ -105,6 +106,13 @@ end Lie
 section Growth
 
 variable (k : Type u) [Field k]
+
+/-- **Theorem H.** Over every field there is a finitely generated simple amenable
+Lie algebra of exponential growth. -/
+theorem theoremH : ∃ (L : Type u) (_ : LieRing L) (_ : LieAlgebra k L),
+    LieAlgebra.IsSimple k L ∧ LieAmenable k L ∧
+      FinitelyGeneratedExponentialGrowth k L :=
+  ⟨Example.Witness k, inferInstance, inferInstance, Example.properties k⟩
 
 /-- **Corollary I**, the inclusion `EL ⊆ SL`. -/
 theorem corollaryI_EL_le_SL (L : Type u) [LieRing L] [LieAlgebra k L]
