@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Draft. Awaiting five proofs, a revised source version and full verification.
+# Replace the source version when the revision containing Theorem H is posted.
 version: v0.4
 project:
   name: On extensive amenability of algebras
@@ -32,7 +32,7 @@ classification:
   - 43A07
   - 17B35
 status:
-  scope: Eight of the thirteen target declarations have proofs. Counts below cover the extensive
+  scope: All thirteen target declarations have proofs. Counts below cover the extensive
     amenability proof library and exclude the independent Challenge placeholders. The original
     library contains a projectivity axiom and an incomplete PSZ construction, neither used here.
   sorry_count: 0
@@ -59,6 +59,11 @@ status:
     sorry_count: 0
     axioms: [propext, Classical.choice, Quot.sound]
     comparator_config: ExtensiveAmenability/comparator.json
+  - declaration: ExtensiveAmenability.theoremD_adjoint
+    file: ExtensiveAmenability/Solution.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: ExtensiveAmenability/comparator.json
   - declaration: ExtensiveAmenability.theoremE
     file: ExtensiveAmenability/Solution.lean
     sorry_count: 0
@@ -69,12 +74,32 @@ status:
     sorry_count: 0
     axioms: [propext, Classical.choice, Quot.sound]
     comparator_config: ExtensiveAmenability/comparator.json
+  - declaration: ExtensiveAmenability.theoremG
+    file: ExtensiveAmenability/Solution.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: ExtensiveAmenability/comparator.json
+  - declaration: ExtensiveAmenability.theoremH
+    file: ExtensiveAmenability/Solution.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: ExtensiveAmenability/comparator.json
   - declaration: ExtensiveAmenability.corollaryI_EL_le_SL
     file: ExtensiveAmenability/Solution.lean
     sorry_count: 0
     axioms: [propext, Classical.choice, Quot.sound]
     comparator_config: ExtensiveAmenability/comparator.json
+  - declaration: ExtensiveAmenability.corollaryI_EL_ne_SL
+    file: ExtensiveAmenability/Solution.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: ExtensiveAmenability/comparator.json
   - declaration: ExtensiveAmenability.corollaryI_SL_le_AL
+    file: ExtensiveAmenability/Solution.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: ExtensiveAmenability/comparator.json
+  - declaration: ExtensiveAmenability.corollaryI_SL_ne_AL
     file: ExtensiveAmenability/Solution.lean
     sorry_count: 0
     axioms: [propext, Classical.choice, Quot.sound]
@@ -98,20 +123,22 @@ automation:
     remain with Laurent Bartholdi.
 fidelity:
   divergences: >-
-    Amenability is Elek's Følner condition with rational tolerances. The smash product Sym(M)#A occurs in
+    Amenability uses Elek's strict Følner inequality with rational tolerances, excluding zero test spaces. The smash product Sym(M)#A occurs in
     the statements only through its action on Sym(M), on which amenability of Sym(M) depends; the Hopf algebra
     itself is constructed in the library. For Lie algebras the action of U(L) on Sym(M) is characterized
-    by derivations. Extensive amenability of a G-set is stated in Følner form rather than by invariant means
+    by derivations and proved to agree with the enveloping Hopf algebra action. Extensive amenability of a G-set is stated in Følner form rather than by invariant means
     on its finite subsets. Theorem D is split into three declarations, one of which removes the universe
     restriction on the module, and Corollary I into four. Several proofs differ from those of the paper,
     as listed in ExtensiveAmenability/PROOFS.md; the proof of Theorem F avoids the theorem of Juschenko,
-    Matte Bon, Monod and de la Salle, the plan treats simplicity in Theorem H for matrices of size 5 by elementary
-    means, and aims to show strictness of EL in SL over every field without the construction of Petrogradsky,
-    Shestakov and Zelmanov.
+    Matte Bon, Monod and de la Salle, the library proves simplicity in Theorem H for matrices of size 5 by elementary
+    means, and shows strictness of EL in SL over every field without the construction of Petrogradsky,
+    Shestakov and Zelmanov. The exponential word uses a variable number of repeated blocks to retain a
+    strict majority of holes. The cut kernel is treated via uniformly bounded locality of products.
 review:
   status: self-assessed
-  notes: Local structural comparison and axiom audits passed for eleven claims. The full
-    thirteen-claim check is incomplete. Hosted preflight has not run.
+  notes: Local structural comparison and axiom audits passed for all thirteen claims.
+    The independent Challenge contains thirteen deliberate placeholders. The public
+    source version covering the new results still needs to be identified.
 related_formalizations:
 - id: https://github.com/laurentbartholdi/hopfamenability/blob/6399798/formalization.yaml
   relationship: builds-on
@@ -151,8 +178,8 @@ alignment:
     status: proved
   - source: Theorem H
     lean: ExtensiveAmenability.theoremH
-    module: ExtensiveAmenability.Challenge
-    status: statement only
+    module: ExtensiveAmenability.Solution
+    status: proved
   - source: Corollary I
     lean: ExtensiveAmenability.corollaryI_EL_le_SL
     module: ExtensiveAmenability.Solution
@@ -167,5 +194,5 @@ alignment:
     status: proved
   - source: Corollary I
     lean: ExtensiveAmenability.corollaryI_SL_ne_AL
-    module: ExtensiveAmenability.Challenge
-    status: statement only
+    module: ExtensiveAmenability.Solution
+    status: proved

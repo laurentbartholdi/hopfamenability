@@ -37,42 +37,29 @@ assert {name for name, body in declarations if 'by sorry' in body} == {
 assert len(re.findall(r'\bsorry\b', '\n'.join(
     line for line in challenge.splitlines() if line.strip() == 'by sorry'))) == len(config['theorem_names'])
 assert len(config['theorem_names']) == len(set(config['theorem_names']))
-# Audit every exported proof even if some declarations are still absent.
-work = pathlib.Path(sys.argv[1])
-missing = []
+# Compare the exact signatures before checking their elaborated declarations.
 for name in config['theorem_names']:
     short = name.rsplit('.', 1)[1]
     pattern = rf'theorem {re.escape(short)}\b(.*?) :=\n'
     left = re.search(pattern, challenge, re.S)
     right = re.search(pattern, solution, re.S)
-    if not right:
-        missing.append(name)
-        continue
-    assert left and left.group(1) == right.group(1), name
-(work / 'missing').write_text(''.join(name + '\n' for name in missing))
-config['theorem_names'] = [n for n in config['theorem_names'] if n not in missing]
-(work / 'audit.json').write_text(json.dumps(config))
+    assert left and right and left.group(1) == right.group(1), name
 path = pathlib.Path(sys.argv[1]) / 'Audit.lean'
 path.write_text('import ExtensiveAmenability.Solution\n' + ''.join('#print axioms ' + n + '\n' for n in config['theorem_names']))
 PY
 LEAN_PATH="$work${LEAN_PATH:+:$LEAN_PATH}" lake env lean -DwarningAsError=true \
-  --run Palomar/CheckStatements.lean PalomarCanonicalCheck.Challenge "$work/audit.json" ExtensiveAmenability.Solution
+  --run Palomar/CheckStatements.lean PalomarCanonicalCheck.Challenge ExtensiveAmenability/comparator.json ExtensiveAmenability.Solution
 
 lake env lean "$work/Audit.lean" > "$work/axioms.txt"
 cat "$work/axioms.txt"
 python3 - "$work/axioms.txt" <<'PY'
 import json, pathlib, re, sys
 text = pathlib.Path(sys.argv[1]).read_text()
-config = json.loads(pathlib.Path(sys.argv[1]).with_name('audit.json').read_text())
+config = json.loads(pathlib.Path('ExtensiveAmenability/comparator.json').read_text())
 for name in config['theorem_names']:
     match = re.search(re.escape("'" + name + "' depends on axioms:") + r'\s*\[([^]]*)\]', text)
     assert match, f'Missing axiom audit for {name}'
     axioms = {a.strip() for a in match.group(1).split(',') if a.strip()}
     assert axioms <= set(config['permitted_axioms']), (name, axioms)
 PY
-if [[ -s "$work/missing" ]]; then
-  echo "Missing required Solution declarations:" >&2
-  cat "$work/missing" >&2
-  exit 1
-fi
 echo 'Local Palomar checks passed. Hosted verification remains separate.'

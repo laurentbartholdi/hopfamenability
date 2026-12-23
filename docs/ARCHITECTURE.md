@@ -35,3 +35,12 @@ the diagonal tensor module, finite tensor envelopes and normal basis coactions.
 independent definitions. `Hierarchy.lean` imports `Palomar.Proofs` for Lie
 descent. The Solution imports the proof library, while the independent
 Challenge imports only Mathlib. Never import both sets of declarations together.
+
+The cocycle proof runs from the smash morphism in `Cocycles` through
+`Twist`, `DegreeZero`, `OrbitFiltration`, `SplitPBW` and `OrbitNormal` to
+`TheoremG`. The adjoint criterion applies this result to successive
+centralizers. The two word constructions feed the local operator and
+matrix Lie algebra modules. The finitary commutator module and the cut
+kernel connect these algebras to Theorem G. `TheoremH` provides a focused
+import for the exponential-growth witness. `Involvement` handles the two
+strict inclusions by excluding finitely generated simple subquotients.

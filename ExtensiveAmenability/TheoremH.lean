@@ -6,7 +6,7 @@ Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
 
 module
 
-public import ExtensiveAmenability.CutKernel
+public import ExtensiveAmenability.Finitary
 
 /-! # The explicit witness for Theorem H -/
 
