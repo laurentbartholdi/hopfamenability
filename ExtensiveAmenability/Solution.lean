@@ -9,6 +9,7 @@ module
 public import ExtensiveAmenability.Bridge
 public import ExtensiveAmenability.Hierarchy
 public import ExtensiveAmenability.TheoremF
+public import ExtensiveAmenability.TheoremG
 
 /-! # Extensive amenability of algebras -/
 
@@ -79,6 +80,21 @@ theorem theoremF (k : Type u) [Field k] (G : Type v) (X : Type w) [Group G]
      ExtAmenableAction G X,
      AffineLampAmenable G X] :=
   PolynomialAction.equivalences k G X
+
+section Lie
+
+variable {k : Type u} {L : Type v} [Field k] [LieRing L] [LieAlgebra k L]
+
+/-- **Theorem G.** If a cocycle `b` with values in an extensively amenable
+`L`-module has an amenable kernel `K`, then `L` is amenable. -/
+theorem theoremG {M : Type w} [AddCommGroup M] [Module k M]
+    [LieRingModule L M] [LieModule k L M] (hM : LieExtAmenable k L M)
+    (b : L →ₗ[k] M) (hb : ∀ x y : L, b ⁅x, y⁆ = ⁅x, b y⁆ - ⁅y, b x⁆)
+    (K : LieSubalgebra k L) (hK : ∀ x : L, x ∈ K ↔ b x = 0)
+    (hKa : LieAmenable k K) : LieAmenable k L :=
+  Orbit.cocycle hM b hb K hK hKa
+
+end Lie
 
 section Growth
 

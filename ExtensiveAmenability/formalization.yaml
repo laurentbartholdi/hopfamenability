@@ -147,8 +147,8 @@ alignment:
     status: proved
   - source: Theorem G
     lean: ExtensiveAmenability.theoremG
-    module: ExtensiveAmenability.Challenge
-    status: statement only
+    module: ExtensiveAmenability.Solution
+    status: proved
   - source: Theorem H
     lean: ExtensiveAmenability.theoremH
     module: ExtensiveAmenability.Challenge
