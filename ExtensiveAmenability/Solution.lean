@@ -10,6 +10,7 @@ public import ExtensiveAmenability.Bridge
 public import ExtensiveAmenability.Hierarchy
 public import ExtensiveAmenability.TheoremF
 public import ExtensiveAmenability.Adjoint
+public import ExtensiveAmenability.Involvement
 
 /-! # Extensive amenability of algebras -/
 
@@ -109,6 +110,11 @@ variable (k : Type u) [Field k]
 theorem corollaryI_EL_le_SL (L : Type u) [LieRing L] [LieAlgebra k L]
     (hL : EL k L) : SL k L :=
   Hierarchy.EL_le_SL k L hL
+
+/-- **Corollary I**, strictness of `EL ⊆ SL`, over every field. -/
+theorem corollaryI_EL_ne_SL :
+    ∃ (L : Type u) (_ : LieRing L) (_ : LieAlgebra k L), SL k L ∧ ¬ EL k L :=
+  Involvement.strict_elementary k
 
 /-- **Corollary I**, the inclusion `SL ⊆ AL` in the class of amenable algebras. -/
 theorem corollaryI_SL_le_AL (L : Type u) [LieRing L] [LieAlgebra k L]
