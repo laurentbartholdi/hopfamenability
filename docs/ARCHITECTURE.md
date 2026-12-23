@@ -15,9 +15,10 @@ Support files contain definitions and reusable lemmas. Each `TheoremX.lean`
 contains the final public declaration for that manuscript theorem. Compile-time
 `#check` commands belong in `Amenability.lean`, `AxiomAudit.lean`, or `Tests`.
 
-The only project-local assumptions are the projectivity axiom
-`takeuchiWigner_projective_left` and the explicitly isolated PSZ result in
-positive characteristic.
+The only project-local assumption is the projectivity axiom
+`takeuchiWigner_projective_left`. Theorem H imports `Amenability.PSZ` for
+the positive-characteristic construction and `Amenability.WittAlgebra`
+for characteristic zero.
 
 ## Mathlib candidates
 

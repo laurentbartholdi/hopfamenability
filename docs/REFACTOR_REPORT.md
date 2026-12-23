@@ -59,7 +59,11 @@ equivalence `hasSubexponentialLieGrowth_iff_uea`. The proof includes the
 converse comparison from Lie balls to powers of the unital UEA generator
 subspace. Both results are independent of project-local axioms.
 
-## Assumption policy
+## Assumptions at the time of the refactor
+
+**Later update.** The PSZ proof described below was completed in
+[PSZ.lean](../Amenability/PSZ.lean). The general Theorem H now depends
+only on standard Lean axioms.
 
 The only project-local assumption is
 `takeuchiWigner_projective_left`. The only incomplete proof is the explicitly

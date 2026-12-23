@@ -473,8 +473,8 @@ then `¬ LieClosure k P g`.
 balls have bounded dimension. In an abelian one, `lieBall F n = F`.
 
 **8.4 (`EL ≠ SL`, every field) [≠ paper].** The manuscript quotes Theorem H of
-arXiv:2609.10373, which in positive characteristic rests on an unformalized
-construction (`exists_psz_subexponential_not_elementary`). Instead take `z` from 7.2 and
+arXiv:2609.10373, whose positive-characteristic proof now uses the formalized
+PSZ construction (`exists_psz_subexponential_not_elementary`). For an independent proof take `z` from 7.2 and
 the corresponding `g`. By 6.11 and `c(n) ≤ 4n` its balls have polynomially bounded
 dimension, so `g∈SL`. It is infinite-dimensional, finitely generated and simple. A
 subquotient of an abelian Lie algebra is abelian, and one of a finite-dimensional Lie

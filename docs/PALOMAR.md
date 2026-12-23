@@ -26,9 +26,9 @@ Every declaration below is selected in `comparator.json`.
 | J | `theoremJ` | Amenability of the canonical augmentation-graded action and coalgebra. |
 
 All 18 selected proofs may use only `propext`, `Classical.choice`, and
-`Quot.sound`. The wider library retains `takeuchiWigner_projective_left` and
-the designated positive-characteristic PSZ proof hole. Neither is an allowed
-dependency of a selected claim. The excluded D and E iff wrappers formerly
+`Quot.sound`. The wider library retains `takeuchiWigner_projective_left`,
+which is excluded from the selected claims. General Theorem H now has an
+unconditional proof via the PSZ algebra. The selection is unchanged. The excluded D and E iff wrappers formerly
 assumed projectivity explicitly; the excluded general H wrapper assumed the
 PSZ witness explicitly. These conditional claims are no longer submitted.
 
@@ -73,8 +73,7 @@ axioms. Both wrappers explicitly set `maxSynthPendingDepth 3` and
 compilation agree. Kernel definitional equality alone is insufficient for
 Comparator's structural check.
 
-The intentional Challenge placeholders and the library's designated PSZ hole
-are distinct from the axiom-clean selected proofs. The top-level module still
+The intentional Challenge placeholders occur only in the independent statements. The top-level module still
 checks the full manuscript theorem set.
 
 ## Hosted verification and submission

@@ -1158,16 +1158,37 @@ full augmentation-filtration coproduct estimate are proved there.  Continue
 The actual graded operations are constructed directly; no abstract proof
 package is part of the current argument.
 
+## Theorem H in prime characteristic
+
+Import `Amenability.PSZ` for `HopfAmenability.PSZ.algebra k p` and
+`HopfAmenability.PSZ.main k p`. The latter proves subexponential Lie growth
+and exclusion from the elementary hierarchy for the same algebra, assuming
+`[Field k]`, `[Fact p.Prime]` and `[CharP k p]`.
+
+The modules under `Amenability/PSZ/` are in dependency order.
+
+1. `Action` realizes the two recursive generators as endomorphisms of
+   coefficient functions on finite words. `dl` and `ll` compute brackets.
+2. `Sections` proves the first-level decomposition and recurrence.
+3. `Detection` shows that a family closed under ideal operations and sections
+   vanishes if it omits v. The characteristic-two case uses `special`.
+4. `Involvement` uses graphs of sections to rule out the PSZ algebra as a
+   subquotient of any elementary Lie algebra, by induction on the hierarchy.
+5. `Weights` gives d and v weights 2 and 3. The dimension r(n) of the
+   weighted ball satisfies r(n) ≤ 1 + p r(m) whenever 3n + 4p ≤ 4m.
+6. `Growth` compares ordinary Lie balls with weighted balls and applies
+   this recurrence directly to each rational exponential rate above one.
+
 ## Palomar packaging
 
 The independent `Challenge.lean` and proved `Solution.lean` select 18 claims
 in `comparator.json`: A, B, C, E extension, F, G, H hierarchy inclusions and
-characteristic-zero separation, I, and J. The externally conditional D,
-E iff, and arbitrary-characteristic H claims are excluded from the wrappers.
+characteristic-zero separation, I, and J. The wrappers exclude D and E iff, which use projectivity,
+and arbitrary-characteristic H, which now has an unconditional proof.
 Their proof-library endpoints and the checks in `Amenability.lean` remain.
 `Palomar/Proofs.lean` uses relative PBW for unconditional Lie subalgebra descent.
-The library still records the Takeuchi–Wigner axiom and designated PSZ hole;
-none of the selected proofs depends on either.
+The library still records the Takeuchi–Wigner axiom. None of the selected proofs
+depends on it.
 
 All committed Lean sources use modules on Lean 4.35.0-rc2. Public definitions
 retain exposed bodies so the independent Challenge can reproduce them.

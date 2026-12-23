@@ -15,8 +15,8 @@
 
 `Amenability.lean` imports and checks all endpoints. `AxiomAudit.lean` prints
 their assumptions. The sole project axiom is
-`takeuchiWigner_projective_left`; the sole incomplete proof is the designated
-positive-characteristic PSZ input in Theorem H.
+`takeuchiWigner_projective_left`. Theorem H uses the proved positive-characteristic
+result `HopfAmenability.PSZ.main` in [PSZ.lean](../Amenability/PSZ.lean).
 
 The group-algebra application is in `GroupPermanence.lean` and
 `GroupCleftExactSequence.lean`. It proves the group/group-algebra

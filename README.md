@@ -144,10 +144,11 @@ The files `Amenability/TheoremA.lean` through
   separates the elementary and subexponentially amenable classes (Theorem
   H).  The inclusions `EL ⊆ SL ⊆ AL` are theorems
   `IsElementaryLieObject.isSubexponentiallyAmenable` and
-  `IsSubexponentiallyAmenableLieObject.isAmenable`.  Its
-  positive-characteristic self-similar example is the single
-  explicitly permitted incomplete proof,
-  `exists_psz_subexponential_not_elementary`.
+  `IsSubexponentiallyAmenableLieObject.isAmenable`.  In positive characteristic,
+  [Amenability.PSZ](Amenability/PSZ.lean) provides the two-generator
+  Petrogradsky–Shestakov–Zelmanov algebra. `HopfAmenability.PSZ.main` proves
+  subexponential growth and non-elementarity over every field of prime
+  characteristic. Theorem H uses it in `exists_psz_subexponential_not_elementary`.
 - `exists_amenable_exponentialGrowth_locallyFiniteByOne` packages
   the explicit profile-matrix exponential-growth example (Theorem I).
 - `isAmenable_associatedGraded` proves filtered-to-graded amenability for
@@ -183,9 +184,10 @@ lake build
 The Palomar package selects **18 claims proved without external mathematical
 inputs** from A, B, C, E, F, G, H, I, and J.
 [Challenge.lean](Challenge.lean) gives the independent statements and
-[Solution.lean](Solution.lean) supplies the proofs. Theorem D, the equivalence
-form of E, and arbitrary-characteristic strictness in H are excluded because
-they require projectivity or the positive-characteristic PSZ construction.
+[Solution.lean](Solution.lean) supplies the proofs. Theorem D and the equivalence
+form of E still require projectivity. The library now proves arbitrary-characteristic
+strictness in H independently of project axioms. The existing 18-claim selection
+omits all three results.
 Their library statements and the checks in `Amenability.lean` remain intact.
 G uses relative PBW; H retains both hierarchy inclusions and characteristic-zero
 strictness. The compared proofs use only the standard Lean axioms.
