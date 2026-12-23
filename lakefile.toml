@@ -26,3 +26,7 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Palomar"
+
+[[lean_lib]]
+name = "ExtensiveAmenability"
+globs = ["ExtensiveAmenability.+"]

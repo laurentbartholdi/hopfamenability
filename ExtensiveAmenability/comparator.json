@@ -1,0 +1,25 @@
+{
+  "challenge_module": "ExtensiveAmenability.Challenge",
+  "solution_module": "ExtensiveAmenability.Solution",
+  "theorem_names": [
+    "ExtensiveAmenability.propositionB",
+    "ExtensiveAmenability.theoremC",
+    "ExtensiveAmenability.theoremD",
+    "ExtensiveAmenability.theoremD_module",
+    "ExtensiveAmenability.theoremD_adjoint",
+    "ExtensiveAmenability.theoremE",
+    "ExtensiveAmenability.theoremF",
+    "ExtensiveAmenability.theoremG",
+    "ExtensiveAmenability.theoremH",
+    "ExtensiveAmenability.corollaryI_EL_le_SL",
+    "ExtensiveAmenability.corollaryI_EL_ne_SL",
+    "ExtensiveAmenability.corollaryI_SL_le_AL",
+    "ExtensiveAmenability.corollaryI_SL_ne_AL"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
