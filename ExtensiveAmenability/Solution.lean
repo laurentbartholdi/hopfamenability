@@ -129,6 +129,13 @@ theorem corollaryI_SL_le_AL (L : Type u) [LieRing L] [LieAlgebra k L]
     (hL : SL k L) : LieAmenable k L :=
   Hierarchy.SL_le_AL k L hL
 
+/-- **Corollary I**, strictness of `SL ⊆ AL`, over every field. -/
+theorem corollaryI_SL_ne_AL :
+    ∃ (L : Type u) (_ : LieRing L) (_ : LieAlgebra k L), LieAmenable k L ∧ ¬ SL k L :=
+  by
+  obtain ⟨L, l, a, hs, ha, he⟩ := theoremH k
+  exact ⟨L, l, a, ha, Involvement.outside_SL hs he⟩
+
 end Growth
 
 end ExtensiveAmenability
