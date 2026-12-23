@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Draft. Awaiting six proofs, a revised source version and full verification.
+# Draft. Awaiting five proofs, a revised source version and full verification.
 version: v0.4
 project:
   name: On extensive amenability of algebras
@@ -32,7 +32,7 @@ classification:
   - 43A07
   - 17B35
 status:
-  scope: Seven of the thirteen target declarations have proofs. Counts below cover the extensive
+  scope: Eight of the thirteen target declarations have proofs. Counts below cover the extensive
     amenability proof library and exclude the independent Challenge placeholders. The original
     library contains a projectivity axiom and an incomplete PSZ construction, neither used here.
   sorry_count: 0
@@ -60,6 +60,11 @@ status:
     axioms: [propext, Classical.choice, Quot.sound]
     comparator_config: ExtensiveAmenability/comparator.json
   - declaration: ExtensiveAmenability.theoremE
+    file: ExtensiveAmenability/Solution.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: ExtensiveAmenability/comparator.json
+  - declaration: ExtensiveAmenability.theoremF
     file: ExtensiveAmenability/Solution.lean
     sorry_count: 0
     axioms: [propext, Classical.choice, Quot.sound]
@@ -99,13 +104,13 @@ fidelity:
     by derivations. Extensive amenability of a G-set is stated in Følner form rather than by invariant means
     on its finite subsets. Theorem D is split into three declarations, one of which removes the universe
     restriction on the module, and Corollary I into four. Several proofs differ from those of the paper,
-    as listed in ExtensiveAmenability/PROOFS.md; the planned proof of Theorem F avoids the theorem of Juschenko,
+    as listed in ExtensiveAmenability/PROOFS.md; the proof of Theorem F avoids the theorem of Juschenko,
     Matte Bon, Monod and de la Salle, the plan treats simplicity in Theorem H for matrices of size 5 by elementary
     means, and aims to show strictness of EL in SL over every field without the construction of Petrogradsky,
     Shestakov and Zelmanov.
 review:
   status: self-assessed
-  notes: Local structural comparison and axiom audits passed for seven claims. The full
+  notes: Local structural comparison and axiom audits passed for eight claims. The full
     thirteen-claim check is incomplete. Hosted preflight has not run.
 related_formalizations:
 - id: https://github.com/laurentbartholdi/hopfamenability/blob/6399798/formalization.yaml
@@ -138,8 +143,8 @@ alignment:
     status: proved
   - source: Theorem F
     lean: ExtensiveAmenability.theoremF
-    module: ExtensiveAmenability.Challenge
-    status: statement only
+    module: ExtensiveAmenability.Solution
+    status: proved
   - source: Theorem G
     lean: ExtensiveAmenability.theoremG
     module: ExtensiveAmenability.Challenge

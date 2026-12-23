@@ -8,6 +8,7 @@ module
 
 public import ExtensiveAmenability.Bridge
 public import ExtensiveAmenability.Hierarchy
+public import ExtensiveAmenability.TheoremF
 
 /-! # Extensive amenability of algebras -/
 
@@ -68,6 +69,16 @@ theorem theoremE {M : Type w} {N : Type w} {P : Type w}
   Bridge.theoremE i p hi hip hp
 
 end Hopf
+
+/-- **Theorem F.** Over every field `k`, the permutation `k[G]`-module `k[X]` is
+extensively amenable if and only if the `G`-set `X` is; both conditions are
+moreover equivalent to amenability of the affine action of `ℤ^(X) ⋊ G`. -/
+theorem theoremF (k : Type u) [Field k] (G : Type v) (X : Type w) [Group G]
+    [MulAction G X] : List.TFAE
+    [ExtAmenableAct (Representation.ofMulAction k G X).asAlgebraHom.toLinearMap,
+     ExtAmenableAction G X,
+     AffineLampAmenable G X] :=
+  PolynomialAction.equivalences k G X
 
 section Growth
 
