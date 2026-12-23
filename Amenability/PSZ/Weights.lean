@@ -8,6 +8,13 @@ module
 
 public import Amenability.PSZ.Involvement
 
+/-! # Weighted contraction of the PSZ action
+
+A bracket with d differentiates a monomial. A bracket with v either adds a
+d in its coefficient or adds a v and increases the exponent by p − 1.
+This gives the bound in Layer and hence the dimension recurrence in shrink.
+-/
+
 @[expose] public section
 noncomputable section
 namespace HopfAmenability.PSZ
@@ -18,12 +25,12 @@ variable {k : Type u} [Field k] {p : ℕ}
 /-- Weighted right-normed balls, with costs 2 for d and 3 for v. -/
 inductive Ball (k : Type u) [Field k] (p : ℕ) : ℕ → Op k → Prop
   | zero (n) : Ball k p n 0
-  | add {n x y} : Ball k p n x → Ball k p n y → Ball k p n (x+y)
+  | add {n x y} : Ball k p n x → Ball k p n y → Ball k p n (x + y)
   | smul {n x} (r : k) : Ball k p n x → Ball k p n (r • x)
   | dgen {n} : 2 ≤ n → Ball k p n (d k p)
   | vgen {n} : 3 ≤ n → Ball k p n (v k p)
-  | ad {m n x} : Ball k p m x → m+2 ≤ n → Ball k p n ⁅d k p,x⁆
-  | av {m n x} : Ball k p m x → m+3 ≤ n → Ball k p n ⁅v k p,x⁆
+  | ad {m n x} : Ball k p m x → m+2 ≤ n → Ball k p n ⁅d k p, x⁆
+  | av {m n x} : Ball k p m x → m+3 ≤ n → Ball k p n ⁅v k p, x⁆
 
 def W (k : Type u) [Field k] (p n : ℕ) : Submodule k (Op k) where
   carrier := {x | Ball k p n x}
@@ -44,7 +51,7 @@ theorem mono {m n} {x : Op k} (h : Ball k p m x) (e : m ≤ n) : Ball k p n x :=
 /-- A section of exponent i has cost at most 3n/4 + i. -/
 inductive Layer (k : Type u) [Field k] (p : ℕ) : ℕ → Op k → Prop
   | zero (n) : Layer k p n 0
-  | add {n x y} : Layer k p n x → Layer k p n y → Layer k p n (x+y)
+  | add {n x y} : Layer k p n x → Layer k p n y → Layer k p n (x + y)
   | smul {n x} (r : k) : Layer k p n x → Layer k p n (r • x)
   | root {n} : 2 ≤ n → Layer k p n (d k p)
   | term {m n i x} : i < p → Ball k p m x → 4*m ≤ 3*n + 4*i → Layer k p n (lift k p i x)
@@ -52,14 +59,14 @@ inductive Layer (k : Type u) [Field k] (p : ℕ) : ℕ → Op k → Prop
 variable [Fact p.Prime] [CharP k p]
 
 theorem contract {n} {x : Op k} (h : Ball k p n x) : Layer k p n x := by
-  have hp := two (p:=p)
+  have hp := two (p := p)
   induction h with
   | zero => exact .zero _
   | add _ _ i j => exact .add i j
   | smul r _ i => exact .smul r i
   | dgen e => exact .root e
   | vgen e =>
-    rw [recursion (pos (p:=p))]
+    rw [recursion (pos (p := p))]
     exact .add (.term pos (.dgen le_rfl) (by omega))
       (.term (by omega) (.vgen le_rfl) (by omega))
   | ad h e ih =>
@@ -79,11 +86,11 @@ theorem contract {n} {x : Op k} (h : Ball k p n x) : Layer k p n x := by
     | add _ _ i j => rw [lie_add]; exact .add (i e) (j e)
     | smul r _ i => rw [lie_smul]; exact .smul r (i e)
     | root t =>
-      rw [← lie_skew (v k p) (d k p),dv,← neg_smul]
+      rw [← lie_skew (v k p) (d k p), dv, ← neg_smul]
       exact .smul _ (.term (by omega) (.vgen le_rfl) (by omega))
     | @term m n i x hi b hb =>
-      conv => rhs; lhs; rw [recursion (pos (p:=p))]
-      rw [add_lie,ll,ll,zero_add]
+      conv => rhs; lhs; rw [recursion (pos (p := p))]
+      rw [add_lie, ll, ll, zero_add]
       refine .add (.term hi (.ad b le_rfl) (by omega)) ?_
       by_cases lt : p-1+i < p
       · exact .term lt (.av b le_rfl) (by omega)
@@ -93,7 +100,7 @@ theorem contract {n} {x : Op k} (h : Ball k p n x) : Layer k p n x := by
 
 omit [Fact p.Prime] [CharP k p] in
 theorem finite (n : ℕ) : FiniteDimensional k (W k p n) := by
-  let G := Submodule.span k ({d k p,v k p} : Set (Op k))
+  let G := Submodule.span k ({d k p, v k p} : Set (Op k))
   let a := LieModule.toEnd k (Op k) (Op k)
   have : FiniteDimensional k G := FiniteDimensional.span_of_finite k (by simp)
   induction n using Nat.strong_induction_on with
@@ -117,11 +124,11 @@ theorem finite (n : ℕ) : FiniteDimensional k (W k p n) := by
       | ad h e =>
         intro t
         apply (show B.map (a (d k p)) ≤ U from le_sup_left.trans le_sup_right)
-        exact ⟨_,by unfold B; rw [ite_eq_right (by omega)]; exact mono h (by omega),rfl⟩
+        exact ⟨_, by unfold B; rw [ite_eq_right (by omega)]; exact mono h (by omega), rfl⟩
       | av h e =>
         intro t
         apply (show B.map (a (v k p)) ≤ U from le_sup_right.trans le_sup_right)
-        exact ⟨_,by unfold B; rw [ite_eq_right (by omega)]; exact mono h (by omega),rfl⟩
+        exact ⟨_, by unfold B; rw [ite_eq_right (by omega)]; exact mono h (by omega), rfl⟩
     exact fun _ h => aux h le_rfl
 
 def shift (k : Type u) [Field k] (p i : ℕ) : Op k →ₗ[k] Op k where
@@ -145,11 +152,11 @@ theorem tower_bound (B : Submodule k (Op k)) [FiniteDimensional k B] (n : ℕ) :
   induction n with
   | zero =>
     rw [tower]
-    exact ⟨inferInstance,by rw [finrank_span_singleton (nonzeroD (k:=k) (p:=p))]; simp⟩
+    exact ⟨inferInstance, by rw [finrank_span_singleton (nonzeroD (k := k) (p := p))]; simp⟩
   | succ n ih =>
-    obtain ⟨h,b⟩ := ih
+    obtain ⟨h, b⟩ := ih
     rw [tower]
-    refine ⟨inferInstance,?_⟩
+    refine ⟨inferInstance, ?_⟩
     have e := Submodule.finrank_sup_add_finrank_inf_eq (tower p B n) (B.map (shift k p n))
     have t := Submodule.finrank_map_le (shift k p n) B
     rw [Nat.succ_mul]; omega
@@ -169,16 +176,16 @@ theorem term_mem {B : Submodule k (Op k)} {x} (h : x ∈ B) {i n : ℕ} (hi : i 
   | succ n ih =>
     rw [tower]
     by_cases e : i = n
-    · subst i; exact Submodule.mem_sup_right ⟨x,h,rfl⟩
+    · subst i; exact Submodule.mem_sup_right ⟨x, h, rfl⟩
     exact Submodule.mem_sup_left (ih (by omega))
 
 def rank (k : Type u) [Field k] (p n : ℕ) := Module.finrank k (W k p n)
 
-theorem shrink (n m : ℕ) (e : 3*n + 4*p ≤ 4*m) :
+theorem shrink (n m : ℕ) (e : 3 * n + 4 * p ≤ 4 * m) :
     rank k p n ≤ 1 + p * rank k p m := by
   let B := W k p m
   have : FiniteDimensional k B := finite m
-  obtain ⟨ft,b⟩ := tower_bound (p:=p) B p
+  obtain ⟨ft, b⟩ := tower_bound (p := p) B p
   apply le_trans _ b
   apply Submodule.finrank_mono
   intro x hx
@@ -192,4 +199,3 @@ theorem shrink (n m : ℕ) (e : 3*n + 4*p ≤ 4*m) :
   | term hi b t => exact term_mem (B:=B) (mono b (by omega)) hi
 
 end HopfAmenability.PSZ
-
