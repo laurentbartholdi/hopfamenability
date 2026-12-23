@@ -51,8 +51,10 @@ A full hosted preflight and the revised arXiv identifier remain outstanding.
 
 ## Remaining proofs
 
-* F needs the polynomial and affine comparisons of §§4.2–4.4 and the
-  generator estimate. The level-set lemma accepts a bound on total loss.
+* F needs the polynomial and affine comparisons of §§4.2–4.4.
+  The level-set lemma accepts a bound on total loss. `GeneratorTest` proves
+  §§1.3–1.4 by controlling the extra dimensions under sums and products of
+  operators and applying the subexponential growth estimate at a fixed stride.
 * G needs the module-coalgebra compatibility of the twisted action, the
   degree-zero lemma, the orbit filtration and the relative PBW normal basis.
   The reverse implication of D (4) then uses successive centralizers.
