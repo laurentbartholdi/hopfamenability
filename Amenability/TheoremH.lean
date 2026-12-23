@@ -8,11 +8,12 @@ module
 
 public import Amenability.TheoremG
 public import Amenability.WittAlgebra
+public import Amenability.PSZ
 
 /-!
 # Theorem H: elementary and subexponential amenability differ
 
-This file proves the separation results of Theorem H using the reusable Witt-algebra construction.
+This file proves the separation results of Theorem H using the Witt and PSZ algebras.
 -/
 
 @[expose] public section
@@ -288,31 +289,17 @@ theorem elementaryLieAlgebras_ne_subexponentiallyAmenableLieAlgebras
         ¬ IsElementaryLieObject.{u, u, u} L) :=
   exists_subexponentiallyAmenable_not_elementarilyAmenable k
 
-/-!
-## The positive-characteristic input
-
-The construction of the self-similar Petrogradsky--Shestakov--Zelmanov
-algebra, and the structural results about it used in the article, are taken
-from reference [3].  We deliberately isolate that external input here rather
-than introducing a partial formalization of self-similar Lie algebras.
--/
-
-set_option warningAsError false in
-/-- Reference [3], packaged in precisely the form needed for Theorem H: over
-a field of prime positive characteristic there is a subexponential-growth
-Lie algebra outside the elementary hierarchy.
-
-This is the sole admitted input concerning the self-similar
-Petrogradsky--Shestakov--Zelmanov construction. -/
+/-- The concrete Petrogradsky–Shestakov–Zelmanov algebra gives the
+positive-characteristic witness for Theorem H. -/
 theorem exists_psz_subexponential_not_elementary
     (p : ℕ) [Fact p.Prime] [CharP k p] :
     ∃ L : LieAlgebraObject k,
       IsSubexponentiallyAmenableLieObject (k := k) L ∧
         ¬ IsElementaryLieObject.{u, u, u} L := by
-  sorry
+  obtain ⟨hg, he⟩ := PSZ.main k p
+  exact ⟨PSZ.algebra k p, .subexponential _ hg, he⟩
 
-/-- The positive-characteristic case of Theorem H, deduced directly from
-the cited PSZ input. -/
+/-- The positive-characteristic case of Theorem H via the PSZ algebra. -/
 theorem exists_subexponentiallyAmenable_not_elementarilyAmenable_of_charP
     (p : ℕ) [Fact p.Prime] [CharP k p] :
     ∃ L : LieAlgebraObject k,
@@ -322,8 +309,7 @@ theorem exists_subexponentiallyAmenable_not_elementarilyAmenable_of_charP
 
 /-- Theorem H over an arbitrary field: `EL` and `SL` are distinct.  The
 characteristic-zero branch is the proved Witt-algebra construction; the
-positive-characteristic branch invokes the isolated result from reference
-[3]. -/
+positive-characteristic branch uses the PSZ construction. -/
 theorem elementaryLieAlgebras_ne_subexponentiallyAmenableLieAlgebras_general :
     ∃ L : LieAlgebraObject k,
       IsSubexponentiallyAmenableLieObject (k := k) L ∧

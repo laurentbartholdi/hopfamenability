@@ -53,6 +53,8 @@ the two explicitly authorized in the project handoff.
 #print axioms HopfAmenability.IsElementaryLieObject.isSubexponentiallyAmenable
 #print axioms HopfAmenability.IsSubexponentiallyAmenableLieObject.isAmenable
 #print axioms HopfAmenability.elementaryLieAlgebras_ne_subexponentiallyAmenableLieAlgebras
+#print axioms HopfAmenability.PSZ.main
+#print axioms HopfAmenability.exists_psz_subexponential_not_elementary
 #print axioms HopfAmenability.elementaryLieAlgebras_ne_subexponentiallyAmenableLieAlgebras_general
 #print axioms HopfAmenability.exists_amenable_exponentialGrowth_locallyFiniteByOne
 #print axioms HopfAmenability.isAmenable_associatedGraded
