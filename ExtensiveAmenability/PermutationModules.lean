@@ -14,7 +14,6 @@ public import Mathlib.Order.Interval.Finset.Nat
 @[expose] public section
 
 open Finset
-open scoped Classical
 
 namespace ExtensiveAmenability
 
@@ -49,6 +48,7 @@ theorem sum_level_card (n : Y →₀ ℕ) :
     ∑ j ∈ range (n.support.sup n), (level n j).card = ∑ y ∈ n.support, n y := by
   simpa using sum_level_loss n (fun _ => 0)
 
+open scoped Classical in
 /-- Coarea for a finite family of maps and one exceptional set (PROOFS 4.1).
 The bound uses the total loss, so separate estimates can be added with different tolerances. -/
 theorem exists_level (n : Y →₀ ℕ) (hn : 0 < ∑ y ∈ n.support, n y)

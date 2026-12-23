@@ -16,16 +16,16 @@ public import Mathlib.RingTheory.Bialgebra.SymmetricAlgebra
 public import Mathlib.RingTheory.Coalgebra.Convolution
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 
--- Palomar compiles this file directly, without the options of lakefile.toml.
-set_option maxSynthPendingDepth 3
-set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Extensive amenability of algebras: definitions
 
 The definitions of `Challenge.lean`, word for word. Comparator compares them
 structurally with those of the Challenge: change both files or neither.
 -/
+
+-- Palomar compiles this file directly, without the options of lakefile.toml.
+set_option maxSynthPendingDepth 3
+set_option backward.isDefEq.respectTransparency false
 
 @[expose] public section
 

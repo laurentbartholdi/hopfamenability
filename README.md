@@ -197,3 +197,10 @@ then rebuild and run `bash scripts/check_palomar.sh`.
 The complete pinned **Palomar mechanical preflight** workflow verifies the
 exact public commit before submission. See [the submission guide](docs/PALOMAR.md)
 and [metadata](formalization.yaml) for the claim map and verification steps.
+
+## Extensive amenability
+
+The [extensive amenability library](ExtensiveAmenability/README.md) develops the
+symmetric smash product, its module action and applications to Lie algebras.
+It has an independent Challenge and Solution. Build it with
+`lake build ExtensiveAmenability`.

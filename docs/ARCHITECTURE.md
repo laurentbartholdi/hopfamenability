@@ -26,3 +26,12 @@ The coalgebra files, tensor-filtration files, `AscendingFiltrationBasis.lean`,
 `UniversalEnvelopingPBW.lean`, `SubexponentialGrowth.lean`, and the structural
 universal-enveloping files are intended as possible upstream contributions.
 
+## Extensive amenability
+
+The second library depends on the main one. Five shared modules in
+`Amenability/` supply algebraic module amenability, its Hopf comparison,
+the diagonal tensor module, finite tensor envelopes and normal basis coactions.
+`ExtensiveAmenability/Bridge.lean` compares the smash product action with the
+independent definitions. `Hierarchy.lean` imports `Palomar.Proofs` for Lie
+descent. The Solution imports the proof library, while the independent
+Challenge imports only Mathlib. Never import both sets of declarations together.

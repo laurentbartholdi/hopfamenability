@@ -9,15 +9,15 @@ module
 public import ExtensiveAmenability.Defs
 public import Mathlib.Algebra.Lie.OfAssociative
 
-set_option maxSynthPendingDepth 3
-set_option backward.isDefEq.respectTransparency false
-
 /-!
 # The induced action on the symmetric algebra
 
 The defining properties of `symAction` and `smashAction`, and uniqueness of the
 action used in `LieExtAmenable`.
 -/
+
+set_option maxSynthPendingDepth 3
+set_option backward.isDefEq.respectTransparency false
 
 @[expose] public section
 

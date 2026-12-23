@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# DRAFT. Every FILL is to be replaced, and every status confirmed, before submission.
+# Draft. Awaiting six proofs, a revised source version and full verification.
 version: v0.4
 project:
   name: On extensive amenability of algebras
@@ -32,76 +32,47 @@ classification:
   - 43A07
   - 17B35
 status:
-  scope: The 13 declarations in ExtensiveAmenability/comparator.json. Supporting lemmas are not separate
-    registry claims.
-  sorry_count: FILL
+  scope: Seven of the thirteen target declarations have proofs. Counts below cover the extensive
+    amenability proof library and exclude the independent Challenge placeholders. The original
+    library contains a projectivity axiom and an incomplete PSZ construction, neither used here.
+  sorry_count: 0
   sorry_in_definitions: 0
-  axioms: FILL
+  axioms: [propext, Classical.choice, Quot.sound]
   main_results:
   - declaration: ExtensiveAmenability.propositionB
     file: ExtensiveAmenability/Solution.lean
-    sorry_count: FILL
-    axioms: FILL
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
     comparator_config: ExtensiveAmenability/comparator.json
   - declaration: ExtensiveAmenability.theoremC
     file: ExtensiveAmenability/Solution.lean
-    sorry_count: FILL
-    axioms: FILL
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
     comparator_config: ExtensiveAmenability/comparator.json
   - declaration: ExtensiveAmenability.theoremD
     file: ExtensiveAmenability/Solution.lean
-    sorry_count: FILL
-    axioms: FILL
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
     comparator_config: ExtensiveAmenability/comparator.json
   - declaration: ExtensiveAmenability.theoremD_module
     file: ExtensiveAmenability/Solution.lean
-    sorry_count: FILL
-    axioms: FILL
-    comparator_config: ExtensiveAmenability/comparator.json
-  - declaration: ExtensiveAmenability.theoremD_adjoint
-    file: ExtensiveAmenability/Solution.lean
-    sorry_count: FILL
-    axioms: FILL
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
     comparator_config: ExtensiveAmenability/comparator.json
   - declaration: ExtensiveAmenability.theoremE
     file: ExtensiveAmenability/Solution.lean
-    sorry_count: FILL
-    axioms: FILL
-    comparator_config: ExtensiveAmenability/comparator.json
-  - declaration: ExtensiveAmenability.theoremF
-    file: ExtensiveAmenability/Solution.lean
-    sorry_count: FILL
-    axioms: FILL
-    comparator_config: ExtensiveAmenability/comparator.json
-  - declaration: ExtensiveAmenability.theoremG
-    file: ExtensiveAmenability/Solution.lean
-    sorry_count: FILL
-    axioms: FILL
-    comparator_config: ExtensiveAmenability/comparator.json
-  - declaration: ExtensiveAmenability.theoremH
-    file: ExtensiveAmenability/Solution.lean
-    sorry_count: FILL
-    axioms: FILL
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
     comparator_config: ExtensiveAmenability/comparator.json
   - declaration: ExtensiveAmenability.corollaryI_EL_le_SL
     file: ExtensiveAmenability/Solution.lean
-    sorry_count: FILL
-    axioms: FILL
-    comparator_config: ExtensiveAmenability/comparator.json
-  - declaration: ExtensiveAmenability.corollaryI_EL_ne_SL
-    file: ExtensiveAmenability/Solution.lean
-    sorry_count: FILL
-    axioms: FILL
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
     comparator_config: ExtensiveAmenability/comparator.json
   - declaration: ExtensiveAmenability.corollaryI_SL_le_AL
     file: ExtensiveAmenability/Solution.lean
-    sorry_count: FILL
-    axioms: FILL
-    comparator_config: ExtensiveAmenability/comparator.json
-  - declaration: ExtensiveAmenability.corollaryI_SL_ne_AL
-    file: ExtensiveAmenability/Solution.lean
-    sorry_count: FILL
-    axioms: FILL
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
     comparator_config: ExtensiveAmenability/comparator.json
 automation:
   methods:
@@ -113,11 +84,11 @@ automation:
       the existing library, with Lean 4 and Mathlib for type-checking the statements.
   - method: agent
     models:
-    - FILL
+    - GPT-6
     framework: Codex
-    tool_setup: FILL
+    tool_setup: Lean 4.35.0-rc2 and Mathlib, Lake builds, statement comparisons and axiom audits.
   notes: Proposition B and Theorems C, D (1)-(3) and E were formalized earlier, for the first version of
-    the paper (models and tools FILL). The library Amenability on which the proofs rest was developed with ChatGPT 5.6 Sol and Codex;
+    the paper (source headers credit ChatGPT 5.6 Sol, exact run history unavailable). The library Amenability on which the proofs rest was developed with ChatGPT 5.6 Sol and Codex;
     see the formalization.yaml at the root. AI systems are credited as tools; human authorship and maintenance
     remain with Laurent Bartholdi.
 fidelity:
@@ -128,66 +99,68 @@ fidelity:
     by derivations. Extensive amenability of a G-set is stated in Følner form rather than by invariant means
     on its finite subsets. Theorem D is split into three declarations, one of which removes the universe
     restriction on the module, and Corollary I into four. Several proofs differ from those of the paper,
-    as listed in ExtensiveAmenability/PROOFS.md; in particular Theorem F does not quote the theorem of Juschenko,
-    Matte Bon, Monod and de la Salle, simplicity in Theorem H is proved for matrices of size 5 by elementary
-    means, and strictness of EL in SL is proved over every field without the construction of Petrogradsky,
+    as listed in ExtensiveAmenability/PROOFS.md; the planned proof of Theorem F avoids the theorem of Juschenko,
+    Matte Bon, Monod and de la Salle, the plan treats simplicity in Theorem H for matrices of size 5 by elementary
+    means, and aims to show strictness of EL in SL over every field without the construction of Petrogradsky,
     Shestakov and Zelmanov.
 review:
   status: self-assessed
-  notes: FILL (result of scripts/check_palomar_extensive.sh and of the hosted preflight, with the commit)
+  notes: Local structural comparison and axiom audits passed for seven claims. The full
+    thirteen-claim check is incomplete. Hosted preflight has not run.
 related_formalizations:
-- FILL  # the Palomar entry or repository path of "Amenability of Lie, group and Hopf algebras", per the schema
+- id: https://github.com/laurentbartholdi/hopfamenability/blob/6399798/formalization.yaml
+  relationship: builds-on
 alignment:
   statements:
   - source: Proposition B
     lean: ExtensiveAmenability.propositionB
     module: ExtensiveAmenability.Solution
-    status: FILL
+    status: proved
   - source: Theorem C
     lean: ExtensiveAmenability.theoremC
     module: ExtensiveAmenability.Solution
-    status: FILL
+    status: proved
   - source: Theorem D (1)-(3)
     lean: ExtensiveAmenability.theoremD
     module: ExtensiveAmenability.Solution
-    status: FILL
+    status: proved
   - source: Theorem D, (1) implies (2)
     lean: ExtensiveAmenability.theoremD_module
     module: ExtensiveAmenability.Solution
-    status: FILL
+    status: proved
   - source: Theorem D (4)
     lean: ExtensiveAmenability.theoremD_adjoint
-    module: ExtensiveAmenability.Solution
-    status: FILL
+    module: ExtensiveAmenability.Challenge
+    status: statement only
   - source: Theorem E
     lean: ExtensiveAmenability.theoremE
     module: ExtensiveAmenability.Solution
-    status: FILL
+    status: proved
   - source: Theorem F
     lean: ExtensiveAmenability.theoremF
-    module: ExtensiveAmenability.Solution
-    status: FILL
+    module: ExtensiveAmenability.Challenge
+    status: statement only
   - source: Theorem G
     lean: ExtensiveAmenability.theoremG
-    module: ExtensiveAmenability.Solution
-    status: FILL
+    module: ExtensiveAmenability.Challenge
+    status: statement only
   - source: Theorem H
     lean: ExtensiveAmenability.theoremH
-    module: ExtensiveAmenability.Solution
-    status: FILL
+    module: ExtensiveAmenability.Challenge
+    status: statement only
   - source: Corollary I
     lean: ExtensiveAmenability.corollaryI_EL_le_SL
     module: ExtensiveAmenability.Solution
-    status: FILL
+    status: proved
   - source: Corollary I
     lean: ExtensiveAmenability.corollaryI_EL_ne_SL
-    module: ExtensiveAmenability.Solution
-    status: FILL
+    module: ExtensiveAmenability.Challenge
+    status: statement only
   - source: Corollary I
     lean: ExtensiveAmenability.corollaryI_SL_le_AL
     module: ExtensiveAmenability.Solution
-    status: FILL
+    status: proved
   - source: Corollary I
     lean: ExtensiveAmenability.corollaryI_SL_ne_AL
-    module: ExtensiveAmenability.Solution
-    status: FILL
+    module: ExtensiveAmenability.Challenge
+    status: statement only
