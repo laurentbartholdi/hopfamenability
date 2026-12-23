@@ -49,6 +49,10 @@ def HopfAlgebraHom.toCoalgHom {K : Type w} [Ring K] [HopfAlgebra k K]
   counit_comp := f.map_counit
   map_comp_comul := f.map_comul
 
+@[simp]
+theorem HopfAlgebraHom.toCoalgHom_apply {K : Type w} [Ring K] [HopfAlgebra k K]
+    (f : HopfAlgebraHom (k := k) (H := H) K) (x : H) : f.toCoalgHom x = f x := rfl
+
 /-- A Hopf-subalgebra presentation is an injective Hopf morphism. -/
 structure HopfSubalgebraEmbedding (K : Type w) [Ring K] [HopfAlgebra k K]
     extends HopfAlgebraHom (k := k) (H := K) H where

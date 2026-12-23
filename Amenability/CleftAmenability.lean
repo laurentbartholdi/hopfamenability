@@ -10,6 +10,7 @@ public import Amenability.CleftNormalBasis
 public import Amenability.TheoremB
 public import Amenability.HopfAlgebraAmenability
 public import Amenability.UniversalEnvelopingExtension
+public import Amenability.NormalBasisCoaction
 
 /-!
 # Amenability of cleft Hopf extensions
@@ -39,9 +40,7 @@ variable (e : CleftExactSequence (k := k) A B C)
 def CleftExactSequence.middleCounitContraction
     (_e : CleftExactSequence (k := k) A B C) :
     C ⊗[k] (C ⊗[k] A) →ₗ[k] C ⊗[k] A :=
-  LinearMap.lTensor C
-    ((TensorProduct.lid k A).toLinearMap.comp
-      (Coalgebra.counit (R := k).rTensor A))
+  middleCounitTensorContraction
 
 @[simp]
 theorem CleftExactSequence.middleCounitContraction_tmul
@@ -56,84 +55,18 @@ theorem CleftExactSequence.coactionRetraction_eq_inverse :
     e.middleCounitContraction.comp
         ((TensorProduct.map LinearMap.id
           e.rightNormalBasis.symm.toLinearMap).comp e.leftCoaction) =
-      e.rightNormalBasis.symm.toLinearMap := by
-  apply LinearMap.ext
-  intro b
-  obtain ⟨z, rfl⟩ := e.rightNormalBasis.surjective b
-  induction z using TensorProduct.inductionOn with
-  | add z z' hz hz' =>
-      simpa only [map_add] using congrArg₂ (fun p q => p + q) hz hz'
-  | tmul c a =>
-      simp only [LinearMap.comp_apply]
-      change e.middleCounitContraction
-          (TensorProduct.map LinearMap.id
-            e.rightNormalBasis.symm.toLinearMap
-              (e.leftCoaction (e.rightNormalBasis (c ⊗ₜ[k] a)))) = _
-      rw [e.leftCoaction_rightNormalBasis_tmul]
-      have hr : e.rightNormalBasis.symm.toLinearMap
-          (e.rightNormalBasis.toLinearEquiv (c ⊗ₜ[k] a)) = c ⊗ₜ[k] a :=
-        e.rightNormalBasis.symm_apply_apply _
-      rw [hr]
-      have hc : (TensorProduct.rid k C)
-          (Coalgebra.counit (R := k).lTensor C
-            (Coalgebra.comul (R := k) c)) = c := by simp
-      conv_rhs => rw [← hc]
-      hopf_tensor_induction Coalgebra.comul (R := k) c with c₁ c₂
-      have hinv : e.rightNormalBasis.symm.toLinearMap
-          (e.coalgebraSection.toLinearMap c₂ * e.inclusion.toAlgHom a) =
-            c₂ ⊗ₜ[k] a := by
-        change e.rightNormalBasis.symm
-          (e.coalgebraSection c₂ * e.inclusion a) = c₂ ⊗ₜ[k] a
-        rw [← e.rightNormalBasis_tmul]
-        exact e.rightNormalBasis.symm_apply_apply _
-      simp only [TensorProduct.assoc_tmul, TensorProduct.map_tmul,
-        LinearMap.id_coe, id_eq, e.rightNormalBasis_linear_tmul]
-      rw [hinv]
-      simp [CleftExactSequence.middleCounitContraction,
-        TensorProduct.smul_tmul]
+      e.rightNormalBasis.symm.toLinearMap :=
+  normalBasis_coactionRetraction_eq_inverse e.rightNormalBasis.toLinearEquiv
+    e.leftCoaction e.leftCoaction_rightNormalBasis_tmul
 
 /-- If the quotient coaction of `b` has first tensor factor in `P`, then the
 inverse normal-basis coordinates of `b` lie in `P ⊗ A`. -/
 theorem CleftExactSequence.rightNormalBasis_symm_mem_of_leftCoaction_mem
     (P : Submodule k C) (b : B)
     (hb : e.leftCoaction b ∈ tensorProductSubspace P ⊤) :
-    e.rightNormalBasis.symm b ∈ tensorProductSubspace P ⊤ := by
-  let transported : C ⊗[k] B →ₗ[k] C ⊗[k] (C ⊗[k] A) :=
-    TensorProduct.map LinearMap.id e.rightNormalBasis.symm.toLinearMap
-  have htransported : transported (e.leftCoaction b) ∈
-      tensorProductSubspace P ⊤ := by
-    apply (show tensorProductSubspace P ⊤ ≤
-      (tensorProductSubspace P ⊤).comap transported by
-        apply Submodule.map₂_le.2
-        intro c hc y hy
-        change transported (c ⊗ₜ[k] y) ∈ tensorProductSubspace P ⊤
-        rw [TensorProduct.map_tmul]
-        exact Submodule.mem_map₂ (TensorProduct.mk k _ _) P ⊤ hc trivial)
-    exact hb
-  have hcontracted : e.middleCounitContraction
-      (transported (e.leftCoaction b)) ∈ tensorProductSubspace P ⊤ := by
-    let Good : Submodule k (C ⊗[k] (C ⊗[k] A)) :=
-      (tensorProductSubspace P ⊤).comap e.middleCounitContraction
-    apply (show tensorProductSubspace P ⊤ ≤ Good by
-      apply Submodule.map₂_le.2
-      intro c hc z hz
-      change e.middleCounitContraction (c ⊗ₜ[k] z) ∈
-        tensorProductSubspace P ⊤
-      clear hz
-      induction z using TensorProduct.inductionOn with
-      | add z z' hz hz' =>
-          simpa only [TensorProduct.tmul_add, map_add] using
-            (tensorProductSubspace P ⊤).add_mem hz hz'
-      | tmul d a =>
-          rw [e.middleCounitContraction_tmul]
-          exact Submodule.mem_map₂ (TensorProduct.mk k _ _) P ⊤ hc trivial)
-    exact htransported
-  have hret := LinearMap.congr_fun e.coactionRetraction_eq_inverse b
-  change e.middleCounitContraction (transported (e.leftCoaction b)) =
-    e.rightNormalBasis.symm.toLinearMap b at hret
-  change e.rightNormalBasis.symm.toLinearMap b ∈ tensorProductSubspace P ⊤
-  rw [← hret]
-  exact hcontracted
+    e.rightNormalBasis.symm b ∈ tensorProductSubspace P ⊤ :=
+  normalBasis_symm_mem_of_coaction_mem e.rightNormalBasis.toLinearEquiv
+    e.leftCoaction e.leftCoaction_rightNormalBasis_tmul P b hb
 
 /-- The quotient coaction of `b σ(c)` has first factor in the product of
 the quotient image of the coefficient coalgebra with `P`. -/

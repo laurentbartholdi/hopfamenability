@@ -11,6 +11,7 @@ public import Amenability.TheoremB
 public import Amenability.UniversalEnvelopingExtension
 public import Amenability.AlgebraGrowth
 public import Amenability.LieGeneratorTest
+public import Amenability.AlgebraicHopfModuleAmenability
 
 /-! # Reusable permanence lemmas for amenable Lie algebras -/
 
@@ -27,11 +28,6 @@ local notation "U" => UniversalEnvelopingAlgebra k L
 section AssociativeLieInstance
 
 attribute [local instance 100] LieRing.ofAssociativeRing
-
-theorem algebraModuleExpansion_eq_actionExpansion
-    (F E : Submodule k U) :
-    algebraModuleExpansion F E = actionExpansion F E := by
-  rw [algebraModuleExpansion, actionExpansion, actionSubspace_eq_map₂]
 
 /-- The manuscript definition of Lie amenability is equivalent, by the
 generator test, to Elek's associative-module condition on `U(L)`. -/
@@ -672,4 +668,3 @@ theorem associativeGrowthBall_eq_algebraBall
 
 end
 end HopfAmenability
-
