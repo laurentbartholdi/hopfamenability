@@ -1,0 +1,70 @@
+/-
+Copyright (c) 2026 Laurent Bartholdi. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Laurent Bartholdi, based on code by ChatGPT 5.6 Sol
+-/
+
+module
+
+public import ExtensiveAmenability.Bridge
+
+/-! # Extensive amenability of algebras -/
+
+set_option maxSynthPendingDepth 3
+set_option backward.isDefEq.respectTransparency false
+
+@[expose] public section
+
+open Module TensorProduct
+
+namespace ExtensiveAmenability
+
+universe u v w x
+
+section Hopf
+
+variable {k : Type u} {A : Type v} [Field k]
+variable [Ring A] [HopfAlgebra k A] [Coalgebra.IsCocomm k A]
+
+/-- **Proposition B.** Locally finite modules are extensively amenable. -/
+theorem propositionB {M : Type w} [AddCommGroup M] [Module k M] [Module A M]
+    [IsScalarTower k A M]
+    (hM : ∀ V : Submodule k M, FiniteDimensional k V →
+      ∃ W : Submodule A M, V ≤ W.restrictScalars k ∧ FiniteDimensional k W) :
+    ExtAmenable k A M :=
+  Bridge.propositionB hM
+
+/-- **Theorem C.** Nonzero extensively amenable modules are amenable. -/
+theorem theoremC {M : Type w} [AddCommGroup M] [Module k M] [Module A M]
+    [IsScalarTower k A M] [Nontrivial M] (hM : ExtAmenable k A M) :
+    Amenable k A M :=
+  Bridge.theoremC hM
+
+/-- **Theorem D.** For a cocommutative Hopf algebra `A`, the following are
+equivalent: `A` is amenable; every `A`-module (in the universe of `A`) is
+extensively amenable; the regular module is extensively amenable. -/
+theorem theoremD : List.TFAE
+    [Amenable k A A,
+     ∀ (M : Type v) [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M],
+       ExtAmenable k A M,
+     ExtAmenable k A A] :=
+  Bridge.theoremD
+
+/-- **Theorem D**, (1) ⇒ (2) without restriction on the universe of the module. -/
+theorem theoremD_module {M : Type w} [AddCommGroup M] [Module k M] [Module A M]
+    [IsScalarTower k A M] (hA : Amenable k A A) : ExtAmenable k A M :=
+  Bridge.theoremD_module hA
+
+/-- **Theorem E.** For an exact sequence `0 → M → N → P → 0`, the module `N` is
+extensively amenable if and only if `M` and `P` are. -/
+theorem theoremE {M : Type w} {N : Type w} {P : Type w}
+    [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
+    [AddCommGroup N] [Module k N] [Module A N] [IsScalarTower k A N]
+    [AddCommGroup P] [Module k P] [Module A P] [IsScalarTower k A P]
+    (i : M →ₗ[A] N) (p : N →ₗ[A] P) (hi : Function.Injective i)
+    (hip : Function.Exact i p) (hp : Function.Surjective p) :
+    ExtAmenable k A N ↔ ExtAmenable k A M ∧ ExtAmenable k A P :=
+  Bridge.theoremE i p hi hip hp
+
+end Hopf
+end ExtensiveAmenability

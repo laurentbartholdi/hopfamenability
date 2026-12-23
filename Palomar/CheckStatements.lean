@@ -24,12 +24,12 @@ deriving instance BEq for Lean.ConstantInfo
 
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
-  let config ← IO.FS.readFile "comparator.json"
+  let config ← IO.FS.readFile (args.getD 1 "comparator.json")
   let json ← IO.ofExcept (Json.parse config)
   let roots ← IO.ofExcept (json.getObjValAs? (Array String) "theorem_names")
   let challengeModule := args.headD "Challenge" |>.toName
   let challenge ← importModules #[{ module := challengeModule }] {} 0
-  let solution ← importModules #[{ module := `Solution }] {} 0
+  let solution ← importModules #[{ module := (args.getD 2 "Solution").toName }] {} 0
   let challengeIdx := challenge.getModuleIdx? challengeModule
   let mut pending := roots.map String.toName
   let mut visited : NameSet := {}
