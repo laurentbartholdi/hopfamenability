@@ -5,9 +5,9 @@ chosen for Lean. It is self-contained up to the results already proved in
 `Amenability/`. It differs from the manuscript where a shorter formal route
 exists; every such place is marked **[≠ paper]**.
 
-**Parts 1.1, 1.2, 1.5, 1.7, 2.1, 2.2 and 3 are already formalized**, in the branch `wtf`; see Section 3
-of `CODEX_TASK.md`. They are kept here for reference, and the existing proofs are to be used, also
-where they differ. What remains to be done is 1.3, 1.4, 1.6, 2.3 and parts 4 to 8.
+Sections 5–8 cover the additions in the December 23, 2026 revision of
+*On extensive amenability of algebras* for arXiv:2610.00364v2. All thirteen
+declarations are proved in the modules imported by `Solution.lean`.
 
 Conventions. `k` is a field. "Finite" means finite-dimensional for vector spaces.
 `A` is a cocommutative Hopf algebra, `Δa = ∑ a₁⊗a₂`, `S` its antipode. For a

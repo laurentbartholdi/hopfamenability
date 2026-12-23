@@ -1,10 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Replace the source version when the revision containing Theorem H is posted.
 version: v0.4
 project:
   name: On extensive amenability of algebras
   description: Formalization of the lettered theorems (Proposition B, Theorems C to H, Corollary I) of
-    the paper. A module M over a cocommutative Hopf algebra A is extensively amenable if Sym(M) is an amenable
+    the revised manuscript. A module M over a cocommutative Hopf algebra A is extensively amenable if Sym(M) is an amenable
     Sym(M)#A-module. The results relate this notion to amenability of M and of A, treat exact sequences
     and permutation modules, give a cocycle criterion for amenability of Lie algebras, and use it to construct,
     over every field, a finitely generated simple amenable Lie algebra of exponential growth.
@@ -17,12 +16,24 @@ sources:
 - title: On extensive amenability of algebras
   authors:
   - Laurent Bartholdi
-  id: https://arxiv.org/abs/2610.00364vFILL  # the version that contains Theorem H and the cocycle criterion
+  id: https://arxiv.org/abs/2610.00364v1
   type: paper
-  location: Proposition B, Theorems C to H, Corollary I
+  location: Proposition B and Theorems C through F
   relationship: formalizes
   author_endorsement: participated
-  note: The exterior version (Section 7) is not included.
+  note: The exterior version is outside the scope of the formalization.
+- title: On extensive amenability of algebras (revision of 23 December 2026)
+  id: https://arxiv.org/abs/2610.00364v2
+  authors:
+  - Laurent Bartholdi
+  type: paper
+  location: Theorem D (4), Theorems G and H, and Corollary I
+  relationship: formalizes
+  author_endorsement: participated
+  note: The author identifies this manuscript as the forthcoming arXiv version 2.
+    These additions are absent from version 1. The statements and proof
+    arguments are documented in ExtensiveAmenability/Challenge.lean and
+    ExtensiveAmenability/PROOFS.md (sections 5 through 8) in this repository.
 classification:
   arxiv:
   - math.RA
@@ -34,7 +45,7 @@ classification:
 status:
   scope: All thirteen target declarations have proofs. Counts below cover the extensive
     amenability proof library and exclude the independent Challenge placeholders. The original
-    library contains a projectivity axiom and an incomplete PSZ construction, neither used here.
+    library contains a projectivity axiom that none of these claims uses.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -137,11 +148,12 @@ fidelity:
 review:
   status: self-assessed
   notes: Local structural comparison and axiom audits passed for all thirteen claims.
-    The independent Challenge contains thirteen deliberate placeholders. The public
-    source version covering the new results still needs to be identified.
+    The independent Challenge contains thirteen deliberate placeholders. The source list distinguishes the
+    published preprint from the additional results in the revised manuscript.
 related_formalizations:
-- id: https://github.com/laurentbartholdi/hopfamenability/blob/6399798/formalization.yaml
+- id: https://github.com/laurentbartholdi/hopfamenability/blob/6399798618014ed9a89694008cceb5b75707c7e0/formalization.yaml
   relationship: builds-on
+  note: Uses the rounding, quotient and Lie amenability results from PALOMAR-2026-09-30-000037.
 alignment:
   statements:
   - source: Proposition B

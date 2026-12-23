@@ -25,6 +25,8 @@ set_option backward.isDefEq.respectTransparency false
 
 Independent statements of Proposition B, Theorems C-H and Corollary I of
 Laurent Bartholdi, *On extensive amenability of algebras*, arXiv:2610.00364.
+Theorem D (4), Theorems G and H, and Corollary I follow the December 23
+revision for v2. See sections 5–8 of `ExtensiveAmenability/PROOFS.md`.
 
 All definitions are given here or in Mathlib. Amenability is Elek's Følner
 condition, with rational tolerances. The smash product `Sym(M) # A` enters only
