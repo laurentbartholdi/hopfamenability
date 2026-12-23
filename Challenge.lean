@@ -52,10 +52,9 @@ set_option backward.isDefEq.respectTransparency false
 # Amenability of Lie, group and Hopf algebras: independently proved claims
 
 Independent statements for Laurent Bartholdi's arXiv:2609.10373v1.
-The 18 claims cover A, B, C, E (extension direction), F, G, H (hierarchy
-inclusions and characteristic-zero strictness), I, and J. Theorem D,
-the equivalence form of E, and arbitrary-characteristic strictness in H
-are excluded because they require unformalized literature inputs.
+The 19 claims cover A, B, C, E (extension direction), F, G, H (hierarchy
+inclusions and strictness in zero and prime characteristic), I, and J.
+Theorem D and the equivalence form of E require projectivity and are excluded.
 Their library statements and top-level manuscript checks remain available.
 
 All mathematical definitions appear here or in Mathlib. The common library
@@ -626,6 +625,13 @@ theorem theoremH_SL_AL (A : LieAlgebraObject.{u, u} k)
 /-- H: in characteristic zero the inclusion EL ⊆ SL is strict, witnessed
 in the proof by the Witt algebra. No literature input is assumed here. -/
 theorem theoremH_charZero [CharZero k] :
+    ∃ A : LieAlgebraObject.{u, u} k,
+      IsSubexponentiallyAmenableLieObject k A ∧ ¬ IsElementaryLieObject.{u, u, u} A :=
+  by sorry
+
+/-- H: in prime characteristic the inclusion EL ⊆ SL is strict. The proof
+uses the Petrogradsky–Shestakov–Zelmanov algebra. -/
+theorem theoremH_charP (p : ℕ) [Fact p.Prime] [CharP k p] :
     ∃ A : LieAlgebraObject.{u, u} k,
       IsSubexponentiallyAmenableLieObject k A ∧ ¬ IsElementaryLieObject.{u, u, u} A :=
   by sorry

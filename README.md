@@ -181,16 +181,14 @@ lake build
 
 ## Palomar submission
 
-The Palomar package selects **18 claims proved without external mathematical
+The Palomar package selects **19 claims proved without external mathematical
 inputs** from A, B, C, E, F, G, H, I, and J.
 [Challenge.lean](Challenge.lean) gives the independent statements and
 [Solution.lean](Solution.lean) supplies the proofs. Theorem D and the equivalence
-form of E still require projectivity. The library now proves arbitrary-characteristic
-strictness in H independently of project axioms. The existing 18-claim selection
-omits all three results.
-Their library statements and the checks in `Amenability.lean` remain intact.
-G uses relative PBW; H retains both hierarchy inclusions and characteristic-zero
-strictness. The compared proofs use only the standard Lean axioms.
+form of E still require projectivity. Theorem G uses relative PBW.
+Theorem H includes both hierarchy inclusions and separate strictness results
+in characteristic zero and prime characteristic. The compared proofs use
+only the standard Lean axioms.
 
 The submission pins Lean and Mathlib 4.35.0-rc2 and uses Lean modules.
 Run `lake shake --fix --add-public Amenability Solution` and then

@@ -270,6 +270,13 @@ theorem theoremH_charZero [CharZero k] :
       IsSubexponentiallyAmenableLieObject k A ∧ ¬ IsElementaryLieObject.{u, u, u} A :=
   elementaryLieAlgebras_ne_subexponentiallyAmenableLieAlgebras k
 
+/-- H: in prime characteristic the inclusion EL ⊆ SL is strict. The proof
+uses the Petrogradsky–Shestakov–Zelmanov algebra. -/
+theorem theoremH_charP (p : ℕ) [Fact p.Prime] [CharP k p] :
+    ∃ A : LieAlgebraObject.{u, u} k,
+      IsSubexponentiallyAmenableLieObject k A ∧ ¬ IsElementaryLieObject.{u, u, u} A :=
+  exists_psz_subexponential_not_elementary k p
+
 /-- I: an amenable finitely generated Lie algebra of exponential growth,
 with locally finite-dimensional ideal and split one-dimensional quotient. -/
 theorem theoremI : ∃ A : LieAlgebraObject.{u, u} k, ∃ K : LieIdeal k A.Carrier,

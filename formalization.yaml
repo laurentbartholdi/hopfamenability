@@ -2,12 +2,12 @@
 version: v0.4
 project:
   name: Amenability of Lie, group and Hopf algebras
-  description: Formalization of 18 claims from manuscript Theorems A, B, C, E (extension direction), F,
-    G, H (hierarchy inclusions and characteristic-zero strictness), I, and J. The claims include coalgebraic
+  description: Formalization of 19 claims from manuscript Theorems A, B, C, E (extension direction), F,
+    G, H (hierarchy inclusions and strictness in every characteristic), I, and J. The claims include coalgebraic
     rounding, algebraic and coalgebraic amenability, Hopf-module quotients, cleft extensions, group and
     Lie applications, and augmentation-associated graded amenability. Every selected claim is proved without
-    unformalized literature inputs or project-local axioms. Theorem D, the equivalence form of E, and
-    arbitrary-characteristic strictness in H remain in the library but are excluded from the submission.
+    unformalized literature inputs or project-local axioms. Theorem D and the equivalence form of E
+    remain outside the scope of this submission.
   authors:
   - Laurent Bartholdi
   responsible_maintainers:
@@ -19,12 +19,11 @@ sources:
   - Laurent Bartholdi
   id: https://arxiv.org/abs/2609.10373v1
   type: paper
-  location: Theorems A, B, C, E (extension direction), F, G, H (hierarchy inclusions and characteristic-zero
-    strictness), I, and J
+  location: Theorems A, B, C, E (extension direction), F, G, H, I, and J
   relationship: formalizes
   author_endorsement: participated
-  note: The submission excludes the claims requiring Takeuchi–Masuoka–Wigner projectivity or the positive-characteristic
-    PSZ construction. These results remain in the wider proof library with their assumptions disclosed.
+  note: Theorem H uses the Witt algebra in characteristic zero and the
+    Petrogradsky–Shestakov–Zelmanov algebra in prime characteristic.
 classification:
   arxiv:
   - math.RA
@@ -33,17 +32,12 @@ classification:
   - 16T05
   - 43A07
 status:
-  scope: 'The 18 declarations in comparator.json: A, B, C, E extension, F, G, H hierarchy inclusions and
-    characteristic-zero separation, I, and J. The externally conditional claims D, E_iff, and arbitrary-characteristic
-    H are excluded. Internal support lemmas and aliases are not separate registry claims.'
-  sorry_count: 1
+  scope: The 19 selected claims and their proofs, excluding the independent
+    Challenge placeholders. The projectivity axiom in the wider library is
+    not used by any selected claim.
+  sorry_count: 0
   sorry_in_definitions: 0
-  axioms:
-  - propext
-  - Classical.choice
-  - Quot.sound
-  - HopfAmenability.takeuchiWigner_projective_left
-  - sorryAx
+  axioms: [propext, Classical.choice, Quot.sound]
   main_results:
   - declaration: HopfAmenability.palomar_rounding
     file: Solution.lean
@@ -128,6 +122,11 @@ status:
     sorry_count: 0
     axioms: *id001
     comparator_config: comparator.json
+  - declaration: Palomar.theoremH_charP
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
   - declaration: Palomar.theoremI
     file: Solution.lean
     sorry_count: 0
@@ -152,20 +151,20 @@ automation:
     - GPT-6
     framework: Codex
     tool_setup: Palomar statement packaging, removal of externally conditional claims, Lean and Mathlib
-      upgrade, lake shake import minimization, axiom audits, verification, and submission.
+      upgrade, lake shake import minimization, axiom audits, verification, and the PSZ
+      construction and positive-characteristic proof of Theorem H for version 2.
   notes: Source headers credit ChatGPT 5.6 Sol. A complete historical inventory of model runs, costs,
     and prompts is not reconstructed here. AI systems are credited as tools; human authorship and maintenance
     remain with Laurent Bartholdi.
 fidelity:
-  divergences: The Challenge selects only results proved without unformalized literature inputs. D, E_iff,
-    and arbitrary-characteristic H are omitted; their library statements and the top-level manuscript
+  divergences: The Challenge selects only results proved without unformalized literature inputs. D and
+    E_iff are omitted; their library statements and the top-level manuscript
     checks remain. G uses relative PBW and has no projectivity hypothesis. Lie amenability is stated as
     algebraic amenability of U(L), using the proved equivalence with the manuscript definition. J specifies
     the canonical graded action, counit and coproduct on homogeneous representatives and asserts Følner
     subcoalgebras. C has its existing same-universe equivalence and a separate arbitrary-universe forward
     implication. Rational tolerances and zero-based Lie balls match the development. The wider library
-    retains one projectivity axiom and the designated PSZ sorry; none of the selected claims depends on
-    either.
+    retains one projectivity axiom. None of the selected claims depends on it.
 review:
   status: self-assessed
   notes: scripts/check_palomar.sh checks independent statement agreement and audits every selected proof
@@ -250,6 +249,11 @@ alignment:
     note: No project-local axioms or incomplete proofs.
   - source: Theorem H
     lean: Palomar.theoremH_charZero
+    module: Solution
+    status: proved
+    note: No project-local axioms or incomplete proofs.
+  - source: Theorem H
+    lean: Palomar.theoremH_charP
     module: Solution
     status: proved
     note: No project-local axioms or incomplete proofs.

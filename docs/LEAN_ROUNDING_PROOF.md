@@ -1181,10 +1181,10 @@ The modules under `Amenability/PSZ/` are in dependency order.
 
 ## Palomar packaging
 
-The independent `Challenge.lean` and proved `Solution.lean` select 18 claims
+The independent `Challenge.lean` and proved `Solution.lean` select 19 claims
 in `comparator.json`: A, B, C, E extension, F, G, H hierarchy inclusions and
-characteristic-zero separation, I, and J. The wrappers exclude D and E iff, which use projectivity,
-and arbitrary-characteristic H, which now has an unconditional proof.
+separation in characteristic zero and prime characteristic, I, and J.
+The wrappers exclude D and E iff, which use projectivity.
 Their proof-library endpoints and the checks in `Amenability.lean` remain.
 `Palomar/Proofs.lean` uses relative PBW for unconditional Lie subalgebra descent.
 The library still records the Takeuchi–Wigner axiom. None of the selected proofs

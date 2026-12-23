@@ -1,10 +1,9 @@
-# Palomar submission: 18 independently proved claims
+# Palomar submission: 19 independently proved claims
 
 The package selects results from Laurent Bartholdi,
 [Amenability of Lie, Group and Hopf algebras](https://arxiv.org/abs/2609.10373v1),
 whose proofs require no unformalized literature input or project-local axiom.
-Theorem D, the equivalence form of E, and arbitrary-characteristic strictness
-in H are excluded from `Challenge.lean`, `Solution.lean`, and `comparator.json`.
+Theorem D and the equivalence form of E are excluded from `Challenge.lean`, `Solution.lean`, and `comparator.json`.
 Their library declarations and the top-level checks in `Amenability.lean`
 remain available.
 
@@ -21,16 +20,17 @@ Every declaration below is selected in `comparator.json`.
 | E | `theoremE_extension` | Cleft extensions of amenable Hopf algebras are amenable. |
 | F | `theoremF_permutation`, `theoremF` | Permutation-module quotients and nonzero modules of amenable groups. |
 | G | `theoremG_growth`, `theoremG_subalgebra`, `theoremG_quotient`, `theoremG_extension`, `theoremG_union` | Lie growth and permanence, using relative PBW for descent. |
-| H | `theoremH_EL_SL`, `theoremH_SL_AL`, `theoremH_charZero` | Both hierarchy inclusions and characteristic-zero strictness via the Witt algebra. |
+| H | `theoremH_EL_SL`, `theoremH_SL_AL`, `theoremH_charZero`, `theoremH_charP` | Both hierarchy inclusions and strictness via the Witt and PSZ algebras. |
 | I | `theoremI` | An amenable finitely generated Lie algebra of exponential growth with a locally finite-dimensional ideal and split one-dimensional quotient. |
 | J | `theoremJ` | Amenability of the canonical augmentation-graded action and coalgebra. |
 
-All 18 selected proofs may use only `propext`, `Classical.choice`, and
+All 19 selected proofs may use only `propext`, `Classical.choice`, and
 `Quot.sound`. The wider library retains `takeuchiWigner_projective_left`,
-which is excluded from the selected claims. General Theorem H now has an
-unconditional proof via the PSZ algebra. The selection is unchanged. The excluded D and E iff wrappers formerly
-assumed projectivity explicitly; the excluded general H wrapper assumed the
-PSZ witness explicitly. These conditional claims are no longer submitted.
+which is excluded from the selected claims.
+
+The version 2 candidate for `PALOMAR-2026-09-30-000037` preserves the 18
+claims from version 1 and adds `Palomar.theoremH_charP`. This proves
+strictness over any field of prime characteristic using `PSZ.main`.
 
 ## Independent statements
 
