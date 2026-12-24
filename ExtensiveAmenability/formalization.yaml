@@ -7,6 +7,9 @@ project:
     Sym(M)#A-module. The results relate this notion to amenability of M and of A, treat exact sequences
     and permutation modules, give a cocycle criterion for amenability of Lie algebras, and use it to construct,
     over every field, a finitely generated simple amenable Lie algebra of exponential growth.
+    We also prove that, over every field, the elementary Lie algebras form a proper subclass of the
+    subexponentially amenable Lie algebras, which in turn form a proper subclass of the amenable Lie
+    algebras.
   authors:
   - Laurent Bartholdi
   responsible_maintainers:
